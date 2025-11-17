@@ -1,0 +1,41 @@
+uuid: f43dee70-1b73-443d-878a-3b995b936143
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.full_html
+    - field.field.block_content.full_html.body
+  module:
+    - text
+id: block_content.full_html.default
+targetEntityType: block_content
+bundle: full_html
+mode: default
+content:
+  body:
+    type: text_textarea_with_summary
+    weight: 1
+    region: content
+    settings:
+      rows: 9
+      summary_rows: 3
+      placeholder: ''
+      show_summary: false
+    third_party_settings: {  }
+  info:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: 'The name for this particular block for internal administrative use.'
+    third_party_settings: {  }
+  langcode:
+    type: language_select
+    weight: 2
+    region: content
+    settings:
+      include_locked: true
+    third_party_settings: {  }
+hidden:
+  revision_log: true

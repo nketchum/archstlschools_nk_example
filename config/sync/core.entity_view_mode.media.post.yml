@@ -1,0 +1,11 @@
+uuid: 8eca5897-aa20-4945-82a0-79600a978595
+langcode: en
+status: true
+dependencies:
+  module:
+    - media
+id: media.post
+label: Post
+description: 'For use in stories, articles, etc.'
+targetEntityType: media
+cache: true

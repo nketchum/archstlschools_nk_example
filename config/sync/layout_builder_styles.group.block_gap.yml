@@ -1,0 +1,10 @@
+uuid: 85cdd9dc-5370-499f-a84b-fccdb6bd0978
+langcode: en
+status: true
+dependencies: {  }
+id: block_gap
+label: 'Gap (desktop)'
+multiselect: single
+form_type: checkboxes
+required: false
+weight: -3

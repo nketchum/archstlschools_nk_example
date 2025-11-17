@@ -1,0 +1,12 @@
+uuid: c16d6d85-c662-436d-9897-c9de22eb3657
+langcode: en
+status: true
+dependencies: {  }
+id: section__block_align_items_center
+label: Center
+classes: section__block--align-items-center
+type: section
+group: section_align_items
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 245

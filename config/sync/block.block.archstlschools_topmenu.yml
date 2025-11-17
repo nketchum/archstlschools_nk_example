@@ -1,0 +1,25 @@
+uuid: 4cda1d71-9444-4ab6-b9c4-0dbb2759b151
+langcode: en
+status: true
+dependencies:
+  config:
+    - system.menu.top-menu
+  module:
+    - system
+  theme:
+    - archstlschools
+id: archstlschools_topmenu
+theme: archstlschools
+region: navigation
+weight: -9
+provider: null
+plugin: 'system_menu_block:top-menu'
+settings:
+  id: 'system_menu_block:top-menu'
+  label: 'Top menu'
+  label_display: '0'
+  provider: system
+  level: 1
+  depth: null
+  expand_all_items: false
+visibility: {  }

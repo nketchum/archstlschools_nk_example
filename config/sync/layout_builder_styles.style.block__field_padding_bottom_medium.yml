@@ -1,0 +1,12 @@
+uuid: 9ed0222d-c569-4202-a45d-b6475147b0ee
+langcode: en
+status: true
+dependencies: {  }
+id: block__field_padding_bottom_medium
+label: Medium
+classes: block__field--padding-bottom-medium
+type: component
+group: block_padding_bottom
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 177

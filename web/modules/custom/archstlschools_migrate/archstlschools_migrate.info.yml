@@ -1,0 +1,14 @@
+name: Archdiocese of St. Louis Schools Migrate
+type: module
+description: Migrations for School content, files, and taxonomies fromt the previous website. For developer use only.
+core_version_requirement: ^10 || ^11
+package: Migration
+dependencies:
+  - drupal:migrate_plus
+  - drupal:migrate_tools
+  - drupal:migrate_source_csv
+  - drupal:taxonomy
+  - drupal:file
+  - drupal:telephone
+  - drupal:geofield
+  - drupal:address

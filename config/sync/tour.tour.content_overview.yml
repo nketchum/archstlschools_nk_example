@@ -1,0 +1,61 @@
+uuid: fc6f57aa-df8e-43d4-a6a4-f6bc7e38a91c
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - ''
+id: content_overview
+label: 'Content overview'
+routes:
+  -
+    route_name: system.admin_content
+tips:
+  navigate_entity_types:
+    id: navigate_entity_types
+    plugin: text
+    label: 'Navigate entity types'
+    weight: -10
+    position: bottom-end
+    selector: .tabs--primary
+    body: 'Administer content (pages, schools, events, stores), blocks, files, media, and the section library.'
+  search_content:
+    id: search_content
+    plugin: text
+    label: 'Search content'
+    weight: -10
+    position: bottom-end
+    selector: .views-exposed-form
+    body: 'Filter the list below to quickly find particular content.'
+  view_content:
+    id: view_content
+    plugin: text
+    label: 'View content'
+    weight: -10
+    position: bottom-end
+    selector: 'tbody .views-field-title'
+    body: 'Click the title/name to view the content in full.'
+  edit_content:
+    id: edit_content
+    plugin: text
+    label: 'Edit content'
+    weight: -10
+    position: bottom-end
+    selector: .edit.dropbutton__item
+    body: 'Edit default fields such as title and body text.'
+  other_operations:
+    id: other_operations
+    plugin: text
+    label: 'Other operations'
+    weight: -10
+    position: bottom-end
+    selector: .dropbutton__toggle
+    body: 'Click the down arrow to edit layouts or delete content.'
+  add_content:
+    id: add_content
+    plugin: text
+    label: 'Add content'
+    weight: -10
+    position: bottom-end
+    selector: '.local-actions__item .button'
+    body: 'Create new content'

@@ -1,0 +1,22 @@
+uuid: 6d4805bf-68b2-4bdb-a360-f2e0b79c8ef6
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: page
+label: Page
+type: 'canonical_entities:node'
+pattern: '[node:title]'
+selection_criteria:
+  a366f0d2-a3ef-43ba-b675-06ed051cf956:
+    id: 'entity_bundle:node'
+    negate: false
+    uuid: a366f0d2-a3ef-43ba-b675-06ed051cf956
+    context_mapping:
+      node: node
+    bundles:
+      page: page
+selection_logic: and
+weight: -5
+relationships: {  }

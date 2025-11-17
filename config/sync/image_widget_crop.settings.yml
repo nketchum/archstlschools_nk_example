@@ -1,0 +1,22 @@
+_core:
+  default_config_hash: UYGkeE2iH3UGp9lBPsELb3VSgHz9vkMJeaGzcYwE7Uw
+settings:
+  library_url: 'https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.js'
+  css_url: 'https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.css'
+  crop_preview_image_style: crop_thumbnail
+  crop_list:
+    landscape_narrow: landscape_narrow
+    landscape_normal: landscape_normal
+    landscape_panorama: landscape_panorama
+    landscape_wide: landscape_wide
+    portrait_normal: portrait_normal
+    portrait_panorama: portrait_panorama
+    portrait_short: portrait_short
+    portrait_tall: portrait_tall
+    square: square
+  crop_types_required: {  }
+  warn_multiple_usages: false
+  show_default_crop: true
+  show_crop_area: false
+  notify_apply: false
+  notify_update: true

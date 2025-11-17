@@ -1,0 +1,26 @@
+uuid: 171250c8-5c04-4708-9b22-8ee86389541b
+langcode: en
+status: true
+dependencies:
+  config:
+    - crop.type.landscape_panorama
+  module:
+    - crop
+name: landscape_panorama
+label: 'Landscape (4:1)'
+effects:
+  9cd30917-d15f-4d1d-910b-92693d0e139d:
+    uuid: 9cd30917-d15f-4d1d-910b-92693d0e139d
+    id: crop_crop
+    weight: 1
+    data:
+      crop_type: landscape_panorama
+      automatic_crop_provider: null
+  3541d692-b456-407f-be7b-8520e2a36343:
+    uuid: 3541d692-b456-407f-be7b-8520e2a36343
+    id: image_scale
+    weight: 2
+    data:
+      width: 1600
+      height: null
+      upscale: true

@@ -1,0 +1,12 @@
+uuid: 2c882770-d281-483d-a732-d704d9f250be
+langcode: en
+status: true
+dependencies: {  }
+id: block__field_gap_extra_large
+label: 'Extra large'
+classes: block__field--gap-extra-large
+type: component
+group: block_gap
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 84

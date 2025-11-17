@@ -1,0 +1,34 @@
+uuid: 21cc0144-7726-4c25-93e8-c56bf3b6e902
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.media.media_library
+    - field.field.media.banner_video.field_media_video_file_1
+    - image.style.medium
+    - media.type.banner_video
+  module:
+    - image
+id: media.banner_video.media_library
+targetEntityType: media
+bundle: banner_video
+mode: media_library
+content:
+  thumbnail:
+    type: image
+    label: hidden
+    settings:
+      image_link: ''
+      image_style: medium
+      image_loading:
+        attribute: lazy
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  created: true
+  field_media_video_file_1: true
+  langcode: true
+  name: true
+  search_api_excerpt: true
+  uid: true

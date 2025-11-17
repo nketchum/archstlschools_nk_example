@@ -1,0 +1,11 @@
+uuid: f7bae819-2aae-41db-b38e-b5ddd5e5a81f
+langcode: en
+status: true
+dependencies:
+  module:
+    - media
+id: media.media_library_page_banner
+label: 'Media library (page banner)'
+description: null
+targetEntityType: media
+cache: true

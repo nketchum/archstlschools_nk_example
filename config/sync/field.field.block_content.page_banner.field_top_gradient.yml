@@ -1,0 +1,21 @@
+uuid: f054d8d2-6c3b-4c23-b3c5-de9a6b509fa8
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.page_banner
+    - field.storage.block_content.field_top_gradient
+  module:
+    - options
+id: block_content.page_banner.field_top_gradient
+field_name: field_top_gradient
+entity_type: block_content
+bundle: page_banner
+label: 'Top gradient'
+description: 'Appears as a shadow along the top of the banner.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

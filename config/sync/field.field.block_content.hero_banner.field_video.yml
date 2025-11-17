@@ -1,0 +1,29 @@
+uuid: 03f39c29-1e9a-483c-bda1-e01432d25516
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.hero_banner
+    - field.storage.block_content.field_video
+    - media.type.banner_video
+id: block_content.hero_banner.field_video
+field_name: field_video
+entity_type: block_content
+bundle: hero_banner
+label: Video
+description: 'If a video is provided, it will be displayed instead of the image. The image will serve as a fallback if a user has disabled videos.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings:
+    target_bundles:
+      banner_video: banner_video
+    sort:
+      field: _none
+      direction: ASC
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

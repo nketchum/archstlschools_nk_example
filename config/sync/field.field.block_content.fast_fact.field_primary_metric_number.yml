@@ -1,0 +1,23 @@
+uuid: 47b1d856-54eb-46af-8552-bafac731fc38
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.fast_fact
+    - field.storage.block_content.field_primary_metric_number
+id: block_content.fast_fact.field_primary_metric_number
+field_name: field_primary_metric_number
+entity_type: block_content
+bundle: fast_fact
+label: 'End number'
+description: 'The actual, final metric that appears after the rolling number animation, provided a starting metric is present. Otherwise this field will display without animation.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

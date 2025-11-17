@@ -1,0 +1,10 @@
+uuid: 23f5defc-2340-4b93-9117-8837fb627fa5
+langcode: en
+status: true
+dependencies: {  }
+id: section_direction_narrow
+label: 'Direction (mobile)'
+multiselect: single
+form_type: checkboxes
+required: false
+weight: -16

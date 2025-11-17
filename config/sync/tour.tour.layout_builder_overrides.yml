@@ -1,0 +1,109 @@
+uuid: b320414a-1b58-49d5-860a-c46f4834a53f
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - ''
+id: layout_builder_overrides
+label: 'Layout builder overrides'
+routes:
+  -
+    route_name: layout_builder.overrides.node.view
+tips:
+  add_section:
+    id: add_section
+    plugin: text
+    label: 'Add section'
+    weight: -10
+    position: bottom-end
+    selector: .layout-builder__link--add
+    body: 'Add a new section from a list of various layouts for containing content blocks.'
+  add_section_from_library:
+    id: add_section_from_library
+    plugin: text
+    label: 'Add section from library'
+    weight: -10
+    position: bottom-end
+    selector: .layout-builder__link--import-from-library
+    body: 'The section library provides a choice of pre-designed layouts that include a range of content blocks. Once added, the sections and blocks can be edited, added, or removed for this particular page without affecting the original library.'
+  section_name_and_configuration:
+    id: section_name_and_configuration
+    plugin: text
+    label: 'Section name and configuration'
+    weight: -10
+    position: bottom-end
+    selector: .layout-builder__link--configure
+    body: 'A layout is composed of sections, and each section is given a name – either assigned automatically, as is done here, or customized by editing the section name. The name appears as a link, which you can click to open the configuration screen for the section.'
+  removing_a_section:
+    id: removing_a_section
+    plugin: text
+    label: 'Removing a section'
+    weight: -10
+    position: bottom-end
+    selector: .layout-builder__link--remove
+    body: 'The "X" button allows you to remove the section, which first asks for confirmation before the remove is completed.'
+  regions_within_sections:
+    id: regions_within_sections
+    plugin: text
+    label: 'Regions within sections'
+    weight: -10
+    position: bottom-end
+    selector: .layout__region
+    body: 'Sections are usually subdivided into regions, which may constitute columns or rows. Regions are not directly configurable like sections or blocks, instead they are simple section subdivisions that provide a structured way to add blocks into a layout.'
+  content_blocks:
+    id: content_blocks
+    plugin: text
+    label: 'Content blocks'
+    weight: -10
+    position: left-end
+    selector: .layout-builder-block
+    body: "<p>Blocks are individual pieces of content, which are usually created within this layout builder interface using different \"types\" of blocks, including images, formatted text, icon rows, etc. Blocks may also reference core fields from a given content's \"Edit\" area where the title field and body text are provided, although this is uncommonly used except for the simple default layout.</p>\r\n<p>You can configure each block by hovering your mouse cursor over the block and clicking the pencil icon near the right-hand side of the section that contains the block.</p>\r\n<p>You can also reposition blocks by hovering your mouse cursor over the block, where the cursor takes on the shape of two intersecting double arrows, and then clicking and dragging the block to a new location.</p>"
+  adding_content:
+    id: adding_content
+    plugin: text
+    label: 'Adding content'
+    weight: -10
+    position: bottom-end
+    selector: .layout-builder__add-block
+    body: "<p>This button will load a sidebar tray on the right edge of the screen, which contains tools to create and place various blocks of content, or place blocks that represent core fields from the \"Edit\" screen of a given piece of content, such as the title field or body field.</p>\r\n<p>You can add one block at a time without any limit on the number of total blocks for a given section.</p>"
+  save_and_continue_editing:
+    id: save_and_continue_editing
+    plugin: text
+    label: 'Save and continue editing'
+    weight: -10
+    position: bottom-end
+    selector: '#edit-layout-builder-save-and-edit-layout'
+    body: "It's often a good idea to save layouts as you're working. This button will save the layout without leaving the layout edit form."
+  save_layout_and_exit:
+    id: save_layout_and_exit
+    plugin: text
+    label: 'Save layout and exit'
+    weight: -10
+    position: bottom-end
+    selector: '#edit-submit'
+    body: 'You can also simply save the page and leave the editing form, where you will then be able to view the layout as it appears to the public.'
+  discard:
+    id: discard
+    plugin: text
+    label: Discard
+    weight: -10
+    position: bottom-end
+    selector: '#edit-discard-changes'
+    body: "<p>Unsaved layout edits will persist until layouts are either saved or discarded. Because it is easy to leave unfinished edits and then forget, it's generally best practice to discard current work if you do not intend to return to finish editing.</p>\r\n<p>If you enter the layout editor and immediately see a \"Changes are not saved\" message, then this indicates prior editing work remains but has not been saved. It is easy to forget which edits were added, so it's often advisable to simply discard the unsaved layout and then re-enter the layout editor completely fresh using the last-saved settings.</p>"
+  reverting_to_the_default_layout:
+    id: reverting_to_the_default_layout
+    plugin: text
+    label: 'Reverting to the default layout'
+    weight: -10
+    position: bottom-end
+    selector: '#edit-revert'
+    body: 'Revert to default is generally undesired; it replaces everything in the current layout with a very simple layout and any non-title or non-body content will be lost. Treat with caution.'
+  edit_in_preview_mode:
+    id: edit_in_preview_mode
+    plugin: text
+    label: 'Edit in preview mode'
+    weight: -10
+    position: bottom-end
+    selector: '#layout-builder-content-preview'
+    body: "<p>It's usually easiest to edit in preview mode, where you can see a close approximation of how the final, saved layout will appear to the public.</p>\r\n<p>If sections or blocks become very lengthy and difficult to manager, this checkbox can be deactivated to see a condensed wireframe that offers the same edit functions as in the preview mode.</p>"

@@ -1,0 +1,30 @@
+/*
+ * @file
+ * Provides additional layout styles for three-column layout section.
+ */
+
+.layout--twocol-section,
+.layout--twocol-header-section--50-50 > .layout__region--row {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.layout--twocol-header-section--50-50 > .layout__region--row > .layout__region {
+  flex: 1;
+}
+
+@media screen and (min-width: 40em) {
+  .layout--twocol-section--15-85 > .layout__region--first {
+    flex: 0 1 15% !important;
+  }
+  .layout--twocol-section--15-85 > .layout__region--second {
+    flex: 0 1 85% !important;
+  }
+  .layout--twocol-section--50-50 > .layout__region--first,
+  .layout--twocol-section--50-50 > .layout__region--second {
+    flex: 0 1 50% !important;
+  }
+  .layout--twocol-header-section--50-50 > .layout__region--header {
+    width: 100%;
+  }
+}

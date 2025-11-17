@@ -1,0 +1,12 @@
+uuid: 8cf57de0-4796-4cef-808e-351db22d640c
+langcode: en
+status: true
+dependencies: {  }
+id: section__block_background_very_light_gradient_top_btm
+label: 'Very light gradient (top to bottom)'
+classes: section__block--background-very-light-gradient-top-btm
+type: section
+group: section_background
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 264

@@ -1,0 +1,5 @@
+name: 'Archdiocese of St. Louis Schools Tweaks'
+type: module
+description: 'Provides custom field formatters for address fields (City/State and Address with directions) and enhances Layout Builder with proper image style rendering.'
+package: Custom
+core_version_requirement: ^10 || ^11

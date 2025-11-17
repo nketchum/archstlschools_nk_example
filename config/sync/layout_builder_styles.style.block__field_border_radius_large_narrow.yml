@@ -1,0 +1,12 @@
+uuid: 33b9baa1-c3b4-459a-88c2-e27067641d6b
+langcode: en
+status: true
+dependencies: {  }
+id: block__field_border_radius_large_narrow
+label: Large
+classes: block__field--border-radius-large-narrow
+type: component
+group: block_border_radius_narrow
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 47

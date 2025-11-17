@@ -1,0 +1,8 @@
+uuid: dc90f45d-b864-448c-a053-05e1ee1f8fa5
+langcode: en
+status: true
+dependencies: {  }
+id: image
+label: Image
+revision: false
+description: 'Provides an image block.'

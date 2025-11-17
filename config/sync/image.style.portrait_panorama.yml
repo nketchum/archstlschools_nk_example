@@ -1,0 +1,26 @@
+uuid: 8a9fe4ce-b2b1-4b2c-9ca4-ba94f2e8425c
+langcode: en
+status: true
+dependencies:
+  config:
+    - crop.type.portrait_panorama
+  module:
+    - crop
+name: portrait_panorama
+label: 'Portrait (1:4)'
+effects:
+  f9b83806-d5cf-4305-85f9-1df76b447aef:
+    uuid: f9b83806-d5cf-4305-85f9-1df76b447aef
+    id: crop_crop
+    weight: 1
+    data:
+      crop_type: portrait_panorama
+      automatic_crop_provider: null
+  1ebb3f51-2eaf-461d-9d71-cd69de2242d2:
+    uuid: 1ebb3f51-2eaf-461d-9d71-cd69de2242d2
+    id: image_scale
+    weight: 2
+    data:
+      width: null
+      height: 1600
+      upscale: true

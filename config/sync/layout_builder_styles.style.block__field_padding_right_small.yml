@@ -1,0 +1,12 @@
+uuid: f4e537c1-29ce-464d-96b3-aea72d949a10
+langcode: en
+status: true
+dependencies: {  }
+id: block__field_padding_right_small
+label: Small
+classes: block__field--padding-right-small
+type: component
+group: block_padding_right
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 199

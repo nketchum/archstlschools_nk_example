@@ -1,0 +1,24 @@
+uuid: 82c23bb1-adcd-4986-928e-4a8217751335
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.fast_fact
+    - field.storage.block_content.field_fast_fact_top_text
+    - filter.format.simple_html
+  module:
+    - text
+id: block_content.fast_fact.field_fast_fact_top_text
+field_name: field_fast_fact_top_text
+entity_type: block_content
+bundle: fast_fact
+label: 'Top text'
+description: 'Text that appears above the quantitative or qualitative metric.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats:
+    - simple_html
+field_type: text_long

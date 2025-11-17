@@ -1,0 +1,12 @@
+uuid: 74ed43ff-28bc-4663-88ba-3a40cfb8aaf0
+langcode: en
+status: true
+dependencies: {  }
+id: block__field_background_gray_gradient_narrow
+label: 'Gray gradient'
+classes: block__field--background-gray-gradient-narrow
+type: component
+group: block_background_narrow
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 17

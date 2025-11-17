@@ -1,0 +1,115 @@
+@use '../../global/variables' as *;
+
+// Shows up on school pages if it
+// has an associated event.
+.view-events.view-display-id-school_block {
+  .view-footer {
+    margin-top: -15px;
+
+    @media (min-width: $desktop-min) {
+      text-align: center;
+    }
+  }
+}
+
+// Style the search form.
+.path-events,
+.page-node-type-event {
+  #views-exposed-form-events-list {
+    padding: 45px 0;
+
+    .form-item {
+      display: flex;
+      align-items: center;
+      gap: 1em;
+
+      @media (min-width: $fixed-width-min) {
+        min-width: 300px;
+      }
+
+      & > label,
+      & > input {
+        margin: 0;
+      }
+
+      & > label {
+        color: $dark;
+        font-size: em($font-size-large);
+        text-wrap: nowrap;
+      }
+
+      & > input {
+        flex: 1;
+      }
+
+      @media (max-width: $mobile-max) {
+        display: block;
+        float: none;
+      }
+    }
+
+    @media (max-width: $mobile-max) {
+      padding-bottom: 15px;
+      padding-left: 15px;
+      padding-right: 15px;
+    }
+  }
+}
+
+.node--type-event  {
+  .layout-title a {
+    color: inherit;
+  }
+
+  .field--name-field-school {
+    // color: $dark;
+    float: left;
+    margin-right: .25em;
+
+    &::after {
+      content: ' — ';
+      color: $dark;
+    }
+
+    &, a {
+      color: $dark;
+    }
+  }
+
+  .field--custom-formatter-city-state-address {
+    color: $dark;
+  }
+
+  &.node--view-mode-full {
+    .field--name-field-contact-information,
+    .field--name-field-notes {
+      p:first-child {
+        margin-top: 0;
+      }
+
+      p:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+
+  &.node--view-mode-teaser {
+    .field--custom-formatter-directions-address .address {
+      margin: 0.875em 0;
+    }
+  }
+
+  &.node--view-mode-mini-teaser {
+    .block-extra-field-blocknodeeventlinks a {
+      font-size: em($font-size-small);
+    }
+  }
+}
+
+.node--type-event.node--view-mode-teaser {
+  .links.inline {
+    a {
+      background: $blue;
+    }
+  }
+}

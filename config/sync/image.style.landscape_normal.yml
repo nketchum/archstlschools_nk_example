@@ -1,0 +1,26 @@
+uuid: aff93d7b-ffcc-4bf8-8107-5ee2b2ed9c4e
+langcode: en
+status: true
+dependencies:
+  config:
+    - crop.type.landscape_normal
+  module:
+    - crop
+name: landscape_normal
+label: 'Landscape (3:2)'
+effects:
+  201a508d-517b-45b8-93f8-8b70df7d4e6f:
+    uuid: 201a508d-517b-45b8-93f8-8b70df7d4e6f
+    id: crop_crop
+    weight: 1
+    data:
+      crop_type: landscape_normal
+      automatic_crop_provider: null
+  e1babcf8-36ee-40dc-af4b-541321f2a794:
+    uuid: e1babcf8-36ee-40dc-af4b-541321f2a794
+    id: image_scale
+    weight: 2
+    data:
+      width: 1600
+      height: null
+      upscale: true

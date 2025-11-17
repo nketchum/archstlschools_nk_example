@@ -1,0 +1,12 @@
+uuid: 2c3e5584-b5ff-40de-8822-45ccef13cc4e
+langcode: en
+status: true
+dependencies: {  }
+id: block__field_width_67p_narrow
+label: 67%
+classes: block__field--width-67p-narrow
+type: component
+group: block_width_narrow
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 226

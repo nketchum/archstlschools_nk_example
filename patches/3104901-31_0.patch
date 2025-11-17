@@ -1,0 +1,17 @@
+diff --git a/src/Plugin/Field/FieldWidget/EntityReferenceBrowserWidget.php b/src/Plugin/Field/FieldWidget/EntityReferenceBrowserWidget.php
+index 13df19e..9449001 100644
+--- a/src/Plugin/Field/FieldWidget/EntityReferenceBrowserWidget.php
++++ b/src/Plugin/Field/FieldWidget/EntityReferenceBrowserWidget.php
+@@ -870,11 +870,7 @@ class EntityReferenceBrowserWidget extends WidgetBase {
+       [$this->fieldDefinition->getName(), 'target_id']
+     );
+ 
+-    $user_input = $form_state->getUserInput();
+-
+-    $ief_submit = (!empty($user_input['_triggering_element_name']) && strpos($user_input['_triggering_element_name'], 'ief-edit-submit') === 0);
+-
+-    if (!$ief_submit || !NestedArray::keyExists($form_state->getUserInput(), $target_id_element_path)) {
++    if (!NestedArray::keyExists($form_state->getUserInput() ?: [], $target_id_element_path)) {
+       return FALSE;
+     }
+ 

@@ -1,0 +1,12 @@
+uuid: 50b9ac02-d5da-4bf7-8af8-cfd13103b1eb
+langcode: en
+status: true
+dependencies: {  }
+id: block__field_direction_row_reverse
+label: 'Row (reverse)'
+classes: block__field--row-reverse
+type: component
+group: block_direction
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 74

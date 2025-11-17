@@ -1,0 +1,47 @@
+diff --git a/src/Form/DuplicateNodeEntitySettingsForm.php b/src/Form/DuplicateNodeEntitySettingsForm.php
+index 74efc19..b4b5bbe 100644
+--- a/src/Form/DuplicateNodeEntitySettingsForm.php
++++ b/src/Form/DuplicateNodeEntitySettingsForm.php
+@@ -6,6 +6,7 @@ use Drupal\Core\Config\ConfigFactoryInterface;
+ use Drupal\Core\Entity\EntityFieldManagerInterface;
+ use Drupal\Core\Entity\EntityTypeBundleInfoInterface;
+ use Drupal\Core\Form\ConfigFormBase;
++use Drupal\Core\Config\TypedConfigManagerInterface;
+ use Drupal\Core\Form\FormStateInterface;
+ use Drupal\field\Entity\FieldConfig;
+ use Symfony\Component\DependencyInjection\ContainerInterface;
+@@ -31,6 +32,13 @@ abstract class DuplicateNodeEntitySettingsForm extends ConfigFormBase implements
+    */
+   protected $configFactory;
+
++  /**
++   * The typed config manager.
++   *
++   * @var \Drupal\Core\Config\TypedConfigManagerInterface
++   */
++  protected TypedConfigManagerInterface $typedConfigManager;
++
+   /**
+    * The Entity Bundle Type Info.
+    *
+@@ -52,6 +60,7 @@ abstract class DuplicateNodeEntitySettingsForm extends ConfigFormBase implements
+   public static function create(ContainerInterface $container) {
+     return new static(
+       $container->get('config.factory'),
++      $container->get('config.typed'),
+       $container->get('entity_field.manager'),
+       $container->get('entity_type.bundle.info')
+     );
+@@ -88,9 +97,10 @@ abstract class DuplicateNodeEntitySettingsForm extends ConfigFormBase implements
+    * @param \Drupal\Core\Entity\EntityTypeBundleInfoInterface $entityTypeBundleInfo
+    *   The entity type bundle info provider.
+    */
+-  public function __construct(ConfigFactoryInterface $configFactory, EntityFieldManagerInterface $entityFieldManager, EntityTypeBundleInfoInterface $entityTypeBundleInfo) {
+-    parent::__construct($configFactory);
++  public function __construct(ConfigFactoryInterface $configFactory, TypedConfigManagerInterface $typedConfigManager, EntityFieldManagerInterface $entityFieldManager, EntityTypeBundleInfoInterface $entityTypeBundleInfo) {
++    parent::__construct($configFactory, $typedConfigManager);
+     $this->configFactory = $configFactory;
++    $this->typedConfigManager = $typedConfigManager;
+     $this->entityFieldManager = $entityFieldManager;
+     $this->entityTypeBundleInfo = $entityTypeBundleInfo;
+   }

@@ -1,0 +1,12 @@
+uuid: aa40c00e-230e-4008-adb5-f52923f2b710
+langcode: en
+status: true
+dependencies: {  }
+id: section__region_justify_content_center_narrow
+label: Center
+classes: section__region--justify-content-center-narrow
+type: section
+group: section_region_justify_content_narrow
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 506

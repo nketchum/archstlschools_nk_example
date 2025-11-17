@@ -1,0 +1,7 @@
+name: 'Archdiocese of St. Louis Schools Layouts'
+type: module
+description: 'Enhances Layout Builder blocks with dynamic CSS class generation based on field values, enabling content editors to control block styling.'
+package: Custom
+core_version_requirement: ^10 || ^11
+dependencies:
+  - drupal:layout_builder

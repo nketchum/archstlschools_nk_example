@@ -1,0 +1,10 @@
+uuid: 406aca8b-2536-484d-9c39-4e03e2c40c44
+langcode: en
+status: true
+dependencies: {  }
+id: section_width_max_narrow
+label: 'Max width (mobile)'
+multiselect: single
+form_type: checkboxes
+required: false
+weight: 20

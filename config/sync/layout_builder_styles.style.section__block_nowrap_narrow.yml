@@ -1,0 +1,12 @@
+uuid: 4e36587a-b63b-49e5-9525-d163f95442ed
+langcode: en
+status: true
+dependencies: {  }
+id: section__block_nowrap_narrow
+label: 'No wrap'
+classes: section__block--nowrap-narrow
+type: section
+group: section_wrap_narrow
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 396

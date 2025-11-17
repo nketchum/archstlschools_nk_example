@@ -1,0 +1,12 @@
+uuid: d02f8ab9-954d-4835-8530-d01fad8df4d6
+langcode: en
+status: true
+dependencies: {  }
+id: block__field_margin_right_auto_narrow
+label: Auto
+classes: block__field--margin-right-auto-narrow
+type: component
+group: block_margin_right_narrow
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 138

@@ -1,0 +1,12 @@
+uuid: b429e1d5-6540-4b50-b04d-7762d660795f
+langcode: en
+status: true
+dependencies: {  }
+id: block__field_align_items_end
+label: End
+classes: block__field--align-items-end
+type: component
+group: block_align_items
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 4

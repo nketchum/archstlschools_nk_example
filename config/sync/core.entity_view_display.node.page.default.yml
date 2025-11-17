@@ -1,0 +1,27 @@
+uuid: 3cbddf4e-bf67-4304-ac35-5758a09eb1a0
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.node.page.field_banner
+    - field.field.node.page.field_body
+    - field.field.node.page.field_full_width_bgcolor
+    - field.field.node.page.layout_builder__layout
+    - field.field.node.page.protected
+    - node.type.page
+  module:
+    - user
+id: node.page.default
+targetEntityType: node
+bundle: page
+mode: default
+content: {  }
+hidden:
+  field_banner: true
+  field_body: true
+  field_full_width_bgcolor: true
+  langcode: true
+  layout_builder__layout: true
+  links: true
+  protected: true
+  search_api_excerpt: true

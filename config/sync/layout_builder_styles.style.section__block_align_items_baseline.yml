@@ -1,0 +1,12 @@
+uuid: 5883df22-5c8a-4c79-a610-8f096e5a5c7a
+langcode: en
+status: true
+dependencies: {  }
+id: section__block_align_items_baseline
+label: Baseline
+classes: section__block--align-items-baseline
+type: section
+group: section_align_items
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 243

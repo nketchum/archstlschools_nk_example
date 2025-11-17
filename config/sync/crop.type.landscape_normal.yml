@@ -1,0 +1,12 @@
+uuid: bdac0dd4-7ca5-4913-a6d3-d747c1ddc114
+langcode: en
+status: true
+dependencies: {  }
+label: 'Landscape (3:2)'
+id: landscape_normal
+description: ''
+aspect_ratio: '3:2'
+soft_limit_width: 800
+soft_limit_height: null
+hard_limit_width: null
+hard_limit_height: null

@@ -1,0 +1,29 @@
+uuid: 5a5ed3dc-7875-4562-a826-5335d3d81e3c
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:full_html:ea436b17-a6c9-4ccb-90ef-3a80a00b8db8'
+  module:
+    - block_class
+    - block_content
+  theme:
+    - archstlschools
+third_party_settings:
+  block_class:
+    classes: footer-icons
+id: archstlschools_footericons
+theme: archstlschools
+region: footer
+weight: -9
+provider: null
+plugin: 'block_content:ea436b17-a6c9-4ccb-90ef-3a80a00b8db8'
+settings:
+  id: 'block_content:ea436b17-a6c9-4ccb-90ef-3a80a00b8db8'
+  label: 'Footer icons'
+  label_display: '0'
+  provider: block_content
+  status: true
+  info: ''
+  view_mode: full
+visibility: {  }

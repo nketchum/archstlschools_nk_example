@@ -1,0 +1,20 @@
+uuid: b1fcfa97-4853-4ed7-bb1c-15d6946f0bb6
+langcode: en
+status: true
+dependencies:
+  theme:
+    - archstlschools
+_core:
+  default_config_hash: ABoKnlk20KHqZRw_2Qr4EvaFvH4lnQ2nuhunHeE1JIU
+id: archstlschools_local_actions
+theme: archstlschools
+region: content
+weight: -5
+provider: null
+plugin: local_actions_block
+settings:
+  id: local_actions_block
+  label: 'Primary admin actions'
+  label_display: '0'
+  provider: core
+visibility: {  }

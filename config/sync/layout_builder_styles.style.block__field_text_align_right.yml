@@ -1,0 +1,12 @@
+uuid: 0f238d0f-e7bd-407b-9d30-cec5598e9aa0
+langcode: en
+status: true
+dependencies: {  }
+id: block__field_text_align_right
+label: Right
+classes: block__field--text-align-right
+type: component
+group: block_text_align
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 215

@@ -1,0 +1,10 @@
+uuid: 851e3704-bf77-4479-998d-11886765fc92
+langcode: en
+status: true
+dependencies: {  }
+id: block_text_align_narrow
+label: 'Text align (mobile)'
+multiselect: single
+form_type: checkboxes
+required: false
+weight: 34

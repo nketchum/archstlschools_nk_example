@@ -1,0 +1,12 @@
+uuid: 0eaf0720-c7fd-4af8-afc9-15c5417af07e
+langcode: en
+status: true
+dependencies: {  }
+id: section__block_background_blue_gradient
+label: 'Blue gradient'
+classes: section__block--background-blue-gradient
+type: section
+group: section_background
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 255

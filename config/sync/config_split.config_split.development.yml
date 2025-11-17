@@ -1,0 +1,20 @@
+uuid: 53d8f716-7706-4ef6-a45b-17ce3252937e
+langcode: en
+status: true
+dependencies: {  }
+id: development
+label: Development
+description: ''
+weight: 0
+stackable: false
+no_patching: false
+storage: folder
+folder: ../config/development
+module:
+  devel: 0
+theme: {  }
+complete_list:
+  - devel.settings
+  - devel.toolbar.settings
+  - system.performance
+partial_list: {  }

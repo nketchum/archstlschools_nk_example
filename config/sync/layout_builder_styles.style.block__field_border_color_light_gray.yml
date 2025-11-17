@@ -1,0 +1,12 @@
+uuid: 6668c0a1-03ff-4af1-a054-389dcff7a377
+langcode: en
+status: true
+dependencies: {  }
+id: block__field_border_color_light_gray
+label: 'Light gray'
+classes: block__field--border-color-light-grey
+type: component
+group: block_border_color
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 36

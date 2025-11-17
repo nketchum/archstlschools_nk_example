@@ -1,0 +1,24 @@
+uuid: 0bfdb605-a9f7-4a13-a9d7-0f0140bc6beb
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.page_header
+    - field.field.block_content.page_header.field_header_content
+  module:
+    - text
+id: block_content.page_header.default
+targetEntityType: block_content
+bundle: page_header
+mode: default
+content:
+  field_header_content:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
+hidden:
+  langcode: true
+  search_api_excerpt: true

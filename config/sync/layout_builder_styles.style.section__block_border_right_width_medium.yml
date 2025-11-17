@@ -1,0 +1,12 @@
+uuid: 5e3a5e95-15ef-42fd-9aa0-4dcf760e3c55
+langcode: en
+status: true
+dependencies: {  }
+id: section__block_border_right_width_medium
+label: Medium
+classes: section__block--border-right-width-medium
+type: section
+group: section_border_right_width
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 295

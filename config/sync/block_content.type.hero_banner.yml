@@ -1,0 +1,8 @@
+uuid: 0bc49002-9096-470d-ab21-02a364b2e3b3
+langcode: en
+status: true
+dependencies: {  }
+id: hero_banner
+label: 'Hero banner'
+revision: false
+description: 'Provides a large full-width banner that reaches the very top of the page.'

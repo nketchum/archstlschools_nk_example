@@ -1,0 +1,77 @@
+uuid: 7cf0a95d-929e-48c1-a2a0-1aab176f707c
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.fast_fact
+    - field.field.block_content.fast_fact.field_fast_fact_bottom_text
+    - field.field.block_content.fast_fact.field_fast_fact_prefix
+    - field.field.block_content.fast_fact.field_fast_fact_suffix
+    - field.field.block_content.fast_fact.field_fast_fact_top_text
+    - field.field.block_content.fast_fact.field_primary_metric_alternative
+    - field.field.block_content.fast_fact.field_primary_metric_number
+    - field.field.block_content.fast_fact.field_secondary_metric_number
+  module:
+    - text
+id: block_content.fast_fact.default
+targetEntityType: block_content
+bundle: fast_fact
+mode: default
+content:
+  field_fast_fact_bottom_text:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 6
+    region: content
+  field_fast_fact_prefix:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_fast_fact_suffix:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 5
+    region: content
+  field_fast_fact_top_text:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_primary_metric_alternative:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 4
+    region: content
+  field_primary_metric_number:
+    type: number_integer
+    label: hidden
+    settings:
+      thousand_separator: ''
+      prefix_suffix: true
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_secondary_metric_number:
+    type: number_integer
+    label: hidden
+    settings:
+      thousand_separator: ''
+      prefix_suffix: true
+    third_party_settings: {  }
+    weight: 3
+    region: content
+hidden:
+  langcode: true
+  search_api_excerpt: true

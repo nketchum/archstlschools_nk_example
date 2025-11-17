@@ -1,0 +1,10 @@
+uuid: 0e549ce2-1761-4564-80e0-2c83d9ae56cf
+langcode: en
+status: true
+dependencies: {  }
+id: block_gap_narrow
+label: 'Gap (mobile)'
+multiselect: single
+form_type: checkboxes
+required: false
+weight: -2

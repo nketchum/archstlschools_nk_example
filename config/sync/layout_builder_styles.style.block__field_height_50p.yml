@@ -1,0 +1,12 @@
+uuid: 8612777f-a613-42ed-a1e1-21834b4d3cf4
+langcode: en
+status: true
+dependencies: {  }
+id: block__field_height_50p
+label: 50%
+classes: block__field--height-50p
+type: component
+group: block_height
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 95

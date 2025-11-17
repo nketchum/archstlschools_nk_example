@@ -1,0 +1,12 @@
+uuid: 8b47df72-580e-46d6-9abe-829fb9c5632d
+langcode: en
+status: true
+dependencies: {  }
+id: block__field_padding_right_medium_narrow
+label: Medium
+classes: block__field--padding-right-medium-narrow
+type: component
+group: block_padding_right_narrow
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 198

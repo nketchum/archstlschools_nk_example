@@ -1,0 +1,17 @@
+@use 'variables' as *;
+
+nav {
+  .tabs {
+    display: flex;
+    margin-bottom: 30px;
+
+    a {
+      @include button-style();
+
+      &.is-active {
+        background-color: $blue;
+        color: white;
+      }
+    }
+  }
+}

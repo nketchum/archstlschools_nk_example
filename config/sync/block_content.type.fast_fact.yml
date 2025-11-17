@@ -1,0 +1,8 @@
+uuid: df5629ab-e77b-4799-81bf-4d8100a0f56f
+langcode: en
+status: true
+dependencies: {  }
+id: fast_fact
+label: 'Fast fact'
+revision: false
+description: 'Provides numerical or text facts, statistics, and similar metrics with optional animation.'

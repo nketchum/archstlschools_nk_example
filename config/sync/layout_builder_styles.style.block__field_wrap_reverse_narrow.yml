@@ -1,0 +1,12 @@
+uuid: 6348626f-921a-48c9-91da-014afbeacd92
+langcode: en
+status: true
+dependencies: {  }
+id: block__field_wrap_reverse_narrow
+label: 'Wrap reverse'
+classes: block__field--wrap-reverse-narrow
+type: component
+group: block_wrap_narrow
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 242

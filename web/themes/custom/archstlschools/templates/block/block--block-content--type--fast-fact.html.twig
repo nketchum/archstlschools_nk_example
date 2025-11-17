@@ -1,0 +1,70 @@
+{{ attach_library('archstlschools/fast-fact') }}
+
+{%
+  set classes = [
+    'block',
+    'fast-fact',
+    'block-' ~ configuration.provider|clean_class,
+    'block-' ~ plugin_id|clean_class,
+  ]
+%}
+<div{{ attributes.addClass(classes) }}>
+  {{ title_prefix }}
+  {% if label %}
+    <h2{{ title_attributes }}>{{ label }}</h2>
+  {% endif %}
+  {{ title_suffix }}
+
+  {% block content %}
+
+    {% if content.field_fast_fact_top_text['#items'] is not empty %}
+      <div class="fast-fact__top-text">{{ content.field_fast_fact_top_text['#items'].0.value|raw }}</div>
+    {% endif %}
+
+    {# Metric region #}
+    <div class="fast-fact__metric--region">
+      {% if content.field_fast_fact_prefix['#items'] is not empty %}
+        <div class="fast-fact__prefix">{{ content.field_fast_fact_prefix['#items'].0.value|raw }}</div>
+      {% endif %}
+
+      {# If both primary and secondary numerical fields are present, animate them. #}
+      {% if content.field_primary_metric_number['#items'] is not empty and content.field_secondary_metric_number['#items'] is not empty %}
+        <div class="fast-fact__metric--data animate">
+      {% else %}
+        <div class="fast-fact__metric--data">
+      {% endif %}
+
+        {% if content.field_primary_metric_number['#items'] is not empty %}
+
+          {# If a secondary metric is present, do not show the primary metric at first load. #}
+          {% if content.field_secondary_metric_number['#items'] is not empty %}
+            {% set primary_display = 'display: none;' %}
+          {% endif %}
+
+          <div class="fast-fact__metric-number__primary" style="{{ primary_display }}">{{ content.field_primary_metric_number['#items'].0.value|raw }}</div>
+
+        {% endif %}
+
+        {# Only print secondary metric if primary is present #}
+        {% if content.field_primary_metric_number['#items'] is not empty and content.field_secondary_metric_number['#items'] is not empty %}
+          <div class="fast-fact__metric-number__secondary">{{ content.field_secondary_metric_number['#items'].0.value|raw }}</div>
+        {% endif %}
+
+        {# Only print primary alternative metric if primary numerical metric is not present #}
+        {% if content.field_primary_metric_alternative['#items'] is not empty and content.field_primary_metric_number['#items'] is empty %}
+          <div class="fast-fact__metric__alternative">{{ content.field_primary_metric_alternative['#items'].0.value|raw }}</div>
+        {% endif %}
+      </div>
+
+      {% if content.field_fast_fact_suffix['#items'] is not empty %}
+        <div class="fast-fact__suffix">{{ content.field_fast_fact_suffix['#items'].0.value|raw }}</div>
+      {% endif %}
+
+    </div>
+
+    {% if content.field_fast_fact_bottom_text['#items'] is not empty %}
+      <div class="fast-fact__bottom-text">{{ content.field_fast_fact_bottom_text['#items'].0.value|raw }}</div>
+    {% endif %}
+
+  {% endblock %}
+</div>

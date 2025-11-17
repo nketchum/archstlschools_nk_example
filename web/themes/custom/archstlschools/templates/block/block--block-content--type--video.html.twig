@@ -1,0 +1,35 @@
+{{ attach_library('archstlschools/video-block') }}
+
+{% set block_content = content['#block_content'] %}
+{% set has_video = block_content.field_video.0 %}
+{% set has_youtube = block_content.field_youtube.0 %}
+
+{%
+set classes = [
+'block',
+'block-' ~ configuration.provider|clean_class,
+'block-' ~ plugin_id|clean_class,
+'block--block-content--type--video',
+has_video ? 'has-video-file',
+has_youtube ? 'has-youtube',
+ ]
+%}
+
+<div{{ attributes.addClass(classes) }}>
+ {{ title_prefix }}
+ {% if label %}
+<h2{{ title_attributes }}>{{ label }}</h2>
+ {% endif %}
+ {{ title_suffix }}
+ {% block content %}
+   {% if has_youtube %}
+     <div class="video-youtube">
+       {{ content.field_youtube }}
+     </div>
+   {% elseif has_video %}
+     <div class="video-file">
+       {{ content.field_video }}
+     </div>
+   {% endif %}
+ {% endblock %}
+</div>

@@ -1,0 +1,12 @@
+uuid: 95f03deb-9dbb-4701-9725-17b6ae5de716
+langcode: en
+status: true
+dependencies: {  }
+id: section__block_text_align_right
+label: Right
+classes: section__block--text-align-right
+type: section
+group: section_text_align
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 451

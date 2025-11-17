@@ -1,0 +1,23 @@
+uuid: cac80f76-7f5d-4987-b55f-48c607ce0b93
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.card
+    - field.storage.block_content.field_bgcolor
+  module:
+    - options
+id: block_content.card.field_bgcolor
+field_name: field_bgcolor
+entity_type: block_content
+bundle: card
+label: 'Background color'
+description: 'Choose black if the background is a light color, and vice versa.'
+required: true
+translatable: false
+default_value:
+  -
+    value: black
+default_value_callback: ''
+settings: {  }
+field_type: list_string

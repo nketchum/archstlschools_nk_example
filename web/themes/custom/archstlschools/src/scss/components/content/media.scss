@@ -1,0 +1,80 @@
+@use '../../global/variables' as *;
+
+.text-formatted {
+  // Figure wraps media if caption is present,
+  // otherwise the figure element is absent,
+  // so we need to target both scenarios.
+  figure,
+  .media {
+    margin-bottom: 0.875em;
+    margin-top: 0.875em;
+
+    &.align-left,
+    &.align-right {
+      width: 50%;
+    }
+
+    &.align-left {
+      margin-right: 2.4em;
+    }
+
+    &.align-right {
+      margin-left: 2.4em;
+    }
+
+    @media (min-width: $desktop_min) {
+      &.align-left {
+        margin-left: -2em;
+      }
+
+      &.align-right {
+        margin-right: -2em;
+      }
+    }
+
+    & .media--view-mode-default,
+    &.media--view-mode-default {
+      img {
+        border-radius: 10px;
+      }
+    }
+  }
+}
+
+figcaption {
+  font-size: $font-size-small;
+  color: $dark;
+  font-size: 0.875em;
+}
+
+.media.align-center {
+  display: flex;
+  justify-content: center;
+}
+
+// Youtube videos will load
+// wide and too short if not
+// styled.
+.media-oembed-content {
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  height: auto;
+}
+
+
+.media--view-mode-post {
+  img {
+    border-radius: 10px;
+  }
+}
+.field--name-field-caption,
+.field--name-field-credit {
+  color: $dark;
+}
+.field--name-field-caption {
+  margin: 1em 0 0;
+}
+.field--name-field-credit {
+  font-style: italic;
+  margin: 0 0 1em;
+}

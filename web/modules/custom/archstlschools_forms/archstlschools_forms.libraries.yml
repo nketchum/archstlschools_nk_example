@@ -1,0 +1,18 @@
+# Overrides Views "Reset" button for school search views.
+# Forces complete URL reset by reloading the page without query parameters,
+# ensuring the view returns to its default unfiltered state.
+views_reset_clear:
+  version: 1.x
+  js:
+    js/views_reset_clear.js: {}
+  dependencies:
+    - core/drupal
+    - core/jquery
+    - core/once
+toggle-proximity-field:
+  version: 1.0
+  js:
+    js/toggle-proximity-field.js: {}
+  dependencies:
+    - core/jquery
+    - core/drupal

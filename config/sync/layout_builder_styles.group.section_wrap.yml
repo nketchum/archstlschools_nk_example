@@ -1,0 +1,10 @@
+uuid: 890c3c84-8d7a-436c-8ebe-f958fe14d097
+langcode: en
+status: true
+dependencies: {  }
+id: section_wrap
+label: 'Wrap (desktop)'
+multiselect: single
+form_type: checkboxes
+required: false
+weight: 51

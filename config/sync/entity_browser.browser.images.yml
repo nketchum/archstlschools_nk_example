@@ -1,0 +1,42 @@
+uuid: 5567bdc0-10ea-4793-9c1b-3ea1d208aa3a
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.image_entity_browser
+  module:
+    - views
+name: images
+label: Images
+display: modal
+display_configuration:
+  width: ''
+  height: ''
+  link_text: 'Select media'
+  auto_open: false
+selection_display: no_display
+selection_display_configuration: {  }
+widget_selector: tabs
+widget_selector_configuration: {  }
+widgets:
+  9b0fdbb1-e812-4792-8e83-30288a3560e6:
+    id: media_image_upload
+    uuid: 9b0fdbb1-e812-4792-8e83-30288a3560e6
+    label: 'Upload new image'
+    weight: -9
+    settings:
+      submit_text: 'Insert selected'
+      upload_location: 'public://'
+      multiple: false
+      extensions: 'jpg jpeg png gif webp'
+      media_type: image
+  aca90774-ce8f-4f94-adea-69f4fdcdb204:
+    id: view
+    uuid: aca90774-ce8f-4f94-adea-69f4fdcdb204
+    label: 'Browse images'
+    weight: -10
+    settings:
+      submit_text: 'Insert selected'
+      auto_select: false
+      view: image_entity_browser
+      view_display: entity_browser_1

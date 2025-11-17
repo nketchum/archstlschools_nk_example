@@ -1,0 +1,739 @@
+uuid: 8de5e372-9ff3-4239-81fc-75f5ac25932f
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.base_field_override.node.school.title
+    - core.entity_view_mode.node.teaser
+    - field.field.node.school.field_address
+    - field.field.node.school.field_administrator_email
+    - field.field.node.school.field_administrator_name
+    - field.field.node.school.field_administrator_title
+    - field.field.node.school.field_body
+    - field.field.node.school.field_building_photo
+    - field.field.node.school.field_geofield
+    - field.field.node.school.field_grades
+    - field.field.node.school.field_grades_display
+    - field.field.node.school.field_school_logo
+    - field.field.node.school.field_school_type
+    - field.field.node.school.field_telephone
+    - field.field.node.school.field_website
+    - node.type.school
+  module:
+    - archstlschools_layouts
+    - image
+    - layout_builder
+    - text
+    - user
+third_party_settings:
+  layout_builder:
+    enabled: true
+    allow_custom: false
+    sections:
+      -
+        layout_id: two_col_center_split
+        layout_settings:
+          label: ''
+          context_mapping: {  }
+          layout_builder_styles_style:
+            - ''
+            - ''
+            - ''
+            - ''
+            - section__block_background_very_light_gradient_top_btm
+            - section__block_background_very_light_gradient_top_btm_narrow
+            - section__block_border_left_width_thin
+            - section__block_border_right_width_thin
+            - section__block_border_bottom_width_thin
+            - section__block_border_bottom_width_thin_narrow
+            - section__block_border_left_width_thin_narrow
+            - section__block_border_right_width_thin_narrow
+            - section__block_border_top_width_thin
+            - section__block_border_top_width_thin_narrow
+            - section__block_border_color_very_light_grey
+            - section__block_border_color_very_light_grey_narrow
+            - section__block_margin_bottom_large
+            - section__block_margin_bottom_medium_narrow
+            - section__block_padding_bottom_medium
+            - section__block_padding_bottom_small_narrow
+            - section__block_border_radius_medium
+            - section__block_border_radius_small_narrow
+            - ''
+            - ''
+            - section__region_direction_column_reverse_narrow
+            - ''
+            - ''
+            - ''
+            - section__block_fade_in
+            - ''
+            - ''
+            - ''
+            - section__region_gap_medium
+            - ''
+            - ''
+            - ''
+            - ''
+            - ''
+            - ''
+            - ''
+            - ''
+            - ''
+            - ''
+            - ''
+            - section__block_padding_left_medium
+            - section__block_padding_left_small_narrow
+            - ''
+            - ''
+            - ''
+            - ''
+            - ''
+            - ''
+            - section__block_padding_right_medium
+            - section__block_padding_right_small_narrow
+            - ''
+            - ''
+            - ''
+            - ''
+            - section__block_padding_top_medium
+            - section__block_padding_top_small_narrow
+            - ''
+            - ''
+            - section__block_nowrap
+            - ''
+        components:
+          cf114c43-0e53-4985-ab81-1783a7784468:
+            uuid: cf114c43-0e53-4985-ab81-1783a7784468
+            region: center_top
+            configuration:
+              id: 'field_block:node:school:title'
+              label: Name
+              label_display: '0'
+              provider: layout_builder
+              context_mapping:
+                entity: layout_builder.entity
+                view_mode: view_mode
+              formatter:
+                type: string
+                label: hidden
+                settings:
+                  link_to_entity: true
+                third_party_settings: {  }
+            weight: 0
+            additional:
+              layout_builder_styles_style:
+                - ''
+          6fb9e15a-02d9-4e4f-8312-6f213ace4947:
+            uuid: 6fb9e15a-02d9-4e4f-8312-6f213ace4947
+            region: center_top
+            configuration:
+              id: 'field_block:node:school:field_address'
+              label: Address
+              label_display: '0'
+              provider: layout_builder
+              context_mapping:
+                entity: layout_builder.entity
+                view_mode: view_mode
+              formatter:
+                type: city_state_address
+                label: hidden
+                settings: {  }
+                third_party_settings:
+                  field_label:
+                    label_class: ''
+                    label_value: ''
+                    label_tag: ''
+            weight: 1
+            additional:
+              layout_builder_styles_style:
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - block__field_font_size_baseline_large
+                - block__field_font_size_baseline_large_narrow
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+          649ccdfe-f723-46eb-a0a4-6c88a5f2b84a:
+            uuid: 649ccdfe-f723-46eb-a0a4-6c88a5f2b84a
+            region: center_top
+            configuration:
+              id: 'field_block:node:school:field_grades_display'
+              label: Grades
+              label_display: '0'
+              provider: layout_builder
+              context_mapping:
+                entity: layout_builder.entity
+                view_mode: view_mode
+              formatter:
+                type: string
+                label: hidden
+                settings:
+                  link_to_entity: false
+                third_party_settings:
+                  field_label:
+                    label_class: ''
+                    label_value: ''
+                    label_tag: ''
+            weight: 2
+            additional:
+              layout_builder_styles_style:
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - block__field_border_bottom_width_thin
+                - ''
+                - ''
+                - ''
+                - block__field_border_color_very_light_grey
+                - ''
+                - block__field_margin_bottom_small
+                - ''
+                - block__field_padding_bottom_medium
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+          1d230ff1-2411-4e57-8e81-b76af733f22a:
+            uuid: 1d230ff1-2411-4e57-8e81-b76af733f22a
+            region: left
+            configuration:
+              id: 'field_block:node:school:field_building_photo'
+              label: 'Building photo'
+              label_display: '0'
+              provider: layout_builder
+              context_mapping:
+                entity: layout_builder.entity
+                view_mode: view_mode
+              formatter:
+                type: image
+                label: hidden
+                settings:
+                  image_link: ''
+                  image_style: square_auto
+                  image_loading:
+                    attribute: lazy
+                third_party_settings:
+                  field_label:
+                    label_class: ''
+                    label_value: ''
+                    label_tag: ''
+            weight: 0
+            additional:
+              layout_builder_styles_style:
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - block__field_display_hide_narrow
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+          fe88b18e-81e2-4d83-9aa8-ae39e9b1e614:
+            uuid: fe88b18e-81e2-4d83-9aa8-ae39e9b1e614
+            region: right
+            configuration:
+              id: 'field_block:node:school:field_school_logo'
+              label: 'School logo'
+              label_display: '0'
+              provider: layout_builder
+              context_mapping:
+                entity: layout_builder.entity
+                view_mode: view_mode
+              formatter:
+                type: image
+                label: hidden
+                settings:
+                  image_link: ''
+                  image_style: ''
+                  image_loading:
+                    attribute: lazy
+                third_party_settings:
+                  field_label:
+                    label_class: ''
+                    label_value: ''
+                    label_tag: ''
+            weight: 0
+            additional:
+              layout_builder_styles_style:
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - block__field_display_hide_narrow
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - block__field_justify_content_center
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+          26185631-6078-4205-a26e-e60d294d2b99:
+            uuid: 26185631-6078-4205-a26e-e60d294d2b99
+            region: center_bl
+            configuration:
+              id: 'field_block:node:school:field_website'
+              label: Website
+              label_display: '0'
+              provider: layout_builder
+              context_mapping:
+                entity: layout_builder.entity
+                view_mode: view_mode
+              formatter:
+                type: link
+                label: hidden
+                settings:
+                  trim_length: 80
+                  url_only: false
+                  url_plain: false
+                  rel: '0'
+                  target: _blank
+                third_party_settings:
+                  field_label:
+                    label_class: ''
+                    label_value: ''
+                    label_tag: ''
+            weight: 0
+            additional:
+              layout_builder_styles_style:
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - block__field_border_bottom_width_thin_narrow
+                - ''
+                - ''
+                - ''
+                - block__field_border_color_very_light_grey_narrow
+                - ''
+                - ''
+                - ''
+                - block__field_padding_bottom_small_narrow
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - block__field_margin_top_small_narrow
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+          55437e3d-6286-4192-a313-80b16c3eb4ec:
+            uuid: 55437e3d-6286-4192-a313-80b16c3eb4ec
+            region: center_br
+            configuration:
+              id: 'field_block:node:school:field_telephone'
+              label: Telephone
+              label_display: '0'
+              provider: layout_builder
+              context_mapping:
+                entity: layout_builder.entity
+                view_mode: view_mode
+              formatter:
+                type: telephone_link
+                label: hidden
+                settings:
+                  title: ''
+                third_party_settings:
+                  field_label:
+                    label_class: ''
+                    label_value: ''
+                    label_tag: ''
+            weight: 0
+            additional:
+              layout_builder_styles_style:
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - block__field_margin_bottom_small
+                - block__field_margin_bottom_small_narrow
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - block__field_font_size_baseline_small_narrow
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - block__field_padding_left_medium_narrow
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - block__field_padding_top_small_narrow
+                - ''
+                - ''
+                - ''
+                - ''
+          3c48248e-e221-4bb8-baf5-3962d23f2dd6:
+            uuid: 3c48248e-e221-4bb8-baf5-3962d23f2dd6
+            region: center_br
+            configuration:
+              id: 'field_block:node:school:field_address'
+              label: Address
+              label_display: '0'
+              provider: layout_builder
+              context_mapping:
+                entity: layout_builder.entity
+                view_mode: view_mode
+              formatter:
+                type: directions_address
+                label: hidden
+                settings: {  }
+                third_party_settings:
+                  field_label:
+                    label_class: ''
+                    label_value: ''
+                    label_tag: ''
+            weight: 1
+            additional:
+              layout_builder_styles_style:
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - block__field_font_size_baseline_small_narrow
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - block__field_padding_left_medium_narrow
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - block__field_margin_top_small_narrow
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+        third_party_settings: {  }
+id: node.school.teaser
+targetEntityType: node
+bundle: school
+mode: teaser
+content:
+  field_body:
+    type: text_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_building_photo:
+    type: image
+    label: above
+    settings:
+      image_link: ''
+      image_style: ''
+      image_loading:
+        attribute: lazy
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_school_logo:
+    type: image
+    label: above
+    settings:
+      image_link: ''
+      image_style: ''
+      image_loading:
+        attribute: lazy
+    third_party_settings: {  }
+    weight: 2
+    region: content
+hidden:
+  field_address: true
+  field_administrator_email: true
+  field_administrator_name: true
+  field_administrator_title: true
+  field_geofield: true
+  field_grades: true
+  field_grades_display: true
+  field_school_type: true
+  field_telephone: true
+  field_website: true
+  langcode: true
+  links: true
+  search_api_excerpt: true

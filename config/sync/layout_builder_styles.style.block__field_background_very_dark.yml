@@ -1,0 +1,12 @@
+uuid: a2da8963-8d70-4554-a50c-76c091442e52
+langcode: en
+status: true
+dependencies: {  }
+id: block__field_background_very_dark
+label: 'Very dark'
+classes: block__field--background-very-dark
+type: component
+group: block_background
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 18

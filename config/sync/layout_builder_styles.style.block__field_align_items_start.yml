@@ -1,0 +1,12 @@
+uuid: 621613dc-2c11-46a3-ae80-10763d29e178
+langcode: en
+status: true
+dependencies: {  }
+id: block__field_align_items_start
+label: Start
+classes: block__field--align-items-start
+type: component
+group: block_align_items
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 6

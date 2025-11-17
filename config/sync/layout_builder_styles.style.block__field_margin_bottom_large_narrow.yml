@@ -1,0 +1,12 @@
+uuid: b28117c9-83a1-4e9d-9699-766efce01c7c
+langcode: en
+status: true
+dependencies: {  }
+id: block__field_margin_bottom_large_narrow
+label: Large
+classes: block__field--margin-bottom-large-narrow
+type: component
+group: block_margin_bottom_narrow
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 120

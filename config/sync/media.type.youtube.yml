@@ -1,0 +1,17 @@
+uuid: 6a52fd42-e06f-4b44-b2f5-3c0c5c6749da
+langcode: en
+status: true
+dependencies: {  }
+id: youtube
+label: YouTube
+description: 'Provides a YouTube media type.'
+source: 'oembed:video'
+queue_thumbnail_downloads: false
+new_revision: false
+source_configuration:
+  source_field: field_media_oembed_video
+  thumbnails_directory: 'public://youtube/[date:custom:Y-m]'
+  providers:
+    - YouTube
+field_map:
+  title: name

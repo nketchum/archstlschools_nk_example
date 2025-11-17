@@ -1,0 +1,12 @@
+uuid: 605ff1b4-693d-4226-8d14-1a6365463808
+langcode: en
+status: true
+dependencies: {  }
+label: 'Landscape (4:1)'
+id: landscape_panorama
+description: ''
+aspect_ratio: '4:1'
+soft_limit_width: 800
+soft_limit_height: null
+hard_limit_width: null
+hard_limit_height: null

@@ -1,0 +1,12 @@
+uuid: a9d55a0e-3b1c-408f-9ad7-c8979e0b82cb
+langcode: en
+status: true
+dependencies: {  }
+id: block__field_height_25p_narrow
+label: 25%
+classes: block__field--height-25p-narrow
+type: component
+group: block_height_narrow
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 92

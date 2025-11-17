@@ -1,0 +1,10 @@
+uuid: fc69cf83-1393-4f1a-8193-d67b72a9e412
+langcode: en
+status: true
+dependencies: {  }
+id: section_breakout
+label: 'Breakout (desktop)'
+multiselect: single
+form_type: checkboxes
+required: false
+weight: -21

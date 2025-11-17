@@ -1,0 +1,16 @@
+{# {% extends "block.html.twig" %} #}
+{#
+/**
+ * @file
+ * Theme override for tabs.
+ */
+#}
+{% block content %}
+  <div id="block-archstlschools-local-tasks" class="contextual-region block block-core block-local-tasks-block">
+    {% if content %}
+      <nav class="tabs flex" role="navigation" aria-label="{{ 'Tabs'|t }}">
+        {{ content }}
+      </nav>
+    {% endif %}
+  </div>
+{% endblock %}

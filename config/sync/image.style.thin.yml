@@ -1,0 +1,26 @@
+uuid: 08949e51-6c2c-4dac-bb90-09ae4c3dd42c
+langcode: en
+status: true
+dependencies:
+  config:
+    - crop.type.thin
+  module:
+    - crop
+name: thin
+label: 'Thin (6:1)'
+effects:
+  f9fd05e9-7937-4460-9515-5b85dd29beb7:
+    uuid: f9fd05e9-7937-4460-9515-5b85dd29beb7
+    id: crop_crop
+    weight: 1
+    data:
+      crop_type: thin
+      automatic_crop_provider: null
+  09c7a943-7913-4cde-a9c5-ebb34b3e363f:
+    uuid: 09c7a943-7913-4cde-a9c5-ebb34b3e363f
+    id: image_scale
+    weight: 2
+    data:
+      width: 1600
+      height: null
+      upscale: true

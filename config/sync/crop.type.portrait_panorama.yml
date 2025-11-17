@@ -1,0 +1,12 @@
+uuid: 4c865059-d2ff-49ee-9381-6b75ab43f8e8
+langcode: en
+status: true
+dependencies: {  }
+label: 'Portrait (1:4)'
+id: portrait_panorama
+description: ''
+aspect_ratio: '1:4'
+soft_limit_width: null
+soft_limit_height: null
+hard_limit_width: null
+hard_limit_height: null

@@ -1,0 +1,12 @@
+uuid: 04ec7a83-7872-42fd-86da-873d6a2b657a
+langcode: en
+status: true
+dependencies: {  }
+id: block__field_padding_left_medium
+label: Medium
+classes: block__field--padding-left-medium
+type: component
+group: block_padding_left
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 187

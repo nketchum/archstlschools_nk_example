@@ -1,0 +1,12 @@
+uuid: a2c6fa0f-9fd0-4795-858b-2bc62d1dab2a
+langcode: en
+status: true
+dependencies: {  }
+id: block__field_direction_column_reverse_narrow
+label: 'Column (reverse)'
+classes: block__field--direction-column-reverse-narrow
+type: component
+group: block_direction_narrow
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 71

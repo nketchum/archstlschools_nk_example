@@ -1,0 +1,12 @@
+uuid: e335da4f-2da3-43dd-a521-1796baf83272
+langcode: en
+status: true
+dependencies: {  }
+label: 'Thin (6:1)'
+id: thin
+description: ''
+aspect_ratio: '6:1'
+soft_limit_width: 1600
+soft_limit_height: 240
+hard_limit_width: 1600
+hard_limit_height: 240

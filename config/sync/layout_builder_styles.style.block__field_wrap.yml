@@ -1,0 +1,12 @@
+uuid: 4b91c93f-2210-41cd-b01b-ad89f3424e71
+langcode: en
+status: true
+dependencies: {  }
+id: block__field_wrap
+label: Wrap
+classes: block__field--wrap
+type: component
+group: block_wrap
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 239

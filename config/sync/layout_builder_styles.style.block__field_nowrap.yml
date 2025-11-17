@@ -1,0 +1,12 @@
+uuid: 5e37fcf5-08c3-4a67-bd0a-9ff59008860d
+langcode: en
+status: true
+dependencies: {  }
+id: block__field_nowrap
+label: 'No wrap'
+classes: block__field--nowrap
+type: component
+group: block_wrap
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 159

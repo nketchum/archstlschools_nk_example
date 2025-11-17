@@ -1,0 +1,5 @@
+name: 'Archdiocese of St. Louis Schools Navigation'
+type: module
+description: 'Enhances navigation by preserving active menu trails for filtered views and automatically activating menu items based on content type context.'
+package: Custom
+core_version_requirement: ^10 || ^11

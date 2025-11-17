@@ -1,0 +1,8 @@
+uuid: 284790c6-e703-4781-890d-63ed8600426d
+langcode: en
+status: true
+dependencies: {  }
+id: card
+label: Card
+revision: false
+description: 'Provides a custom card block type.'

@@ -1,0 +1,14 @@
+uuid: 56342a50-a0ad-471f-b291-1102a8676ec7
+langcode: en
+status: true
+dependencies:
+  module:
+    - flat_taxonomy
+third_party_settings:
+  flat_taxonomy:
+    flat: 1
+name: 'School type'
+vid: school_type
+description: 'Provides a taxonomy for school types.'
+weight: 0
+new_revision: false

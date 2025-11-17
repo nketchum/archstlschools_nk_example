@@ -1,0 +1,27 @@
+uuid: 914ce1cc-adec-42f1-9b61-59067bf3c7be
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+    - options
+id: node.field_full_width_bgcolor
+field_name: field_full_width_bgcolor
+entity_type: node
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: page__content--background-blue-gradient
+      label: 'Blue diagonal gradient'
+    -
+      value: page__content--background-gold-gradient
+      label: 'Gold diagonal gradient'
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

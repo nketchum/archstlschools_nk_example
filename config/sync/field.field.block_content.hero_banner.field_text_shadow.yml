@@ -1,0 +1,23 @@
+uuid: 4f4f75eb-c2cf-4509-988a-b8e94b6ddf9e
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.hero_banner
+    - field.storage.block_content.field_text_shadow
+  module:
+    - options
+id: block_content.hero_banner.field_text_shadow
+field_name: field_text_shadow
+entity_type: block_content
+bundle: hero_banner
+label: 'Text shadow'
+description: 'Optionally add a shadow underneath text for better visibility.'
+required: true
+translatable: false
+default_value:
+  -
+    value: none
+default_value_callback: ''
+settings: {  }
+field_type: list_string

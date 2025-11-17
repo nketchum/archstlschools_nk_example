@@ -1,0 +1,12 @@
+uuid: d9df940c-fdd8-4007-9020-c283027fab50
+langcode: en
+status: true
+dependencies: {  }
+id: block__field_margin_right_medium_narrow
+label: Medium
+classes: block__field--margin-right-medium-narrow
+type: component
+group: block_margin_right_narrow
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 146

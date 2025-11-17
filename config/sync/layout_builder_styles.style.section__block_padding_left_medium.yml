@@ -1,0 +1,12 @@
+uuid: eb7255b7-1d6b-44f0-a01e-fc6176adab5d
+langcode: en
+status: true
+dependencies: {  }
+id: section__block_padding_left_medium
+label: Medium
+classes: section__block--padding-left-medium
+type: section
+group: section_padding_left
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 423

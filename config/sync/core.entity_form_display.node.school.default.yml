@@ -1,0 +1,183 @@
+uuid: 2f9efca4-da83-4fdf-9d09-e0fc0caa64fc
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.node.school.field_address
+    - field.field.node.school.field_administrator_email
+    - field.field.node.school.field_administrator_name
+    - field.field.node.school.field_administrator_title
+    - field.field.node.school.field_body
+    - field.field.node.school.field_building_photo
+    - field.field.node.school.field_geofield
+    - field.field.node.school.field_grades
+    - field.field.node.school.field_grades_display
+    - field.field.node.school.field_school_logo
+    - field.field.node.school.field_school_type
+    - field.field.node.school.field_telephone
+    - field.field.node.school.field_website
+    - image.style.thumbnail
+    - node.type.school
+  module:
+    - address
+    - allowed_formats
+    - geofield
+    - image_widget_crop
+    - link
+    - path
+    - telephone
+    - text
+id: node.school.default
+targetEntityType: node
+bundle: school
+mode: default
+content:
+  field_address:
+    type: address_default
+    weight: 4
+    region: content
+    settings:
+      wrapper_type: fieldset
+    third_party_settings: {  }
+  field_administrator_email:
+    type: email_default
+    weight: 13
+    region: content
+    settings:
+      placeholder: ''
+      size: 60
+    third_party_settings: {  }
+  field_administrator_name:
+    type: string_textfield
+    weight: 11
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_administrator_title:
+    type: string_textfield
+    weight: 12
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_body:
+    type: text_textarea
+    weight: 8
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings:
+      allowed_formats:
+        hide_help: '1'
+        hide_guidelines: '1'
+  field_building_photo:
+    type: image_widget_crop
+    weight: 9
+    region: content
+    settings:
+      progress_indicator: throbber
+      preview_image_style: thumbnail
+      crop_preview_image_style: crop_thumbnail
+      crop_list:
+        - square
+      crop_types_required:
+        - square
+      warn_multiple_usages: true
+      show_crop_area: false
+      show_default_crop: true
+    third_party_settings: {  }
+  field_geofield:
+    type: geofield_latlon
+    weight: 5
+    region: content
+    settings:
+      html5_geolocation: false
+    third_party_settings: {  }
+  field_grades:
+    type: options_buttons
+    weight: 2
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_grades_display:
+    type: string_textfield
+    weight: 3
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_school_logo:
+    type: image_widget_crop
+    weight: 10
+    region: content
+    settings:
+      progress_indicator: throbber
+      preview_image_style: thumbnail
+      crop_preview_image_style: crop_thumbnail
+      crop_list:
+        - square
+      crop_types_required: {  }
+      warn_multiple_usages: true
+      show_crop_area: false
+      show_default_crop: true
+    third_party_settings: {  }
+  field_school_type:
+    type: options_buttons
+    weight: 1
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_telephone:
+    type: telephone_default
+    weight: 6
+    region: content
+    settings:
+      placeholder: ''
+    third_party_settings: {  }
+  field_website:
+    type: link_default
+    weight: 7
+    region: content
+    settings:
+      placeholder_url: ''
+      placeholder_title: ''
+    third_party_settings: {  }
+  langcode:
+    type: language_select
+    weight: 2
+    region: content
+    settings:
+      include_locked: true
+    third_party_settings: {  }
+  path:
+    type: path
+    weight: 15
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  status:
+    type: boolean_checkbox
+    weight: 16
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+  title:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  promote: true
+  revision_log: true
+  sticky: true
+  uid: true

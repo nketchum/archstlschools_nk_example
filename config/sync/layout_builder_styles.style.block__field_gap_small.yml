@@ -1,0 +1,12 @@
+uuid: a7f4b530-fb47-4c22-835e-7b5ca01c7b0f
+langcode: en
+status: true
+dependencies: {  }
+id: block__field_gap_small
+label: Small
+classes: block__field--gap-small
+type: component
+group: block_gap
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 89

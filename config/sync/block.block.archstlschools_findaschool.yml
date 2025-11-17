@@ -1,0 +1,29 @@
+uuid: ad68430c-5772-4c8c-8968-de954bb80b1d
+langcode: en
+status: true
+dependencies:
+  config:
+    - system.menu.find-a-school
+  module:
+    - system
+  theme:
+    - archstlschools
+id: archstlschools_findaschool
+theme: archstlschools
+region: content
+weight: -4
+provider: null
+plugin: 'system_menu_block:find-a-school'
+settings:
+  id: 'system_menu_block:find-a-school'
+  label: 'Find a School'
+  label_display: '0'
+  provider: system
+  level: 1
+  depth: null
+  expand_all_items: false
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: "/schools\r\n/schools/map"

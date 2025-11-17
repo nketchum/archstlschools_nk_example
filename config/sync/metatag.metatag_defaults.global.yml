@@ -1,0 +1,12 @@
+uuid: c6bb55ff-23ac-4247-84bc-385901920aae
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: sL588ui1E_8-2c_UupwyYxcqX2OVyMFp3HTLbbFqvPc
+id: global
+label: Global
+tags:
+  canonical_url: '[current-page:url]'
+  fb_app_id: '2869487576412044'
+  title: '[current-page:title] | [site:name]'

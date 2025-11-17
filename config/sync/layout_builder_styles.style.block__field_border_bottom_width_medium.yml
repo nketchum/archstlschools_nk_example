@@ -1,0 +1,12 @@
+uuid: 205a6011-cc4a-4d31-8c6f-0d77d6882596
+langcode: en
+status: true
+dependencies: {  }
+id: block__field_border_bottom_width_medium
+label: Medium
+classes: block__field--border-bottom-width-medium
+type: component
+group: block_border_bottom_width
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 26

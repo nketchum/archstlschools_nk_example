@@ -1,0 +1,10 @@
+uuid: f4531e6b-e241-43b5-b39a-c5b1717db369
+langcode: en
+status: true
+dependencies: {  }
+id: block_wrap
+label: 'Wrap (desktop)'
+multiselect: single
+form_type: checkboxes
+required: false
+weight: 49

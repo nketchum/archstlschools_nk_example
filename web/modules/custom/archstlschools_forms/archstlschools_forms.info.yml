@@ -1,0 +1,5 @@
+name: 'Archdiocese of St. Louis Schools Forms'
+type: module
+description: 'Provides intelligent ZIP code geocoding for school search, Layout Builder style organization, and form customizations throughout the site.'
+package: Custom
+core_version_requirement: ^10 || ^11

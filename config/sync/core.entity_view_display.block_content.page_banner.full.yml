@@ -1,0 +1,25 @@
+uuid: 98064a28-2709-4368-b37c-c3f422ac5540
+langcode: en
+status: false
+dependencies:
+  config:
+    - block_content.type.page_banner
+    - core.entity_view_mode.block_content.full
+    - field.field.block_content.page_banner.field_banner_content
+    - field.field.block_content.page_banner.field_bgcolor
+    - field.field.block_content.page_banner.field_image
+    - field.field.block_content.page_banner.field_text_shadow
+    - field.field.block_content.page_banner.field_top_gradient
+id: block_content.page_banner.full
+targetEntityType: block_content
+bundle: page_banner
+mode: full
+content: {  }
+hidden:
+  field_banner_content: true
+  field_bgcolor: true
+  field_image: true
+  field_text_shadow: true
+  field_top_gradient: true
+  langcode: true
+  search_api_excerpt: true

@@ -1,0 +1,58 @@
+uuid: 8ca92071-f3cc-4e7c-9242-0ba2e550a038
+langcode: en
+status: true
+dependencies:
+  module:
+    - linkit
+name: 'Simple HTML'
+format: simple_html
+weight: -8
+filters:
+  filter_autop:
+    id: filter_autop
+    provider: filter
+    status: true
+    weight: 10
+    settings: {  }
+  filter_html:
+    id: filter_html
+    provider: filter
+    status: false
+    weight: -10
+    settings:
+      allowed_html: '<a class="content__text-button">'
+      filter_html_help: true
+      filter_html_nofollow: true
+  filter_html_escape:
+    id: filter_html_escape
+    provider: filter
+    status: false
+    weight: 0
+    settings: {  }
+  filter_html_image_secure:
+    id: filter_html_image_secure
+    provider: filter
+    status: false
+    weight: -50
+    settings: {  }
+  filter_htmlcorrector:
+    id: filter_htmlcorrector
+    provider: filter
+    status: true
+    weight: -10
+    settings: {  }
+  filter_url:
+    id: filter_url
+    provider: filter
+    status: false
+    weight: 9
+    settings:
+      filter_url_length: 72
+  linkit:
+    id: linkit
+    provider: linkit
+    status: true
+    weight: 15
+    settings:
+      title: true
+      media_substitution: metadata

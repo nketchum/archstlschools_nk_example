@@ -1,0 +1,475 @@
+<?php
+
+use Drupal\views\ViewExecutable;
+use Drupal\Core\Form\FormStateInterface;
+use Symfony\Component\HttpFoundation\RedirectResponse;
+use Drupal\Core\Render\Element;
+use Drupal\Core\Url;
+
+/**
+ * @file
+ * Provides form customizations and views enhancements for school search.
+ *
+ * This module includes:
+ * - ZIP code geocoding and proximity-based school search functionality
+ * - Views exposed form customizations for school list/map displays
+ * - Layout Builder style field organization into categorized fieldsets
+ * - Taxonomy term form simplification
+ * - Search form customizations
+ */
+
+/**
+ * Implements hook_page_attachments().
+ *
+ * Attaches JavaScript library to /schools pages to clear stale URL parameters.
+ * This ensures the combined search functionality works correctly by resetting
+ * view filters when users navigate to the schools section.
+ */
+function archstlschools_forms_page_attachments(array &$attachments) {
+  $current_path = \Drupal::service('path.current')->getPath();
+  $alias = \Drupal::service('path_alias.manager')->getAliasByPath($current_path);
+
+  // Check if the URL alias starts with /schools and if so,
+  // include JavaScript that overrides the Views "Reset" button to
+  // perform a complete URL reset (clearing all query parameters).
+  // This ensures searches return to their default state properly.
+  if (strpos($alias, '/schools') === 0) {
+    $attachments['#attached']['library'][] = 'archstlschools_forms/views_reset_clear';
+  }
+}
+
+/**
+ * Implements hook_form_alter().
+ *
+ * Sets up Layout Builder forms to organize style options into categorized
+ * fieldsets. Applies to section configuration, block add, and block update forms.
+ *
+ * @param array $form
+ *   The form array, passed by reference.
+ * @param \Drupal\Core\Form\FormStateInterface $form_state
+ *   The current state of the form.
+ * @param string $form_id
+ *   The form ID.
+ *
+ * @see archstlschools_forms_group_layout_styles()
+ * @see archstlschools_forms_sync_hidden_values()
+ */
+function archstlschools_forms_form_alter(&$form, FormStateInterface $form_state, $form_id) {
+  if (
+    $form_id === 'layout_builder_configure_section' ||
+    $form_id === 'layout_builder_add_block' ||
+    $form_id === 'layout_builder_update_block'
+  ) {
+    $form['#after_build'][] = 'archstlschools_forms_group_layout_styles';
+    // Add validate handler to sync values
+    array_unshift($form['#validate'], 'archstlschools_forms_sync_hidden_values');
+  }
+}
+
+/**
+ * Implements hook_form_FORM_ID_alter() for taxonomy_term_form.
+ *
+ * Simplifies taxonomy term edit forms by hiding unnecessary UI elements.
+ * Removes the relations fieldset (containing term weight) and the advanced
+ * vertical tabs container to streamline the editing interface.
+ *
+ * @param array $form
+ *   The form array, passed by reference.
+ * @param \Drupal\Core\Form\FormStateInterface $form_state
+ *   The current state of the form.
+ * @param string $form_id
+ *   The form ID.
+ */
+function archstlschools_forms_form_taxonomy_term_form_alter(&$form, FormStateInterface $form_state, $form_id) {
+  # Hide the field
+  if (array_key_exists('relations', $form)) {
+    $form['relations']['#access'] = FALSE;
+  }
+
+  # Remove the styled container.
+  if (array_key_exists('advanced', $form) && in_array('vertical_tabs', $form['advanced'])) {
+    unset($form['advanced']);
+  }
+}
+
+/**
+ * Implements hook_views_pre_build().
+ *
+ * Handles intelligent search processing for the schools view (list and map).
+ * Implements three distinct search scenarios:
+ *
+ * 1. ZIP Code Search: When a 5-digit ZIP is entered, geocodes it and performs
+ *    proximity-based search, then redirects to clean URL with lat/lon params.
+ * 2. Text Search: When non-ZIP text is entered, switches to alphabetical
+ *    sorting by name and removes proximity filters.
+ * 3. No Search: When form is empty, defaults to alphabetical sorting.
+ *
+ * This preprocessing ensures users get relevant results whether they search
+ * by location (ZIP) or by name/city.
+ *
+ * @param \Drupal\views\ViewExecutable $view
+ *   The view object being built.
+ *
+ * @see archstlschools_forms_views_pre_render()
+ */
+function archstlschools_forms_views_pre_build(ViewExecutable $view) {
+  // Apply to list and map.
+  if ($view->id() !== 'schools' || !in_array($view->current_display, ['list','map'], TRUE)) {
+    return;
+  }
+
+  // Exposed inputs.
+  $input = $view->getExposedInput();
+
+  // Case 1: five-digit zip entered.
+  if (!empty($input['full']) && preg_match('/^\d{5}$/', $input['full'])) {
+    $zip = $input['full'];
+    $grades = $input['grades'];
+
+    // Use proximity limitation for the map only, where
+    // it makes sense to include this field.
+    if (in_array($view->current_display, ['map'])) {
+      $proximity = $input['field_geofield_proximity']['value'];
+    } else {
+      $proximity = '';
+    }
+
+    // Geocode the ZIP.
+    $geocoder = \Drupal::service('geocoder');
+    $result = $geocoder->geocode($zip . ', USA', ['openrouteservice']);
+
+    if ($result && ($first = $result->first())) {
+      $lat = $first->getCoordinates()->getLatitude();
+      $lon = $first->getCoordinates()->getLongitude();
+
+      // Clean query.
+      $new_query = [
+        'field_geofield_proximity' => [
+          'value' => $proximity,
+          'source_configuration' => [
+            'origin' => [
+              'lat' => $lat,
+              'lon' => $lon,
+            ],
+          ],
+        ],
+        'sort_by' => 'max-distance',
+        'sort_order' => 'ASC',
+      ];
+
+      // For repopulating form field.
+      $new_query['zip_display'] = $zip;
+      $new_query['grades'] = $grades;
+
+      // Only used to generate message above the map
+      // in the views_pre_render() function.
+      if ($proximity) {
+        $new_query['proximity'] = $proximity;
+      }
+
+      // Redirect so old params disappear from the URL.
+      $url = Url::fromRoute('<current>', [], ['query' => $new_query])->toString();
+      $response = new RedirectResponse($url);
+      $response->send();
+      exit;
+    }
+
+  }
+  // Case 2: non-ZIP entered in full.
+  elseif (!empty($input['full'])) {
+    // Convert "st " to "st. " (e.g., "St Louis" becomes "St. Louis").
+    $input['full'] = str_ireplace('st ', 'st. ', $input['full']);
+
+    unset($input['field_geofield_proximity']);
+    $input['sort_by'] = 'name';
+    $input['sort_order'] = 'ASC';
+    $view->setExposedInput($input);
+  }
+  // Case 3: nothing entered at all.
+  elseif (empty($input['sort_by'])) {
+    $input['sort_by'] = 'name';
+    $input['sort_order'] = 'ASC';
+    unset($input['field_geofield_proximity']);
+    $view->setExposedInput($input);
+  }
+}
+
+/**
+ * Implements hook_views_pre_render().
+ *
+ * Adds contextual messages above school search results to inform users about
+ * active proximity searches. Messages vary by view display:
+ *
+ * - List view: Shows "sorted nearest to farthest from ZIP"
+ * - Map view: Shows "schools within X miles of ZIP" (when proximity set)
+ *
+ * Also attaches JavaScript library to toggle proximity field visibility
+ * on the map display.
+ *
+ * @param \Drupal\views\ViewExecutable $view
+ *   The view object about to be rendered.
+ *
+ * @see archstlschools_forms_views_pre_build()
+ */
+function archstlschools_forms_views_pre_render(ViewExecutable $view) {
+  // Apply to school list and school map view exclusively.
+  if ($view->id() !== 'schools' || !in_array($view->current_display, ['list', 'map'], TRUE)) {
+    return;
+  }
+
+  // Show proximity box if there is a zip code
+  // present in the combined search field.
+  if ($view->current_display === 'map') {
+    $view->attachment_before[] = [
+      '#attached' => [
+        'library' => [
+          'archstlschools_forms/toggle-proximity-field',
+        ],
+      ],
+    ];
+  }
+
+  // Check if we have a zip in the query parameters.
+  $zip = \Drupal::request()->query->get('zip_display');
+
+  if (!empty($zip) && preg_match('/^\d{5}$/', $zip)) {
+    // Generate a message for proximity searches based
+    // on the current view being viewed.
+    if ($view->current_display === 'list') {
+      $markup = '<div class="zip-search-notice">' .
+                t('Showing schools sorted nearest to farthest from zipcode <strong>@zip</strong>.', ['@zip' => $zip]) .
+                '</div>';
+    } else if ($view->current_display === 'map') {
+      // Include promiximty mileage on map view.
+      $proximity = \Drupal::request()->query->get('proximity');
+      if ($proximity) {
+        $markup = '<div class="zip-search-notice">' .
+                t('Showing schools within <strong>@proximity miles</strong> of zipcode <strong>@zip</strong>.',
+                ['@proximity' => $proximity, '@zip' => $zip]) .
+                '</div>';
+      }
+    }
+
+    // Message appears directly above view
+    // results if zip was used.
+    $message = [
+      '#type' => 'container',
+      '#attributes' => [
+        'class' => ['zip-search-message'],
+      ],
+      '#markup' => $markup,
+    ];
+
+    $view->attachment_before[] = $message;
+  }
+}
+
+/**
+ * Implements hook_form_FORM_ID_alter() for views_exposed_form.
+ *
+ * Customizes the schools search form (list and map displays) by:
+ * - Repopulating the search field with ZIP code when proximity search is active
+ * - Reordering form elements for better UX
+ * - Changing the "All" grades option label
+ * - Adding helpful placeholder text
+ *
+ * @param array $form
+ *   The form array, passed by reference.
+ * @param \Drupal\Core\Form\FormStateInterface $form_state
+ *   The current state of the form.
+ * @param string $form_id
+ *   The form ID.
+ */
+function archstlschools_forms_form_views_exposed_form_alter(&$form, FormStateInterface $form_state, $form_id) {
+  if (
+    isset($form['#id']) &&
+    ($form['#id'] === 'views-exposed-form-schools-list' || $form['#id'] === 'views-exposed-form-schools-map')
+  ) {
+    $zip = \Drupal::request()->query->get('zip_display');
+
+    if (!empty($zip) && preg_match('/^\d{5}$/', $zip)) {
+      // If zip search, insert zip into field.
+      $form['full']['#attributes']['value'] = $zip;
+      $form['full']['#weight'] = 1;
+    }
+
+    // Reorder proximity field.
+    if (array_key_exists('field_geofield_proximity_wrapper', $form)) {
+      $form['field_geofield_proximity_wrapper']['#weight'] = 2;
+    }
+
+    // Change -Any- option for grades select.
+    if (array_key_exists('grades', $form)) {
+      $form['grades']['#options']['All'] = \Drupal::translation()->translate('All grades');
+      $form['grades']['#weight'] = 3;
+    }
+
+    $form['full']['#attributes']['title'] = \Drupal::translation()->translate('School name, city, or zip');
+  }
+}
+
+/**
+ * Implements hook_theme_suggestions_HOOK_alter() for forms.
+ *
+ * Adds custom theme suggestions for the schools exposed search form,
+ * allowing for granular template overrides per view display.
+ *
+ * @param array $suggestions
+ *   Theme suggestions array, passed by reference.
+ * @param array $variables
+ *   Template variables containing the form element.
+ */
+function archstlschools_forms_theme_suggestions_form_alter(array &$suggestions, array $variables) {
+  $form = $variables['element'];
+
+  if (isset($form['#id']) && $form['#id'] === 'views-exposed-form-schools-list') {
+    $suggestions[] = 'form__views_exposed_form__schools';
+    $suggestions[] = 'form__views_exposed_form__schools__list';
+  }
+}
+
+/**
+ * Implements hook_form_FORM_ID_alter() for search_form.
+ *
+ * Simplifies the site-wide search form by:
+ * - Adding placeholder text to search input
+ * - Removing the visible label
+ * - Hiding help link and advanced search options (content types, languages)
+ *
+ * Creates a cleaner, more streamlined search interface.
+ *
+ * @param array $form
+ *   The form array, passed by reference.
+ * @param \Drupal\Core\Form\FormStateInterface $form_state
+ *   The current state of the form.
+ * @param string $form_id
+ *   The form ID.
+ */
+function archstlschools_forms_form_search_form_alter(&$form, FormStateInterface $form_state, $form_id) {
+  $form['basic']['keys']['#placeholder'] = 'Enter keywords...';
+  unset($form['basic']['keys']['#title']);
+  unset($form['help_link']);
+  unset($form['advanced']['types-fieldset']);
+  unset($form['advanced']['lang-fieldset']);
+}
+
+/**
+ * Form validation handler to sync values from visible to hidden form elements.
+ *
+ * Layout Builder Styles fields are duplicated (visible in fieldsets, hidden at
+ * root level) to improve UX. This handler ensures values from the visible copies
+ * are properly synced back to the hidden originals that Layout Builder expects.
+ *
+ * @param array $form
+ *   The form array, passed by reference.
+ * @param \Drupal\Core\Form\FormStateInterface $form_state
+ *   The form state object containing submitted values.
+ *
+ * @see archstlschools_forms_group_layout_styles()
+ */
+function archstlschools_forms_sync_hidden_values(&$form, FormStateInterface $form_state) {
+  $values = $form_state->getValues();
+
+  // The values should already be at the top level thanks to #parents
+  // But let's make sure Layout Builder Styles sees them
+  foreach ($values as $key => $value) {
+    if (strpos($key, 'layout_builder_style') === 0) {
+      // Force set the value
+      $form_state->setValue($key, $value);
+    }
+  }
+}
+
+/**
+ * After build callback to organize Layout Builder style fields into fieldsets.
+ *
+ * Groups Layout Builder Styles fields by category (Alignments, Backgrounds,
+ * Borders, etc.) into collapsible fieldsets. Creates duplicate visible fields
+ * within fieldsets while hiding the originals, improving form usability by
+ * reducing clutter from dozens of individual style options.
+ *
+ * Categorization is keyword-based: fields containing "align" go to Alignments,
+ * "background" to Backgrounds, etc. Within each category, fields are sorted
+ * alphabetically.
+ *
+ * @param array $form
+ *   The form array, passed by reference.
+ * @param \Drupal\Core\Form\FormStateInterface $form_state
+ *   The form state object.
+ *
+ * @return array
+ *   The modified form array.
+ *
+ * @see archstlschools_forms_sync_hidden_values()
+ */
+function archstlschools_forms_group_layout_styles($form, FormStateInterface $form_state) {
+  // Define substring => category mappings
+  $style_categories = [
+    'align' => 'Alignments',
+    'background' => 'Backgrounds',
+    'border' => 'Borders',
+    'breakout' => 'Breakout',
+    'direction' => 'Display direction',
+    'display' => 'Display hiding',
+    'effect' => 'Effects',
+    'font' => 'Font size',
+    'gap' => 'Gaps',
+    'height' => 'Height',
+    'justify' => 'Justify',
+    'margin' => 'Margins',
+    'order' => 'Ordering',
+    'padding' => 'Padding',
+    'width' => 'Width',
+    'wrap' => 'Wrapping',
+  ];
+
+  $categorized_elements = [];
+
+  foreach (Element::children($form) as $key) {
+    if (strpos($key, 'layout_builder_style') === 0) {
+      // Check which category this style belongs to
+      foreach ($style_categories as $substring => $category) {
+        if (stripos($key, $substring) !== FALSE) {
+          $categorized_elements[$category][$key] = $form[$key];
+          break; // Stop after first match to avoid duplicates
+        }
+      }
+    }
+  }
+
+  // Sort categories alphabetically
+  ksort($categorized_elements);
+
+  // Create fieldsets for each category that has elements
+  $weight = 10;
+  foreach ($categorized_elements as $category => $elements) {
+    if (!empty($elements)) {
+      $fieldset_key = 'layout_styles_' . strtolower(str_replace(' ', '_', $category));
+      $form[$fieldset_key] = [
+        '#type' => 'details',
+        '#title' => t($category),
+        '#open' => FALSE,
+        '#weight' => $weight++,
+      ];
+
+      // Sort elements by their title alphabetically
+      uasort($elements, function($a, $b) {
+        $title_a = isset($a['#title']) ? (string)$a['#title'] : '';
+        $title_b = isset($b['#title']) ? (string)$b['#title'] : '';
+        return strcasecmp($title_a, $title_b);
+      });
+
+      foreach ($elements as $key => $element) {
+        // Hide the original element but keep it in the form
+        $form[$key]['#access'] = FALSE;
+
+        // Create a visible copy in the fieldset that submits to the same place
+        $form[$fieldset_key][$key] = $element;
+        $form[$fieldset_key][$key]['#access'] = TRUE;
+        $form[$fieldset_key][$key]['#parents'] = [$key];
+      }
+    }
+  }
+
+  return $form;
+}

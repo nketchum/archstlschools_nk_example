@@ -1,0 +1,10 @@
+uuid: 8db072d8-c235-402b-8832-7e928c0f1e6d
+langcode: en
+status: true
+dependencies: {  }
+id: section_order_narrow
+label: 'Order (mobile)'
+multiselect: single
+form_type: checkboxes
+required: false
+weight: 24

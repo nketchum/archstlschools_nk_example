@@ -1,0 +1,19 @@
+uuid: 9315f71b-d20e-45a0-a519-38dfacac113d
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_administrator_email
+    - node.type.school
+id: node.school.field_administrator_email
+field_name: field_administrator_email
+entity_type: node
+bundle: school
+label: 'Administrator email'
+description: 'Appears on listings and full school pages.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: email

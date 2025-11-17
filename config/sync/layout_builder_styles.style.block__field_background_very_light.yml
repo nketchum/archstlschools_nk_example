@@ -1,0 +1,12 @@
+uuid: 0e422fc0-b80c-45fa-8cdf-1254321f9ad6
+langcode: en
+status: true
+dependencies: {  }
+id: block__field_background_very_light
+label: 'Light gray'
+classes: block__field--background-very-light
+type: component
+group: block_background
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 20

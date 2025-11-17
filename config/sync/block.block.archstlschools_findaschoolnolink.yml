@@ -1,0 +1,30 @@
+uuid: c123f6dd-fbe3-4e78-bbcb-893962585c14
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:page_header:5efc1e43-108f-4b8e-bd0a-b501a4be9c97'
+  module:
+    - block_content
+    - system
+  theme:
+    - archstlschools
+id: archstlschools_findaschoolnolink
+theme: archstlschools
+region: banner
+weight: -9
+provider: null
+plugin: 'block_content:5efc1e43-108f-4b8e-bd0a-b501a4be9c97'
+settings:
+  id: 'block_content:5efc1e43-108f-4b8e-bd0a-b501a4be9c97'
+  label: 'Find a school header (no link)'
+  label_display: visible
+  provider: block_content
+  status: true
+  info: ''
+  view_mode: full
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: "/schools\r\n/schools/map"

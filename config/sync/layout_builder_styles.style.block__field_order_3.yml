@@ -1,0 +1,12 @@
+uuid: 487bc4dc-15be-4e97-bc81-d1a57fb51d56
+langcode: en
+status: true
+dependencies: {  }
+id: block__field_order_3
+label: '3'
+classes: block__field--order-3
+type: component
+group: block_order
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 165

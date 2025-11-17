@@ -1,0 +1,12 @@
+uuid: a7b49d93-e234-434e-a410-e287b0616082
+langcode: en
+status: true
+dependencies: {  }
+id: section__block_padding_right_extra_large
+label: 'Extra large'
+classes: section__block--hz-padding-extra-large
+type: section
+group: section_padding_right
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 427

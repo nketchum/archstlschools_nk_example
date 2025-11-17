@@ -1,0 +1,12 @@
+uuid: ddd80b4c-e8c3-457e-8cfa-366b78dce28a
+langcode: en
+status: true
+dependencies: {  }
+id: section__region_direction_row_reverse_narrow
+label: 'Row (reverse)'
+classes: section__region--direction-row-reverse-narrow
+type: section
+group: section_region_direction_narrow
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 496

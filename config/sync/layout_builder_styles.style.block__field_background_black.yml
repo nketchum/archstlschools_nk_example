@@ -1,0 +1,12 @@
+uuid: a3f9d582-1c03-4956-9974-ed4649e6ae39
+langcode: en
+status: true
+dependencies: {  }
+id: block__field_background_black
+label: Black
+classes: block__field--background-black
+type: component
+group: block_background
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 10

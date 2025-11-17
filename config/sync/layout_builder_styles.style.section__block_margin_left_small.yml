@@ -1,0 +1,12 @@
+uuid: 8523b465-85e7-4e7f-b812-adcb79d36297
+langcode: en
+status: true
+dependencies: {  }
+id: section__block_margin_left_small
+label: Small
+classes: section__block--margin-left-small
+type: section
+group: section_margin_left
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 371

@@ -1,0 +1,21 @@
+uuid: 93c6c1a3-6d1e-4859-abcb-4b944417d777
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_daterange
+    - node.type.event
+  module:
+    - datetime_range
+id: node.event.field_daterange
+field_name: field_daterange
+entity_type: node
+bundle: event
+label: Date(s)
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: daterange

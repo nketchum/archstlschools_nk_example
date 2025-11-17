@@ -1,0 +1,11 @@
+uuid: f4f2054d-e7b8-4eeb-bddd-b102a92c4caf
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: node.leaflet
+label: 'Leaflet popup'
+description: 'Provides a display for map popups.'
+targetEntityType: node
+cache: true

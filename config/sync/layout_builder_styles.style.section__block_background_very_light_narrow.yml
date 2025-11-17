@@ -1,0 +1,12 @@
+uuid: 154e9395-ab08-4c15-a280-3487c7f276b9
+langcode: en
+status: true
+dependencies: {  }
+id: section__block_background_very_light_narrow
+label: 'Light gray'
+classes: section__block--background-very-light-narrow
+type: section
+group: section_background_narrow
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 266

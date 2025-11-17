@@ -1,0 +1,6 @@
+address-directions:
+  js:
+    js/address-directions.js: {}
+  dependencies:
+    - core/jquery
+    - core/drupal

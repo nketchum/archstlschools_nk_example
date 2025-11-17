@@ -1,0 +1,26 @@
+uuid: 9d1e7d4d-b9c6-4dea-93d0-ea95cd1aa974
+langcode: en
+status: true
+dependencies:
+  config:
+    - crop.type.portrait_short
+  module:
+    - crop
+name: portrait_short
+label: 'Portrait (3:4)'
+effects:
+  57ba2a3d-289f-4019-8559-0fcbbe6d431f:
+    uuid: 57ba2a3d-289f-4019-8559-0fcbbe6d431f
+    id: crop_crop
+    weight: 1
+    data:
+      crop_type: portrait_short
+      automatic_crop_provider: null
+  79eaee60-d489-4e87-a08a-92f89747ef46:
+    uuid: 79eaee60-d489-4e87-a08a-92f89747ef46
+    id: image_scale
+    weight: 2
+    data:
+      width: null
+      height: 1600
+      upscale: true

@@ -1,0 +1,30 @@
+uuid: 27166845-f393-491b-ab4b-0f96550fb4cc
+langcode: en
+status: true
+dependencies:
+  module:
+    - block_class
+    - system
+  theme:
+    - archstlschools
+third_party_settings:
+  block_class:
+    classes: block__field--fade-in
+_core:
+  default_config_hash: Oh72CHUkp6cj6dbrXMK2hzCsM05w9cHVoD22rMLQUfk
+id: archstlschools_page_title
+theme: archstlschools
+region: content
+weight: -7
+provider: null
+plugin: page_title_block
+settings:
+  id: page_title_block
+  label: 'Page title'
+  label_display: '0'
+  provider: core
+visibility:
+  request_path:
+    id: request_path
+    negate: true
+    pages: "/event*\r\n/node/*\r\n/schools*\r\n/stories"

@@ -1,0 +1,4 @@
+administer protected blocks:
+  title: 'Administer protected blocks'
+  description: 'Select which blocks cannot be deleted'
+  restrict access: true

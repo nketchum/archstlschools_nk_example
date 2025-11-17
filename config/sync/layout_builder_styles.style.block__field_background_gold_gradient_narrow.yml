@@ -1,0 +1,12 @@
+uuid: b29cf2e6-dc34-4517-90f1-6048ab8b1054
+langcode: en
+status: true
+dependencies: {  }
+id: block__field_background_gold_gradient_narrow
+label: 'Gold gradient'
+classes: block__field--background-gold-gradient-narrow
+type: component
+group: block_background_narrow
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 15

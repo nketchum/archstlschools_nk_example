@@ -1,0 +1,21 @@
+uuid: de4d2fda-d7b0-42f9-968d-c53b76dc7847
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_telephone
+    - node.type.school
+  module:
+    - telephone
+id: node.school.field_telephone
+field_name: field_telephone
+entity_type: node
+bundle: school
+label: Telephone
+description: 'Appears in listings and full page.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: telephone

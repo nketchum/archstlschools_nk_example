@@ -1,0 +1,12 @@
+uuid: 38be004b-1897-437b-b784-819ac35da447
+langcode: en
+status: true
+dependencies: {  }
+id: block__field_direction_row
+label: Row
+classes: block__field--direction-row
+type: component
+group: block_direction
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 72

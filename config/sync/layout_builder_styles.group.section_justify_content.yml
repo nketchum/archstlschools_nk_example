@@ -1,0 +1,10 @@
+uuid: 6d0daf87-615f-4da2-94df-b6b66e81be78
+langcode: en
+status: true
+dependencies: {  }
+id: section_justify_content
+label: 'Justify content (desktop)'
+multiselect: single
+form_type: checkboxes
+required: false
+weight: 7

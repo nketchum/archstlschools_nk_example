@@ -1,0 +1,26 @@
+uuid: 5273d47b-e125-4fcd-bf3a-118eb960f2a5
+langcode: en
+status: true
+dependencies:
+  config:
+    - crop.type.landscape_narrow
+  module:
+    - crop
+name: landscape_narrow
+label: 'Landscape (4:3)'
+effects:
+  adc35adb-48a5-4e4d-a263-2414e05681ca:
+    uuid: adc35adb-48a5-4e4d-a263-2414e05681ca
+    id: crop_crop
+    weight: 1
+    data:
+      crop_type: landscape_narrow
+      automatic_crop_provider: null
+  5a9f97ec-eff4-4c9b-b80f-b075d4fc724a:
+    uuid: 5a9f97ec-eff4-4c9b-b80f-b075d4fc724a
+    id: image_scale
+    weight: 2
+    data:
+      width: 1600
+      height: null
+      upscale: true

@@ -1,0 +1,9 @@
+services:
+  layout_style.commands:
+    class: \Drush\Commands\LayoutStyleCommands
+    tags:
+      - { name: drush.command }
+  tour.commands:
+    class: \Drush\Commands\TourCommands
+    tags:
+      - { name: drush.command }

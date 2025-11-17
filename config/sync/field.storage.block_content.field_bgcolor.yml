@@ -1,0 +1,54 @@
+uuid: 8788fabb-951e-4db1-b08e-847c25f0e99c
+langcode: en
+status: true
+dependencies:
+  module:
+    - block_content
+    - options
+id: block_content.field_bgcolor
+field_name: field_bgcolor
+entity_type: block_content
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: very_light
+      label: 'Very light'
+    -
+      value: light
+      label: Light
+    -
+      value: dark
+      label: Dark
+    -
+      value: very_dark
+      label: 'Very dark'
+    -
+      value: blue
+      label: Blue
+    -
+      value: gold
+      label: Gold
+    -
+      value: black
+      label: Black
+    -
+      value: very_light_gradient
+      label: 'Very light gradient'
+    -
+      value: very_light_gradient_top_btm
+      label: 'Very light gradient (top to bottom)'
+    -
+      value: blue_gradient_striped
+      label: 'Blue gradient (striped)'
+    -
+      value: gold_gradient_striped
+      label: 'Gold gradient (striped)'
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

@@ -1,0 +1,12 @@
+uuid: cdc8e4d8-1c31-44fc-bb31-57145b7c738b
+langcode: en
+status: true
+dependencies: {  }
+id: block__field_gap_small_narrow
+label: Small
+classes: block__field--gap-small-narrow
+type: component
+group: block_gap_narrow
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 90

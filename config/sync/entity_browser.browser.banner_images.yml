@@ -1,0 +1,42 @@
+uuid: 57fe2c14-a00e-4490-88c6-9360584406ad
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.image_entity_browser
+  module:
+    - views
+name: banner_images
+label: 'Banner images'
+display: modal
+display_configuration:
+  width: ''
+  height: ''
+  link_text: 'Select media'
+  auto_open: false
+selection_display: no_display
+selection_display_configuration: {  }
+widget_selector: tabs
+widget_selector_configuration: {  }
+widgets:
+  e135e31a-914d-4c6f-b4f4-a9249d26ea30:
+    id: media_image_upload
+    uuid: e135e31a-914d-4c6f-b4f4-a9249d26ea30
+    label: 'Upload new image'
+    weight: -9
+    settings:
+      submit_text: 'Insert selected'
+      upload_location: 'public://'
+      multiple: false
+      extensions: 'jpg jpeg png gif webp'
+      media_type: banner_image
+  28314420-3e3c-4e8b-a87b-19f80bc52cf5:
+    id: view
+    uuid: 28314420-3e3c-4e8b-a87b-19f80bc52cf5
+    label: 'Browse images'
+    weight: -10
+    settings:
+      submit_text: 'Insert selected'
+      auto_select: false
+      view: image_entity_browser
+      view_display: entity_browser_2

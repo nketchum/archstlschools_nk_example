@@ -1,0 +1,15 @@
+uuid: cf3e3b3b-c2e5-4f81-a67c-166bd9f692da
+langcode: en
+status: true
+dependencies: {  }
+id: compact_alt
+label: 'Compact (alt)'
+date_format: 'M j Y'
+time_format: 'g:ia'
+time_hour_format: ga
+allday_label: 'All day'
+separator: –
+join: ' '
+ampm_reduce: '1'
+date_first: '1'
+site_time_toggle: '1'

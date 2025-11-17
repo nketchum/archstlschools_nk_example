@@ -1,0 +1,45 @@
+id: files_school_logo
+label: Import School logos (File entities)
+migration_group: schools
+
+source:
+  plugin: csv
+  path: modules/custom/archstlschools_migrate/data/schools.csv
+  header_row_count: 1
+  ids: [School_logo_internal_url]
+
+process:
+  uri:
+    - plugin: callback
+      callable: rawurldecode
+      source: "School_logo_internal_url"
+    - plugin: str_replace
+      search:
+        - "%20"
+        - "%20"
+        - "%28"
+        - "%29"
+        - "%27"
+        - "%2C"
+        - "%26"
+        - "%23"
+      replace:
+        - " "
+        - "+"
+        - "("
+        - ")"
+        - "'"
+        - ","
+        - "&"
+        - "#"
+  filename: "School_logo_filename"
+  filesize: "School_logo_filesize"
+  status:
+    plugin: default_value
+    default_value: 1
+  uid:
+    plugin: default_value
+    default_value: 1
+
+destination:
+  plugin: 'entity:file'

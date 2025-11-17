@@ -1,0 +1,38 @@
+uuid: 27dd5b0b-91a1-4f32-b81a-56531eef339e
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_geofield
+    - node.type.school
+  module:
+    - geocoder_field
+    - geofield
+third_party_settings:
+  geocoder_field:
+    method: geocode
+    weight: 0
+    field: field_address
+    skip_not_empty_value: false
+    disabled: false
+    hidden: false
+    providers:
+      - openrouteservice
+    dumper: wkt
+    delta_handling: default
+    failure:
+      handling: preserve
+      status_message: true
+      log: true
+id: node.school.field_geofield
+field_name: field_geofield
+entity_type: node
+bundle: school
+label: Geofield
+description: 'Leave this field alone unless you need to customize geolocation of the address.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: geofield

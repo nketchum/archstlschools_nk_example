@@ -1,0 +1,11 @@
+uuid: 0571d091-e3a8-4fcb-9d8e-0424e551fc7c
+langcode: en
+status: true
+dependencies:
+  module:
+    - block_content
+id: block_content.full_hz
+label: 'Full (horizontal)'
+description: null
+targetEntityType: block_content
+cache: true

@@ -1,0 +1,10 @@
+uuid: 8907a424-06f4-4d15-9fed-d77b3e438fd6
+langcode: en
+status: true
+dependencies: {  }
+id: block_margin_bottom_narrow
+label: 'Bottom margin (mobile)'
+multiselect: single
+form_type: checkboxes
+required: false
+weight: -34

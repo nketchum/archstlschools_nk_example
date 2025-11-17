@@ -1,0 +1,12 @@
+uuid: 9c0b322b-e04f-4e72-884b-574fdd5007ba
+langcode: en
+status: true
+dependencies: {  }
+id: section__block_margin_top_large_narrow
+label: Large
+classes: section__block--margin-top-large-narrow
+type: section
+group: section_margin_top_narrow
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 390

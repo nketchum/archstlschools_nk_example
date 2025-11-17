@@ -1,0 +1,10 @@
+uuid: d508d9fe-9f83-4d1f-be1f-15040dda1d78
+langcode: en
+status: true
+dependencies: {  }
+id: block_margin_right_narrow
+label: 'Right margin (mobile)'
+multiselect: single
+form_type: checkboxes
+required: false
+weight: 26

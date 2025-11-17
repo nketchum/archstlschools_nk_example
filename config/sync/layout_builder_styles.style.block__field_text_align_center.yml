@@ -1,0 +1,12 @@
+uuid: 93b96f11-cde5-405b-ae3a-682baee5a914
+langcode: en
+status: true
+dependencies: {  }
+id: block__field_text_align_center
+label: Center
+classes: block__field--text-align-center
+type: component
+group: block_text_align
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 211

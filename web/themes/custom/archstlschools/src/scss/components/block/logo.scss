@@ -1,0 +1,43 @@
+@use '../../global/variables' as *;
+
+.region-branding {
+  min-width: 400px;
+  max-width: 500px;
+  width: 25%;
+
+  @media (min-width: $desktop-min) and (max-width: $fluid-width-max) {
+    min-width: 350px;
+  }
+
+  @media (max-width: $mobile-max) {
+    min-width: 0;
+    max-width: 500px;
+    width: 100%;
+  }
+
+  // Make more space for menu.
+  @media (min-width: $desktop-min) and (max-width: $fluid-width-max) {
+    margin-left: -30px;
+  }
+
+  .logo__type--alt {
+    display: none;
+  }
+}
+
+.has-hero-banner {
+  .region-branding {
+
+    // Default logo on mobile layout since
+    // hero banners don't go behind those.
+    @media (min-width: $fixed-width-min) {
+      .logo__type--default {
+        display: none;
+      }
+
+      .logo__type--alt {
+        display: block;
+      }
+    }
+  }
+}

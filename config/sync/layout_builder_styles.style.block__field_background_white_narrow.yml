@@ -1,0 +1,12 @@
+uuid: 53572246-d977-4285-8629-b2e4caeee2f6
+langcode: en
+status: true
+dependencies: {  }
+id: block__field_background_white_narrow
+label: White
+classes: block__field--background-white-narrow
+type: component
+group: block_background_narrow
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 25

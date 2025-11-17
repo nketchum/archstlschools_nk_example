@@ -1,0 +1,150 @@
+@use '../../global/variables' as *;
+
+.block__page-banner {
+  overflow: hidden;
+  position: relative;
+
+  &.block__content--bgcolor-black {
+    background-color: #000;
+  }
+  &.block__content--bgcolor-dark {
+    background-color: $dark;
+  }
+  &.block__content--bgcolor-very_dark {
+    background-color: $very-dark;
+  }
+  &.block__content--bgcolor-white {
+    background-color: #fff;
+  }
+  &.block__content--bgcolor-light {
+    background-color: $light;
+  }
+  &.block__content--bgcolor-very_light {
+    background-color: $very_light;
+  }
+
+  &.block__content--bgcolor-very_light_gradient {
+    background: $very_light;
+    background: linear-gradient(90deg, rgba(243, 243, 243, 1) 0%, rgba(238, 238, 238, 1) 100%);
+  }
+
+  &.block__content--bgcolor-very_light_gradient_top_btm {
+    background: $very_light;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.025) 100%);
+  }
+
+  &[class*="block__content--top-gradient"]::before {
+    content: ' ';
+    height: 50%;
+    left: 0;
+    pointer-events: none;
+    position: absolute;
+    top: 0;
+    width: 100%;
+    z-index: 1;
+  }
+
+  &.block__content--top-gradient-very_dark::before {
+    background: linear-gradient( to bottom, rgba(0, 0, 0, 0.65) 0%, rgba(0, 0, 0, 0.45) 25%, rgba(0, 0, 0, 0.2) 60%, rgba(0, 0, 0, 0) 100% );
+  }
+
+  &.block__content--top-gradient-dark::before {
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.2) 25%, rgba(0, 0, 0, 0.1) 60%, rgba(0, 0, 0, 0) 100%)
+  }
+
+  &.block__content--top-gradient-light::before {
+    background: linear-gradient( to bottom, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0.45) 25%, rgba(255, 255, 255, 0.2) 60%, rgba(255, 255, 255, 0) 100% );
+  }
+
+  &.block__content--top-gradient-very_light::before {
+    background: linear-gradient( to bottom, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0.45) 25%, rgba(255, 255, 255, 0.2) 60%, rgba(255, 255, 255, 0) 100% );
+  }
+
+  &.block__content--top-gradient-gray_::before {
+    background: linear-gradient( to bottom, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0.45) 25%, rgba(255, 255, 255, 0.2) 60%, rgba(255, 255, 255, 0) 100% );
+  }
+
+  &.block__content--top-gradient-light::before {
+    background: linear-gradient( to bottom, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0.45) 25%, rgba(255, 255, 255, 0.2) 60%, rgba(255, 255, 255, 0) 100% );
+  }
+}
+
+.region-banner {
+  .block__page-banner {
+    width: 100vw;
+    margin-left: calc(-50vw + 50%);
+
+    .contextual {
+      top: 50%;
+      transform: translateY(-50%);
+    }
+  }
+}
+
+.page-banner_container {
+  position: relative;
+
+  .field--name-field-image {
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 100%;
+
+    img {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      object-fit: cover;
+      height: 100%;
+      width: 100%;
+    }
+
+    @media (max-width: $mobile-max) {
+      height: 100%;
+    }
+  }
+
+  .field--name-field-banner-content {
+    left: 50%;
+    max-width: 740px;
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    z-index: 10;
+
+    @media (max-width: $mobile-max) {
+      width: calc(100% - 30px);
+    }
+  }
+}
+
+[class*="block__page-banner--text-shadow"]:not([class$="none"]) {
+  .field--name-field-banner-content::before {
+    border-radius: 100%;
+    content: "";
+    filter: blur(3em);
+    inset: -0.1em;
+    position: absolute;
+    z-index: -1;
+  }
+}
+
+.block__page-banner--text-shadow-light {
+  .field--name-field-banner-content::before {
+    background: rgba(0, 0, 0, 0.2);
+  }
+}
+
+.block__page-banner--text-shadow-medium {
+  .field--name-field-banner-content::before {
+    background: rgba(0, 0, 0, 0.4);
+  }
+}
+
+.block__page-banner--text-shadow-heavy {
+  .field--name-field-banner-content::before {
+    background: rgba(0, 0, 0, 0.6);
+  }
+}

@@ -1,0 +1,24 @@
+uuid: c0977b86-376d-44e9-969b-8fd8530e7ea9
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_body
+    - filter.format.full_html
+    - node.type.post
+  module:
+    - text
+id: node.post.field_body
+field_name: field_body
+entity_type: node
+bundle: post
+label: Body
+description: 'A dedicated form for long-form body text content.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats:
+    - full_html
+field_type: text_long

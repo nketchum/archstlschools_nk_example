@@ -1,0 +1,10 @@
+uuid: 47ec2a68-bd03-46e0-bd2d-a40ee44eced0
+langcode: en
+status: true
+dependencies: {  }
+id: block_wrap_narrow
+label: 'Wrap (mobile)'
+multiselect: single
+form_type: checkboxes
+required: false
+weight: 50

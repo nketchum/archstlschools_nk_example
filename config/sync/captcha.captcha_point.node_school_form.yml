@@ -1,0 +1,7 @@
+uuid: bec49654-bd57-4821-b438-b2646862b4a7
+langcode: en
+status: false
+dependencies: {  }
+formId: node_school_form
+captchaType: default
+label: node_school_form

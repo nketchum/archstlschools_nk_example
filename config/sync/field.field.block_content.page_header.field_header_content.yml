@@ -1,0 +1,24 @@
+uuid: a665404a-4959-4887-a409-3c79f6c90f52
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.page_header
+    - field.storage.block_content.field_header_content
+    - filter.format.simple_html
+  module:
+    - text
+id: block_content.page_header.field_header_content
+field_name: field_header_content
+entity_type: block_content
+bundle: page_header
+label: Content
+description: 'Text to display, usually a title and subtitle/sentence beneath.'
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats:
+    - simple_html
+field_type: text_long

@@ -1,0 +1,31 @@
+uuid: 8b9c79df-d1b3-4ad2-b32c-af82cf30716a
+langcode: en
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.grades
+id: taxonomy_term.grades.default
+targetEntityType: taxonomy_term
+bundle: grades
+mode: default
+content:
+  langcode:
+    type: language_select
+    weight: 2
+    region: content
+    settings:
+      include_locked: true
+    third_party_settings: {  }
+  name:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  description: true
+  path: true
+  revision_log_message: true
+  status: true

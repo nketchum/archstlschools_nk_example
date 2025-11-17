@@ -1,0 +1,12 @@
+uuid: 6b87abb2-53f2-442a-938f-2975f86b41d7
+langcode: en
+status: true
+dependencies: {  }
+id: block__field_justify_content_start_narrow
+label: Left
+classes: block__field--justify-content-start-narrow
+type: component
+group: block_justify_content_narrow
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 114

@@ -1,0 +1,12 @@
+uuid: 4713f766-5676-4391-9ccd-c17133467ff7
+langcode: en
+status: true
+dependencies: {  }
+id: block__field_padding_right_extra_large_narrow
+label: 'Extra large'
+classes: block__field--padding-right-extra-large-narrow
+type: component
+group: block_padding_right_narrow
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 192

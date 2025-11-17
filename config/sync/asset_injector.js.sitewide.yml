@@ -1,0 +1,23 @@
+uuid: d2c58dee-c66a-4b90-83fe-c3e3e2698153
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+id: sitewide
+label: Sitewide
+code: |-
+  // Insert current year into copyright texts
+  document.getElementById("copyright-year").innerText = new Date().getFullYear();
+noscript: ''
+noscriptRegion: {  }
+jquery: false
+header: false
+preprocess: true
+conditions:
+  current_theme:
+    id: current_theme
+    negate: false
+    theme: archstlschools
+contexts: {  }
+conditions_require_all: true

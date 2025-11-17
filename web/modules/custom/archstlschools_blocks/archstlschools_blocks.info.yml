@@ -1,0 +1,5 @@
+name: 'Archdiocese of St. Louis Blocks'
+type: module
+description: 'Provides custom block plugins, user profile visibility conditions, block deletion protection, and hero banner video autoplay functionality.'
+package: Custom
+core_version_requirement: ^10 || ^11

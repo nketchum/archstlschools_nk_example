@@ -1,0 +1,43 @@
+/*
+ * @file
+ * Provides layout styles for three-column with center split section.
+ */
+
+@media screen and (min-width: 991px) {
+  .layout--three-col-center-section {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .layout--three-col-center-section > .layout__region--left {
+    flex: 0 1 20%;
+  }
+
+  .layout--three-col-center-section > .layout__region--center {
+    flex: 0 1 60%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .layout--three-col-center-section > .layout__region--right {
+    flex: 0 1 20%;
+  }
+
+  .layout--three-col-center-section .center-top {
+    width: 100%;
+  }
+
+  .layout--three-col-center-section .center-bottom-three-col {
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+  }
+
+  .layout--three-col-center-section .center-bottom-three-col > div {
+    flex: 0 1 33.3333%;
+  }
+
+  .layout--three-col-center-section .center-bottom {
+    width: 100%;
+  }
+}

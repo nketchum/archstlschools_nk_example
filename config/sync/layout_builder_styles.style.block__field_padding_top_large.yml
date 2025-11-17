@@ -1,0 +1,12 @@
+uuid: 05011192-d794-4009-b188-56e99b0a3fae
+langcode: en
+status: true
+dependencies: {  }
+id: block__field_padding_top_large
+label: Large
+classes: block__field--padding-top-large
+type: component
+group: block_padding_top
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 205

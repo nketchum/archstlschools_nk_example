@@ -1,0 +1,12 @@
+uuid: 830cc9e3-eb53-46f5-9275-e84ce1af2fcd
+langcode: en
+status: true
+dependencies: {  }
+id: section__block_align_items_stretch_narrow
+label: Stretch
+classes: section__block--align-items-stretch-narrow
+type: section
+group: section_align_items_narrow
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 252

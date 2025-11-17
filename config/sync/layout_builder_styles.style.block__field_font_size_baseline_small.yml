@@ -1,0 +1,12 @@
+uuid: 9e05992c-d8e5-4cd1-b82d-4d9739aede06
+langcode: en
+status: true
+dependencies: {  }
+id: block__field_font_size_baseline_small
+label: Small
+classes: block__field--font-size-baseline-small
+type: component
+group: block_font_size_baseline
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 82

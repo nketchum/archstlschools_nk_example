@@ -1,0 +1,8 @@
+uuid: ba30186a-290f-4cf9-ac7b-a2561e13db0b
+langcode: en
+status: true
+dependencies: {  }
+id: formatted_text
+label: 'Formatted text'
+revision: false
+description: 'Provides a formatted text block.'

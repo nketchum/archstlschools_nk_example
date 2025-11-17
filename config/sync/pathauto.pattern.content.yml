@@ -1,0 +1,24 @@
+uuid: 4e6e11a3-95c7-4bca-bb57-1fef88b11b41
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: content
+label: Content
+type: 'canonical_entities:node'
+pattern: '[node:content-type:machine-name]/[node:title]'
+selection_criteria:
+  126aa8ed-3a40-4bdc-b229-b6309d1d5f8f:
+    id: 'entity_bundle:node'
+    negate: false
+    uuid: 126aa8ed-3a40-4bdc-b229-b6309d1d5f8f
+    context_mapping:
+      node: node
+    bundles:
+      event: event
+      post: post
+      school: school
+selection_logic: and
+weight: -5
+relationships: {  }

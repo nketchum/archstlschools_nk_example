@@ -1,0 +1,29 @@
+uuid: c5810104-378a-4e88-8195-a315f756c8b0
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:full_html:6b4b37d6-644b-40a1-b8b8-f7fa0533179b'
+  module:
+    - block_class
+    - block_content
+  theme:
+    - archstlschools
+third_party_settings:
+  block_class:
+    classes: 'footer-bottom-text mobile-hidden'
+id: archstlschools_copyright
+theme: archstlschools
+region: footer
+weight: -6
+provider: null
+plugin: 'block_content:6b4b37d6-644b-40a1-b8b8-f7fa0533179b'
+settings:
+  id: 'block_content:6b4b37d6-644b-40a1-b8b8-f7fa0533179b'
+  label: Copyright
+  label_display: '0'
+  provider: block_content
+  status: true
+  info: ''
+  view_mode: full
+visibility: {  }

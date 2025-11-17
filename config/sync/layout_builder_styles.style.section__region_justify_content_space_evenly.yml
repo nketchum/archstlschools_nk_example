@@ -1,0 +1,12 @@
+uuid: 7bf1be4e-1155-49ba-9ba5-42e36215ee4e
+langcode: en
+status: true
+dependencies: {  }
+id: section__region_justify_content_space_evenly
+label: 'Space evenly'
+classes: section__region--justify-content-space-evenly
+type: section
+group: section_region_justify_content
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 514

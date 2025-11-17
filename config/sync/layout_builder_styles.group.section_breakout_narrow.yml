@@ -1,0 +1,10 @@
+uuid: 07e43d2b-f29b-430f-9bab-e09eabf5e128
+langcode: en
+status: true
+dependencies: {  }
+id: section_breakout_narrow
+label: 'Breakout (mobile)'
+multiselect: single
+form_type: checkboxes
+required: false
+weight: -20

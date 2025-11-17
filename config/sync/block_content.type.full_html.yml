@@ -1,0 +1,8 @@
+uuid: a44b6cbc-329d-4fb6-b23d-e0338d44388e
+langcode: en
+status: true
+dependencies: {  }
+id: full_html
+label: 'Raw html'
+revision: false
+description: 'Provides a block for custom or advanced HTML content.'

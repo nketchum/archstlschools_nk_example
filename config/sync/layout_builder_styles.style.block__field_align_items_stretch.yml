@@ -1,0 +1,12 @@
+uuid: dbf161f5-deb0-4f75-a49c-05c2693611dc
+langcode: en
+status: true
+dependencies: {  }
+id: block__field_align_items_stretch
+label: Stretch
+classes: block__field--align-items-stretch
+type: component
+group: block_align_items
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 8

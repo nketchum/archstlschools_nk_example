@@ -1,0 +1,10 @@
+uuid: 032e0e0d-cd5c-40fd-8e69-e597f58a41a3
+langcode: en
+status: true
+dependencies: {  }
+id: block_width_max
+label: 'Max width (desktop)'
+multiselect: single
+form_type: checkboxes
+required: false
+weight: 17

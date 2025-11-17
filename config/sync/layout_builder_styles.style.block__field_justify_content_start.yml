@@ -1,0 +1,12 @@
+uuid: de49734d-01d2-4196-bb71-d80159dc4453
+langcode: en
+status: true
+dependencies: {  }
+id: block__field_justify_content_start
+label: Left
+classes: block__field--justify-content-start
+type: component
+group: block_justify_content
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 113

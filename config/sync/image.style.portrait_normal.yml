@@ -1,0 +1,26 @@
+uuid: 03f6eb1a-be6a-4c6d-96ec-d08374ba979f
+langcode: en
+status: true
+dependencies:
+  config:
+    - crop.type.portrait_normal
+  module:
+    - crop
+name: portrait_normal
+label: 'Portrait (2:3)'
+effects:
+  c1e0b421-7827-46ab-ab66-1e3ce68a72bc:
+    uuid: c1e0b421-7827-46ab-ab66-1e3ce68a72bc
+    id: crop_crop
+    weight: 1
+    data:
+      crop_type: portrait_normal
+      automatic_crop_provider: null
+  53f103fb-5fd3-452e-80f0-a3b9bffe3685:
+    uuid: 53f103fb-5fd3-452e-80f0-a3b9bffe3685
+    id: image_scale
+    weight: 2
+    data:
+      width: null
+      height: 1600
+      upscale: true

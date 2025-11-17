@@ -1,0 +1,30 @@
+uuid: f9ddf6f1-4f12-4d0f-9655-ff9783bba14c
+langcode: en
+status: true
+dependencies:
+  module:
+    - file
+    - image
+    - node
+id: node.field_school_logo
+field_name: field_school_logo
+entity_type: node
+type: image
+settings:
+  target_type: file
+  display_field: false
+  display_default: true
+  uri_scheme: public
+  default_image:
+    uuid: 547c1e62-a4a7-49e9-b2f6-f1fe94f1326c
+    alt: 'Placeholder photo for the school logo'
+    title: ''
+    width: 1920
+    height: 1280
+module: image
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

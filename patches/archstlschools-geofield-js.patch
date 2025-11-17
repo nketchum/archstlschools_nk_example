@@ -1,0 +1,13 @@
+diff --git a/geofield.libraries.yml b/geofield.libraries.yml
+index 56f8e30..7bdc631 100644
+--- a/geofield.libraries.yml
++++ b/geofield.libraries.yml
+@@ -9,6 +9,8 @@ geolocation:
+   js:
+     js/geolocation.js: {}
+   dependencies:
++    - core/drupal
++    - core/drupalSettings
+     - core/jquery
+     - core/once
+ 

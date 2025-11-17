@@ -1,0 +1,11 @@
+uuid: 426042a1-6426-4722-9952-93a6c957a8bd
+langcode: en
+status: true
+dependencies:
+  module:
+    - media
+id: media.media_library_hero_banner
+label: 'Media library (hero banner)'
+description: null
+targetEntityType: media
+cache: true

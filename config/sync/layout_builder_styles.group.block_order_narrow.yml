@@ -1,0 +1,10 @@
+uuid: af56caaf-bb59-4778-a1fc-515bcc0ed96a
+langcode: en
+status: true
+dependencies: {  }
+id: block_order_narrow
+label: 'Order (mobile)'
+multiselect: single
+form_type: checkboxes
+required: false
+weight: 22

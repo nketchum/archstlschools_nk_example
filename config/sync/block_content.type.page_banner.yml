@@ -1,0 +1,8 @@
+uuid: bdaf912b-53f1-4564-b5c3-e3bdda5628fd
+langcode: en
+status: true
+dependencies: {  }
+id: page_banner
+label: 'Page banner'
+revision: false
+description: 'Provides a banner that displays beneath the page header or within a layout section.'

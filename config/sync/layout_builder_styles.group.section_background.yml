@@ -1,0 +1,10 @@
+uuid: 3c9b741a-04a7-4747-b706-d7dce297e07b
+langcode: en
+status: true
+dependencies: {  }
+id: section_background
+label: 'Background (desktop)'
+multiselect: single
+form_type: checkboxes
+required: false
+weight: -49

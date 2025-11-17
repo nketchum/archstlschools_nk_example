@@ -1,0 +1,12 @@
+uuid: 2b1124c5-e771-476d-83b7-7f70eabf728f
+langcode: en
+status: true
+dependencies: {  }
+id: section__block_font_size_baseline_small
+label: Small
+classes: section__block--font-size-baseline-small
+type: section
+group: section_font_size_baseline
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 325

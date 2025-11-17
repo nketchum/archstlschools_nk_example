@@ -1,0 +1,210 @@
+uuid: d0495819-f390-4bbb-8043-ac2d383d4e9d
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+id: admin_theme
+label: 'Admin theme'
+code: |-
+  /* ADD CONTENT BUTTON ON USER PAGE */
+
+  /* Place content button above dashboard similar to content overview */
+  @media (min-width: 768px) {
+  	.view-dashboard .view-header .local-actions {
+  	  position: absolute;
+  	  top: 0;
+  	  right: 0;
+  	  margin: -90px 0 0;
+  	}	
+  }
+
+  /* SECTION LIBRARY */
+  .view-section-library .views-field-image__target-id img {
+  	max-width: 350px;
+    max-height: 250px;
+    width: auto;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    border: 1px solid #ccc;
+  }
+
+  /* MODAL WIDGET */
+  /* The overlay will cover up everything and make the modal inaccessible.
+  	 Therefore force the modal to appear above any possible item.
+  	 see: https://www.drupal.org/project/focal_point/issues/3371179
+     see: https://www.drupal.org/project/dialog/issues/3458672
+  */
+  .media-library-widget-modal {
+  	z-index: 10000 !important;
+  }
+
+
+  /* ENTITY BROWSER */
+
+  /* Be careful to only remove padding on an entity browser modal that
+     is not an edit modal, we only want the entity browser selection
+     and upload modal to have no padding.
+   */
+  .entity-browser-modal .ui-widget-content:not([id$="-edit-dialog"]) {
+  	padding: 0 !important;
+  }
+
+  .eb-tabs {
+  	float: left;
+  	margin: 0;
+  	width: 25%;
+  }
+
+  .eb-tabs ul li {
+  	display: block;
+  }
+
+  .eb-tabs ul li.active {
+  	border: none;
+  }
+
+  .eb-tabs ul li a.active {
+  	border-left-color: var(--vertical-tabs-menu-link--active-border-color);
+  }
+
+  .eb-tabs ul li a {
+  	position: relative;
+    display: block;
+    margin-top: calc(var(--vertical-tabs-border-size) * -1);
+    padding: var(--space-s) var(--space-s) var(--space-s) calc(var(--space-l) - var(--vertical-tabs-menu-link--active-border-size));
+    -webkit-text-decoration: none;
+    text-decoration: none;
+    color: var(--color-text);
+    border: var(--vertical-tabs-border-size) solid transparent;
+    border-color: var(--gin-border-color);
+    border-width: var(--vertical-tabs-border-size) 0 var(--vertical-tabs-border-size) var(--vertical-tabs-menu-link--active-border-size);
+    border-radius: var(--vertical-tabs-border-radius) 0 0 var(--vertical-tabs-border-radius);
+  }
+
+  .eb-tabs ul li a::before {
+    position: absolute;
+    z-index: calc(var(--vertical-tabs-menu--z-index) - 1);
+    top: calc(var(--vertical-tabs-border-size) * -1);
+    right: 0;
+    bottom: calc(var(--vertical-tabs-border-size) * -1);
+    left: calc(var(--vertical-tabs-menu-link--active-border-size) * -1);
+    content: "";
+    pointer-events: none;
+    background-clip: padding-box;
+  }
+
+  .eb-tabs a.active {
+  	background-color: #fff;
+  }
+
+  .entity-browser-form {
+  	background: var(--gin-bg-app) !important;
+  }
+
+  .entity-browser-form > #ajax-wrapper {
+  	border-left: 1px solid var(--gin-border-color);
+  	border-bottom: 1px solid var(--gin-border-color);
+  	float: left;
+    width: calc(75% - 31px);
+    padding: 15px 15px 81px;
+    background: #fff;
+  }
+
+  .entity-browser-form .form-actions {
+  	clear: both;
+  	position: fixed;
+    padding: var(--gin-spacing-s) var(--gin-spacing-l);
+    border-block-start: 1px solid var(--gin-border-color-layer);
+    border-end-start-radius: var(--gin-border-m);
+    border-end-end-radius: var(--gin-border-m);
+    background: var(--gin-bg-app);
+    bottom: 0;
+    width: 100%;
+    margin: 0;
+  }
+
+  .view-entity-browser {
+  	background-color: #fff;
+  	border-left: 1px solid var(--gin-border-color);
+  	float: left;
+  	width: calc(75% - 31px);
+  	padding: 15px 15px 81px;
+  }
+
+  .view-entity-browser .view-content {
+  	padding: 24px !important;
+    border: 1px solid var(--gin-border-color) !important;;
+  }
+
+  .view-entity-browser .views-row {
+  	border: none !important;
+  }
+
+  .view-entity-browser .views-col .views-field {
+  	padding: var(--gin-spacing-xs);	
+  	padding-bottom: 0;
+  }
+
+  .entity-browser-form .views-row .views-field-name {
+    padding-top: var(--gin-spacing-xs);
+    padding-left: calc(2 * var(--gin-spacing-xs));
+    padding-right: calc(2 * var(--gin-spacing-xs));
+    font-size: 0.875rem;
+  }
+
+  .view-entity-browser .views-field-field-media-image img,
+  .view-entity-browser .views-field-field-media-image-1 img{
+  	border-radius: 15px;
+  }
+
+  @media (max-width: 965px) {
+  	.view-entity-browser .views-col {
+  		width: 33.3333% !important;
+  	}
+  }
+
+  @media (max-width: 609px) {
+  	.view-entity-browser .views-col {
+  		width: 100% !important;
+  	}
+  }
+
+  /* Layout styles region should be two columns */
+  .layout-builder-configure-section,
+  .layout-builder-update-block,
+  .layout-builder-add-block {
+  	overflow: hidden;	
+  }
+
+  .layout-builder-configure-section .form-wrapper,
+  .layout-builder-update-block .form-wrapper,
+  .layout-builder-add-block .form-wrapper {
+  	overflow: hidden;
+  }
+
+  .layout-builder-configure-section details,
+  .layout-builder-update-block details,
+  .layout-builder-add-block details {
+  	float: left;
+    width: 40%;
+    margin-right: 5%;
+    margin-top: 0;
+  }
+
+  .layout-builder-configure-section .form-submit,
+  .layout-builder-update-block .form-submit,
+  .layout-builder-add-block .form-submit {
+  	float: left;
+  	clear: both;
+  }
+media: all
+preprocess: true
+conditions:
+  current_theme:
+    id: current_theme
+    negate: false
+    theme: gin
+contexts: {  }
+conditions_require_all: true

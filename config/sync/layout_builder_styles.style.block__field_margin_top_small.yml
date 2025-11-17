@@ -1,0 +1,12 @@
+uuid: 64f9dd25-86e0-4560-a669-4b7efa326b93
+langcode: en
+status: true
+dependencies: {  }
+id: block__field_margin_top_small
+label: Small
+classes: block__field--margin-top-small
+type: component
+group: block_margin_top
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 157

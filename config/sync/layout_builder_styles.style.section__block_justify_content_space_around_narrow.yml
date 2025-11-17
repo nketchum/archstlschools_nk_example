@@ -1,0 +1,12 @@
+uuid: fc5a0539-f8c8-4beb-8689-5f6f4bb0f8dd
+langcode: en
+status: true
+dependencies: {  }
+id: section__block_justify_content_space_around_narrow
+label: 'Space around'
+classes: section__block--justify-content-space-around-narrow
+type: section
+group: section_justify_content_narrow
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 345

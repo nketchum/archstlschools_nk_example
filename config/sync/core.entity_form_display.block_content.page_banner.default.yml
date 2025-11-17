@@ -1,0 +1,81 @@
+uuid: 1dc4d890-fc39-4158-91c0-63485ef85b2f
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.page_banner
+    - entity_browser.browser.banner_images
+    - field.field.block_content.page_banner.field_banner_content
+    - field.field.block_content.page_banner.field_bgcolor
+    - field.field.block_content.page_banner.field_image
+    - field.field.block_content.page_banner.field_text_shadow
+    - field.field.block_content.page_banner.field_top_gradient
+  module:
+    - allowed_formats
+    - entity_browser
+    - text
+id: block_content.page_banner.default
+targetEntityType: block_content
+bundle: page_banner
+mode: default
+content:
+  field_banner_content:
+    type: text_textarea
+    weight: 4
+    region: content
+    settings:
+      rows: 3
+      placeholder: 'Enter banner text...'
+    third_party_settings:
+      allowed_formats:
+        hide_help: '1'
+        hide_guidelines: '1'
+  field_bgcolor:
+    type: options_select
+    weight: 2
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_image:
+    type: entity_browser_entity_reference
+    weight: 1
+    region: content
+    settings:
+      entity_browser: banner_images
+      field_widget_display: label
+      field_widget_edit: true
+      field_widget_remove: true
+      field_widget_replace: false
+      open: true
+      field_widget_display_settings: {  }
+      selection_mode: selection_append
+    third_party_settings: {  }
+  field_text_shadow:
+    type: options_select
+    weight: 5
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_top_gradient:
+    type: options_select
+    weight: 3
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  info:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  langcode:
+    type: language_select
+    weight: 2
+    region: content
+    settings:
+      include_locked: true
+    third_party_settings: {  }
+hidden:
+  revision_log: true

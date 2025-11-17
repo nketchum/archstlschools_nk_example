@@ -1,0 +1,8 @@
+# Menu link for block protection settings form.
+# Appears under Configuration > Content authoring.
+archstlschools_blocks.settings:
+  title: 'Protected Blocks'
+  description: 'Configure which blocks cannot be deleted'
+  route_name: archstlschools_blocks.settings
+  parent: system.admin_config_content
+  weight: 10

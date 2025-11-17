@@ -1,0 +1,12 @@
+uuid: 28321858-d1f4-4350-a574-075a5d710875
+langcode: en
+status: true
+dependencies: {  }
+id: block__field_justify_content_space_around
+label: 'Space around'
+classes: block__field--justify-content-space-around
+type: component
+group: block_justify_content
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 107

@@ -1,0 +1,10 @@
+uuid: 7d3113ab-14b2-4e6a-9216-641f828ac500
+langcode: en
+status: true
+dependencies: {  }
+id: block_border_bottom_width
+label: 'Bottom border (desktop)'
+multiselect: single
+form_type: checkboxes
+required: false
+weight: -47

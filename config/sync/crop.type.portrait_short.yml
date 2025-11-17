@@ -1,0 +1,12 @@
+uuid: ec2be4fa-8ef5-42c5-9464-61c3b3092912
+langcode: en
+status: true
+dependencies: {  }
+label: 'Portrait (3:4)'
+id: portrait_short
+description: ''
+aspect_ratio: '3:4'
+soft_limit_width: null
+soft_limit_height: 800
+hard_limit_width: null
+hard_limit_height: null

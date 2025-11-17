@@ -1,0 +1,10 @@
+uuid: dfee7036-35ad-4e57-a756-34c012328f4c
+langcode: en
+status: true
+dependencies: {  }
+id: block_border_radius_narrow
+label: 'Border radius (mobile)'
+multiselect: single
+form_type: checkboxes
+required: false
+weight: -26

@@ -1,0 +1,30 @@
+uuid: f32edd0a-deea-4a4b-8f88-b28e16e7ee9d
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+id: layout_builder
+label: 'Layout builder'
+code: |-
+  .section-library-links {
+  	padding: 0 !important;
+    list-style: none !important;
+  }
+
+  .section-library-links li {
+  	margin-bottom: 30px !important;
+  }
+
+  #edit-revert.button {
+  	display: none;
+  }
+media: all
+preprocess: true
+conditions:
+  request_path:
+    id: request_path
+    negate: false
+    pages: '/node/*/layout'
+contexts: {  }
+conditions_require_all: true

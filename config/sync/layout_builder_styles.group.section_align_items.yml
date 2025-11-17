@@ -1,0 +1,10 @@
+uuid: 8b168a22-d770-4362-8614-1a411a400e16
+langcode: en
+status: true
+dependencies: {  }
+id: section_align_items
+label: 'Align items (desktop)'
+multiselect: single
+form_type: checkboxes
+required: false
+weight: -53

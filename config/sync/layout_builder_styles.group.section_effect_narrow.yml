@@ -1,0 +1,10 @@
+uuid: fbe8bd41-9741-4307-935c-7965a29a037b
+langcode: en
+status: true
+dependencies: {  }
+id: section_effect_narrow
+label: 'Effect (mobile)'
+multiselect: single
+form_type: checkboxes
+required: false
+weight: -8

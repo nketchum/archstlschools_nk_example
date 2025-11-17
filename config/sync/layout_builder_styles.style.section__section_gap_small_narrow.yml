@@ -1,0 +1,12 @@
+uuid: 17eee084-b1b5-4c7f-8858-c09fb60313c0
+langcode: en
+status: true
+dependencies: {  }
+id: section__section_gap_small_narrow
+label: Small
+classes: section__block--gap-small-narrow
+type: section
+group: section_gap_narrow
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 524

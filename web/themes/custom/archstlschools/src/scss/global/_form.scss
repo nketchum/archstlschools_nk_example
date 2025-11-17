@@ -1,0 +1,132 @@
+@use 'variables' as *;
+
+input::placeholder,
+textarea::placeholder,
+select {
+  color: #666 !important;
+}
+
+.bef-datepicker {
+  color: #666 !important;
+}
+
+select {
+  @include select;
+}
+
+.form-email,
+.form-search,
+.form-text,
+.form-textarea,
+.form-number,
+.form-submit,
+.bef-datepicker {
+  margin: 0.5em 0;
+}
+
+.block-webform-block {
+  .form-email,
+  .form-text,
+  .form-textarea,
+  .form-number,
+  .form-submit {
+    max-width: 100%;
+  }
+}
+
+.form-email,
+.form-search,
+.form-text,
+.form-number,
+.form-textarea,
+.bef-datepicker {
+  padding: 1em;
+  border: 1px solid $gray;
+  border-radius: 5px;
+  width: 100%;
+}
+
+.form-number {
+  width: auto;
+}
+
+.form-submit {
+  background: $blue;
+  border-radius: 5px;
+  border: 1px solid $blue;
+  color: $very-light;
+  padding: 1em;
+}
+
+.hide-form-labels form {
+  label, legend {
+    display: none;
+  }
+}
+
+/* Inline forms */
+.form--inline {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+
+  @media (max-width: $mobile-max) {
+    display: block;
+
+    & > div {
+      margin-bottom: 1em;
+    }
+
+    .form-actions {
+      text-align: center;
+    }
+  }
+
+  .form-item {
+    float: none;
+    margin-right: 0;
+  }
+
+  .form-email,
+  .form-search,
+  .form-text,
+  .form-textarea,
+  .form-submit {
+    flex: 1;
+    margin: 0;
+  }
+}
+
+// Parent form element of form-inline
+// should stretch to 100%;
+form:has(> .form--inline) {
+  width: 100%;
+}
+
+// Login form.
+.page-user-login .region-content {
+  max-width: 768px;
+  margin: 0 auto 60px;
+}
+
+// School search form. Apply globally
+// since search forms appear outside of
+// school-related pages. Include map view
+// as well to keep it organized.
+#views-exposed-form-schools-list,
+#views-exposed-form-schools-map {
+  .form-item {
+    display: none;
+
+    &.form-item-full {
+      display: block;
+    }
+  }
+}
+
+// Kill the label and use placeholders.
+#views-exposed-form-schools-list {
+  label {
+    display: none;
+  }
+}

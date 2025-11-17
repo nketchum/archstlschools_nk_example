@@ -1,0 +1,10 @@
+uuid: 72714742-dd3f-411a-ba83-e4e182c3e5f8
+langcode: en
+status: true
+dependencies: {  }
+id: section_padding_bottom
+label: 'Bottom padding (desktop)'
+multiselect: single
+form_type: checkboxes
+required: false
+weight: -29

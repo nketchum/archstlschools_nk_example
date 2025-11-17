@@ -1,0 +1,118 @@
+twocol_section_15_85:
+  label: 'Two column (15% 85%)'
+  category: 'Columns: 2'
+  template: 'templates/two-column-15-85'
+  library: archstlschools_layouts/twocol_section
+  icon_map:
+    - [first, second]
+  regions:
+    first:
+      label: 'First'
+    second:
+      label: 'Second'
+twocol_header_section_50_50:
+  label: 'Two column (50% 50%) with header (100%)'
+  category: 'Columns: 2'
+  template: 'templates/two-column-header-50-50'
+  library: archstlschools_layouts/twocol_section
+  icon_map:
+    - [header]
+    - [first, second]
+  regions:
+    header:
+      label: 'Header'
+    first:
+      label: 'First'
+    second:
+      label: 'Second'
+threecol_section_15_60_25:
+  label: 'Three column (15% 60% 25%)'
+  category: 'Columns: 3'
+  template: 'templates/three-column-15-60-25'
+  library: archstlschools_layouts/threecol_section
+  icon_map:
+    - [first, second, third]
+  regions:
+    first:
+      label: 'First'
+    second:
+      label: 'Second'
+    third:
+      label: 'Third'
+threecol_section_25_60_15:
+  label: 'Three column (25% 60% 15%)'
+  category: 'Columns: 3'
+  template: 'templates/three-column-25-60-15'
+  library: archstlschools_layouts/threecol_section
+  icon_map:
+    - [first, second, third]
+  regions:
+    first:
+      label: 'First'
+    second:
+      label: 'Second'
+    third:
+      label: 'Third'
+threecol_header_section_33_33_33:
+  label: 'Three column (33% 33% 33%) with header (100%)'
+  category: 'Columns: 3'
+  template: 'templates/three-column-header-33-33-33'
+  library: archstlschools_layouts/threecol_section
+  icon_map:
+    - [header]
+    - [first, second, third]
+  regions:
+    header:
+      label: 'Header'
+    first:
+      label: 'First'
+    second:
+      label: 'Second'
+    third:
+      label: 'Third'
+three_col_center_split:
+  label: 'Three column with center split'
+  category: 'Columns: 3'
+  template: templates/three-col-center-split
+  library: archstlschools_layouts/three_col_center_split
+  icon_map:
+    - [left, center_top, center_top, center_top, right]
+    - [left, center_bl, center_bm, center_br, right]
+    - [left, center_bottom, center_bottom, center_bottom, right]
+  regions:
+    left:
+      label: 'Left'
+    center_top:
+      label: 'Center top'
+    center_bl:
+      label: 'Center bottom - left'
+    center_bm:
+      label: 'Center bottom - middle'
+    center_br:
+      label: 'Center bottom - right'
+    center_bottom:
+      label: 'Center bottom'
+    right:
+      label: 'Right'
+two_col_center_split:
+  label: 'Two column with center split'
+  category: 'Columns: 2'
+  template: templates/two-col-center-split
+  library: archstlschools_layouts/two_col_center_split
+  icon_map:
+    - [left, center_top, center_top, center_top, right]
+    - [left, center_bl, center_br, right]
+    - [left, center_bottom, center_bottom, center_bottom, right]
+  regions:
+    left:
+      label: 'Left'
+    center_top:
+      label: 'Center top'
+    center_bl:
+      label: 'Center bottom - left'
+    center_br:
+      label: 'Center bottom - right'
+    center_bottom:
+      label: 'Center bottom'
+    right:
+      label: 'Right'

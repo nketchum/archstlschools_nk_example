@@ -1,0 +1,33 @@
+@use '../../global/variables' as *;
+
+.menu--top-menu {
+  display: flex !important;
+  flex-direction: column;
+  justify-content: center;
+
+  & > ul {
+    font-size: em($font-size-small);
+    display: flex;
+    justify-content: flex-end;
+
+    & > li {
+      padding: 0 10px;
+    }
+  }
+
+  @media (max-width: $mobile-max) {
+    display: none !important;
+  }
+}
+
+@media (min-width: 1300px) {
+  .has-hero-banner {
+    .menu--top-menu {
+      & > ul > li {
+        & > a, & > span {
+          color: $very-light;
+        }
+      }
+    }
+  }
+}

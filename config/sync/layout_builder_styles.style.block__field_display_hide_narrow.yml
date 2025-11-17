@@ -1,0 +1,12 @@
+uuid: 4829ab37-3055-4f4a-849b-282aa1216e67
+langcode: en
+status: true
+dependencies: {  }
+id: block__field_display_hide_narrow
+label: Hide
+classes: block__field--display-hide-narrow
+type: component
+group: block_display_narrow
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 77

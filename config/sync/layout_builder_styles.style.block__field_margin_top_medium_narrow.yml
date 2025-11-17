@@ -1,0 +1,12 @@
+uuid: acd491c6-40d6-4ba8-a9a3-54e707f44586
+langcode: en
+status: true
+dependencies: {  }
+id: block__field_margin_top_medium_narrow
+label: Medium
+classes: block__field--margin-top-medium-narrow
+type: component
+group: block_margin_top_narrow
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 156

@@ -1,0 +1,26 @@
+uuid: eea31820-d8b5-4130-9e9e-ee24ac13f956
+langcode: en
+status: true
+dependencies:
+  config:
+    - crop.type.portrait_tall
+  module:
+    - crop
+name: portrait_tall
+label: 'Portrait (1:2)'
+effects:
+  a865da10-8656-4d2f-bfb6-89c02461805b:
+    uuid: a865da10-8656-4d2f-bfb6-89c02461805b
+    id: crop_crop
+    weight: 1
+    data:
+      crop_type: portrait_tall
+      automatic_crop_provider: null
+  47c26458-a40b-4060-ae5d-0507c3ae1bea:
+    uuid: 47c26458-a40b-4060-ae5d-0507c3ae1bea
+    id: image_scale
+    weight: 2
+    data:
+      width: null
+      height: 1600
+      upscale: true

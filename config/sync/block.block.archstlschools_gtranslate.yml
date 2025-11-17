@@ -1,0 +1,24 @@
+uuid: 78a5b67b-4297-42fb-bea6-51a12f809b83
+langcode: en
+status: true
+dependencies:
+  module:
+    - block_class
+    - gtranslate
+  theme:
+    - archstlschools
+third_party_settings:
+  block_class:
+    classes: translate
+id: archstlschools_gtranslate
+theme: archstlschools
+region: navigation
+weight: -10
+provider: null
+plugin: gtranslate_block
+settings:
+  id: gtranslate_block
+  label: GTranslate
+  label_display: '0'
+  provider: gtranslate
+visibility: {  }

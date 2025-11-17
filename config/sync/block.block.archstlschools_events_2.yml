@@ -1,0 +1,31 @@
+uuid: ce5f4b4f-d9b3-4fd3-a566-672ea877b9f3
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:page_header:9611c67f-be6f-4d47-9b33-169f0ca4052b'
+  module:
+    - block_class
+    - block_content
+    - system
+  theme:
+    - archstlschools
+id: archstlschools_events_2
+theme: archstlschools
+region: banner
+weight: -5
+provider: null
+plugin: 'block_content:9611c67f-be6f-4d47-9b33-169f0ca4052b'
+settings:
+  id: 'block_content:9611c67f-be6f-4d47-9b33-169f0ca4052b'
+  label: Events
+  label_display: '0'
+  provider: block_content
+  status: true
+  info: ''
+  view_mode: full
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: '/event/*'

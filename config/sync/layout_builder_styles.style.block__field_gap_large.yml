@@ -1,0 +1,12 @@
+uuid: e9c32522-3ff8-4a36-9480-938b3e364f12
+langcode: en
+status: true
+dependencies: {  }
+id: block__field_gap_large
+label: Large
+classes: block__field--gap-large
+type: component
+group: block_gap
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 86

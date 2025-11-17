@@ -1,0 +1,27 @@
+uuid: 65c5dfa4-7d1a-4fd7-9e49-3cf974bad0e3
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.media.field_media_video_file_1
+    - media.type.banner_video
+  module:
+    - file
+id: media.banner_video.field_media_video_file_1
+field_name: field_media_video_file_1
+entity_type: media
+bundle: banner_video
+label: 'Video file'
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:file'
+  handler_settings: {  }
+  file_directory: videos
+  file_extensions: mp4
+  max_filesize: ''
+  description_field: false
+field_type: file

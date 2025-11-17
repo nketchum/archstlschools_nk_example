@@ -1,0 +1,10 @@
+uuid: 28263c65-b00d-4176-a4cf-67bd2e92287e
+langcode: en
+status: true
+dependencies: {  }
+id: block_padding_left_narrow
+label: 'Left padding (mobile)'
+multiselect: single
+form_type: checkboxes
+required: false
+weight: 14

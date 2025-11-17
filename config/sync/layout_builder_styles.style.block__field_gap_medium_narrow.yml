@@ -1,0 +1,12 @@
+uuid: 878a7e8a-eda1-4aca-b1ae-5d19ea6ac744
+langcode: en
+status: true
+dependencies: {  }
+id: block__field_gap_medium_narrow
+label: Medium
+classes: block__field--gap-medium-narrow
+type: component
+group: block_gap_narrow
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 88

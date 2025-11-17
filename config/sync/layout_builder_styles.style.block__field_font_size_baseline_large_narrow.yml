@@ -1,0 +1,12 @@
+uuid: ba52fc21-8ab9-4148-a7f1-08b1f772ed8f
+langcode: en
+status: true
+dependencies: {  }
+id: block__field_font_size_baseline_large_narrow
+label: Large
+classes: block__field--font-size-baseline-large-narrow
+type: component
+group: block_font_size_baseline_narrow
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 81

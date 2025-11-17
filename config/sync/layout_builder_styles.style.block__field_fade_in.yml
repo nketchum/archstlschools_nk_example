@@ -1,0 +1,12 @@
+uuid: d08cf2f9-5f1b-4640-8ddb-882ab06c68d4
+langcode: en
+status: true
+dependencies: {  }
+id: block__field_fade_in
+label: 'Fade in'
+classes: block__field--fade-in
+type: component
+group: block_effect
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 78

@@ -1,0 +1,109 @@
+uuid: 5ec2a7d4-4b2e-4c41-9cf1-ca000dbeef58
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - ''
+id: user_page
+label: 'User page'
+routes:
+  -
+    route_name: entity.user.canonical
+tips:
+  admin_toolbar:
+    id: admin_toolbar
+    plugin: text
+    label: 'Admin toolbar'
+    weight: -10
+    position: bottom-end
+    selector: '#toolbar-bar'
+    body: 'The admin toolbar provides navigation to various editor functionality across the website. It appears on every page while you are logged in.'
+  admin_toolbar_manage:
+    id: admin_toolbar_manage
+    plugin: text
+    label: 'Admin toolbar: Manage'
+    weight: -10
+    position: bottom-end
+    selector: '#toolbar-item-administration:nth-child(2)'
+    body: '"Manage" provides a submenu containing all of the important administrative pages.'
+  admin_toolbar_user:
+    id: admin_toolbar_user
+    plugin: text
+    label: 'Admin toolbar: User'
+    weight: -10
+    position: bottom-end
+    selector: .toolbar-tab.user-menu
+    body: 'Provides a submenu to view/edit profile and logout.'
+  edit_profile:
+    id: edit_profile
+    plugin: text
+    label: 'Edit profile'
+    weight: -10
+    position: bottom-end
+    selector: '.tabs--primary .tabs__tab:nth-child(2)'
+    body: 'Change your username, password, or email address.'
+  search_content:
+    id: search_content
+    plugin: text
+    label: 'Search content'
+    weight: -10
+    position: bottom-end
+    selector: .views-exposed-form
+    body: 'Filter the list below to quickly find content for viewing/editing/deleting.'
+  content_list:
+    id: content_list
+    plugin: text
+    label: 'Content list'
+    weight: -10
+    position: bottom-end
+    selector: .view-content
+    body: 'A full list of content matching the filter criteria, with pagination beneath.'
+  view_content:
+    id: view_content
+    plugin: text
+    label: 'View content'
+    weight: -10
+    position: bottom-end
+    selector: .views-field-title
+    body: 'Click the title/name to view the content in full.'
+  sort_content_list:
+    id: sort_content_list
+    plugin: text
+    label: 'Sort content list'
+    weight: -10
+    position: bottom-end
+    selector: .sortable-heading.views-field-created
+    body: 'Sort the content list by clicking on a column header.'
+  edit_content:
+    id: edit_content
+    plugin: text
+    label: 'Edit content'
+    weight: -10
+    position: bottom-end
+    selector: .edit.dropbutton__item
+    body: 'Click "Edit" to change titles and default content fields.'
+  other_operations:
+    id: other_operations
+    plugin: text
+    label: 'Other operations'
+    weight: -10
+    position: bottom-end
+    selector: .dropbutton__toggle
+    body: 'Click the down arrow to modify layouts or delete content entirely.'
+  full_content_overview:
+    id: full_content_overview
+    plugin: text
+    label: 'Full content overview'
+    weight: -10
+    position: bottom-end
+    selector: '.view-header .local-actions a:nth-child(1)'
+    body: 'Load the full content overview page, which includes blocks, files, media, and the section library.'
+  add_content_page:
+    id: add_content_page
+    plugin: text
+    label: 'Add content page'
+    weight: -10
+    position: bottom-end
+    selector: '.view-header .local-actions a:nth-child(2)'
+    body: 'Provides options to add new content of any type.'

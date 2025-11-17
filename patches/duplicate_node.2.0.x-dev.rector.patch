@@ -1,0 +1,13 @@
+diff --git a/duplicate_node.info.yml b/duplicate_node.info.yml
+index fbe4b56..16f2d2c 100644
+--- a/duplicate_node.info.yml
++++ b/duplicate_node.info.yml
+@@ -1,7 +1,7 @@
+ name: 'Duplicate Node Layout &  Block'
+ type: module
+ description: 'Duplicate node with layout and associated blocks'
+-core_version_requirement: ^8.8 || ^9 || ^10
++core_version_requirement: ^8.8 || ^9 || ^10 || ^11
+ dependencies:
+   - drupal:node
+   - drupal:layout_builder

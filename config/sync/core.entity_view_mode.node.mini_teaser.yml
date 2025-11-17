@@ -1,0 +1,11 @@
+uuid: 9f4ea7cd-75e5-44d5-8462-9715f843a0df
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: node.mini_teaser
+label: 'Mini teaser'
+description: 'Similar to teaser but with fewer fields.'
+targetEntityType: node
+cache: true

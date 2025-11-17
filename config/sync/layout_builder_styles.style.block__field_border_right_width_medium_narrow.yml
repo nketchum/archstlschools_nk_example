@@ -1,0 +1,12 @@
+uuid: d60378fc-30ca-4ff2-962a-543a473f9865
+langcode: en
+status: true
+dependencies: {  }
+id: block__field_border_right_width_medium_narrow
+label: Medium
+classes: block__field--border-right-width-medium-narrow
+type: component
+group: block_border_right_width_narrow
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 53

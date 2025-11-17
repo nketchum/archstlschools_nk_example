@@ -1,0 +1,555 @@
+_core:
+  default_config_hash: jdY7AU0tU-QsjmiOw3W8vwpYMb-By--_MSFgbqKUTYM
+definitions:
+  'admin_toolbar_tools__extra_links:node__add__event':
+    menu_name: admin
+    parent: 'admin_toolbar_tools.extra_links:node.add'
+    weight: 1
+    expanded: false
+    enabled: true
+  'admin_toolbar_tools__extra_links:node__add__page':
+    menu_name: admin
+    parent: 'admin_toolbar_tools.extra_links:node.add'
+    weight: 2
+    expanded: false
+    enabled: true
+  'admin_toolbar_tools__extra_links:node__add__school':
+    menu_name: admin
+    parent: 'admin_toolbar_tools.extra_links:node.add'
+    weight: 3
+    expanded: false
+    enabled: true
+  'admin_toolbar_tools__extra_links:node__add__post':
+    menu_name: admin
+    parent: 'admin_toolbar_tools.extra_links:node.add'
+    weight: 4
+    expanded: false
+    enabled: true
+  'admin_toolbar_tools__extra_links:block_content__add__fast_fact':
+    menu_name: admin
+    parent: 'admin_toolbar_tools.extra_links:add_block'
+    weight: 1
+    expanded: false
+    enabled: true
+  'admin_toolbar_tools__extra_links:block_content__add__formatted_text':
+    menu_name: admin
+    parent: 'admin_toolbar_tools.extra_links:add_block'
+    weight: 2
+    expanded: false
+    enabled: true
+  'admin_toolbar_tools__extra_links:block_content__add__hero_banner':
+    menu_name: admin
+    parent: 'admin_toolbar_tools.extra_links:add_block'
+    weight: 3
+    expanded: false
+    enabled: true
+  'admin_toolbar_tools__extra_links:block_content__add__image':
+    menu_name: admin
+    parent: 'admin_toolbar_tools.extra_links:add_block'
+    weight: 4
+    expanded: false
+    enabled: true
+  'admin_toolbar_tools__extra_links:block_content__add__page_banner':
+    menu_name: admin
+    parent: 'admin_toolbar_tools.extra_links:add_block'
+    weight: 5
+    expanded: false
+    enabled: true
+  'admin_toolbar_tools__extra_links:block_content__add__full_html':
+    menu_name: admin
+    parent: 'admin_toolbar_tools.extra_links:add_block'
+    weight: 6
+    expanded: false
+    enabled: true
+  'admin_toolbar_tools__extra_links:block_content__add__video':
+    menu_name: admin
+    parent: 'admin_toolbar_tools.extra_links:add_block'
+    weight: 7
+    expanded: false
+    enabled: true
+  'admin_toolbar_tools__extra_links:media__add__banner_video':
+    menu_name: admin
+    parent: 'admin_toolbar_tools.extra_links:add_media'
+    weight: 1
+    expanded: false
+    enabled: true
+  'admin_toolbar_tools__extra_links:media__add__file':
+    menu_name: admin
+    parent: 'admin_toolbar_tools.extra_links:add_media'
+    weight: 2
+    expanded: false
+    enabled: true
+  'admin_toolbar_tools__extra_links:media__add__image':
+    menu_name: admin
+    parent: 'admin_toolbar_tools.extra_links:add_media'
+    weight: 3
+    expanded: false
+    enabled: true
+  'admin_toolbar_tools__extra_links:media__add__video':
+    menu_name: admin
+    parent: 'admin_toolbar_tools.extra_links:add_media'
+    weight: 5
+    expanded: false
+    enabled: true
+  'admin_toolbar_tools__extra_links:media__add__youtube':
+    menu_name: admin
+    parent: 'admin_toolbar_tools.extra_links:add_media'
+    weight: 6
+    expanded: false
+    enabled: true
+  entity__block_content_type__collection:
+    menu_name: admin
+    parent: system.admin_structure
+    weight: 1
+    expanded: false
+    enabled: true
+  'admin_toolbar_tools__extra_links:entity__entity_permissions_form__block_content__default__card':
+    menu_name: admin
+    parent: 'admin_toolbar_tools.extra_links:entity.block_content_type.edit_form.card'
+    weight: 4
+    expanded: false
+    enabled: true
+  'admin_toolbar_tools__extra_links:entity__block_content_type__devel_load__card':
+    menu_name: admin
+    parent: 'admin_toolbar_tools.extra_links:entity.block_content_type.edit_form.card'
+    weight: 5
+    expanded: false
+    enabled: true
+  'admin_toolbar_tools__extra_links:entity__block_content_type__delete_form__card':
+    menu_name: admin
+    parent: 'admin_toolbar_tools.extra_links:entity.block_content_type.edit_form.card'
+    weight: 7
+    expanded: false
+    enabled: true
+  entity__node_type__collection:
+    menu_name: admin
+    parent: system.admin_structure
+    weight: 2
+    expanded: false
+    enabled: true
+  'admin_toolbar_tools__extra_links:node__type_add':
+    menu_name: admin
+    parent: entity.node_type.collection
+    weight: 7
+    expanded: false
+    enabled: true
+  'admin_toolbar_tools__extra_links:entity__node_type__edit_form__event':
+    menu_name: admin
+    parent: entity.node_type.collection
+    weight: 8
+    expanded: false
+    enabled: true
+  'admin_toolbar_tools__extra_links:entity__node_type__edit_form__page':
+    menu_name: admin
+    parent: entity.node_type.collection
+    weight: 9
+    expanded: false
+    enabled: true
+  'admin_toolbar_tools__extra_links:entity__node_type__edit_form__school':
+    menu_name: admin
+    parent: entity.node_type.collection
+    weight: 10
+    expanded: false
+    enabled: true
+  'admin_toolbar_tools__extra_links:entity__node_type__edit_form__post':
+    menu_name: admin
+    parent: entity.node_type.collection
+    weight: 11
+    expanded: false
+    enabled: true
+  'admin_toolbar_tools__extra_links:entity__entity_permissions_form__node__default__post':
+    menu_name: admin
+    parent: 'admin_toolbar_tools.extra_links:entity.node_type.edit_form.post'
+    weight: 4
+    expanded: false
+    enabled: true
+  'admin_toolbar_tools__extra_links:entity__node_type__devel_load__post':
+    menu_name: admin
+    parent: 'admin_toolbar_tools.extra_links:entity.node_type.edit_form.post'
+    weight: 6
+    expanded: false
+    enabled: true
+  'admin_toolbar_tools__extra_links:entity__node_type__delete_form__post':
+    menu_name: admin
+    parent: 'admin_toolbar_tools.extra_links:entity.node_type.edit_form.post'
+    weight: 7
+    expanded: false
+    enabled: true
+  field_ui__display_mode:
+    menu_name: admin
+    parent: system.admin_structure
+    weight: 3
+    expanded: false
+    enabled: true
+  entity__media_type__collection:
+    menu_name: admin
+    parent: system.admin_structure
+    weight: 4
+    expanded: false
+    enabled: true
+  entity__menu__collection:
+    menu_name: admin
+    parent: system.admin_structure
+    weight: 5
+    expanded: false
+    enabled: true
+  structure_sync:
+    menu_name: admin
+    parent: system.admin_structure
+    weight: 7
+    expanded: false
+    enabled: true
+  entity__taxonomy_vocabulary__collection:
+    menu_name: admin
+    parent: system.admin_structure
+    weight: 8
+    expanded: false
+    enabled: true
+  entity__view__collection:
+    menu_name: admin
+    parent: system.admin_structure
+    weight: 9
+    expanded: false
+    enabled: true
+  entity__webform__collection:
+    menu_name: admin
+    parent: system.admin_structure
+    weight: 10
+    expanded: false
+    enabled: true
+  system__themes_page:
+    menu_name: admin
+    parent: system.admin
+    weight: -97
+    expanded: false
+    enabled: true
+  system__modules_list:
+    menu_name: admin
+    parent: system.admin
+    weight: -96
+    expanded: false
+    enabled: true
+  system__admin_content:
+    menu_name: admin
+    parent: system.admin
+    weight: -99
+    expanded: false
+    enabled: true
+  system__admin_structure:
+    menu_name: admin
+    parent: system.admin
+    weight: -98
+    expanded: false
+    enabled: true
+  system__admin_config:
+    menu_name: admin
+    parent: system.admin
+    weight: -95
+    expanded: false
+    enabled: true
+  entity__user__collection:
+    menu_name: admin
+    parent: system.admin
+    weight: -94
+    expanded: false
+    enabled: true
+  system__admin_reports:
+    menu_name: admin
+    parent: system.admin
+    weight: -93
+    expanded: false
+    enabled: true
+  'admin_toolbar_tools__extra_links:entity__entity_form_display__block_content__defaultfast_fact':
+    menu_name: admin
+    parent: 'admin_toolbar_tools.extra_links:entity.block_content_type.edit_form.fast_fact'
+    weight: 3
+    expanded: false
+    enabled: true
+  'admin_toolbar_tools__extra_links:entity__entity_view_display__block_content__default__fast_fact':
+    menu_name: admin
+    parent: 'admin_toolbar_tools.extra_links:entity.block_content_type.edit_form.fast_fact'
+    weight: 4
+    expanded: false
+    enabled: true
+  'admin_toolbar_tools__extra_links:entity__entity_permissions_form__block_content__default__fast_fact':
+    menu_name: admin
+    parent: 'admin_toolbar_tools.extra_links:entity.block_content_type.edit_form.fast_fact'
+    weight: 5
+    expanded: false
+    enabled: true
+  'admin_toolbar_tools__extra_links:entity__block_content_type__devel_load__fast_fact':
+    menu_name: admin
+    parent: 'admin_toolbar_tools.extra_links:entity.block_content_type.edit_form.fast_fact'
+    weight: 6
+    expanded: false
+    enabled: true
+  'admin_toolbar_tools__extra_links:entity__block_content_type__delete_form__fast_fact':
+    menu_name: admin
+    parent: 'admin_toolbar_tools.extra_links:entity.block_content_type.edit_form.fast_fact'
+    weight: 7
+    expanded: false
+    enabled: true
+  'admin_toolbar_tools__extra_links:entity__block_content__field_ui_fieldsimage':
+    menu_name: admin
+    parent: 'admin_toolbar_tools.extra_links:entity.block_content_type.edit_form.image'
+    weight: 4
+    expanded: false
+    enabled: true
+  'admin_toolbar_tools__extra_links:entity__entity_form_display__block_content__defaultimage':
+    menu_name: admin
+    parent: 'admin_toolbar_tools.extra_links:entity.block_content_type.edit_form.image'
+    weight: 5
+    expanded: false
+    enabled: true
+  'admin_toolbar_tools__extra_links:entity__entity_view_display__block_content__default__image':
+    menu_name: admin
+    parent: 'admin_toolbar_tools.extra_links:entity.block_content_type.edit_form.image'
+    weight: 6
+    expanded: false
+    enabled: true
+  'admin_toolbar_tools__extra_links:entity__entity_permissions_form__block_content__default__image':
+    menu_name: admin
+    parent: 'admin_toolbar_tools.extra_links:entity.block_content_type.edit_form.image'
+    weight: 7
+    expanded: false
+    enabled: true
+  'admin_toolbar_tools__extra_links:entity__block_content_type__devel_load__image':
+    menu_name: admin
+    parent: 'admin_toolbar_tools.extra_links:entity.block_content_type.edit_form.image'
+    weight: 8
+    expanded: false
+    enabled: true
+  'admin_toolbar_tools__extra_links:entity__block_content_type__delete_form__image':
+    menu_name: admin
+    parent: 'admin_toolbar_tools.extra_links:entity.block_content_type.edit_form.image'
+    weight: 9
+    expanded: false
+    enabled: true
+  'admin_toolbar_tools__extra_links:entity__entity_view_display__block_content__default__video':
+    menu_name: admin
+    parent: 'admin_toolbar_tools.extra_links:entity.block_content_type.edit_form.video'
+    weight: 4
+    expanded: false
+    enabled: true
+  'admin_toolbar_tools__extra_links:entity__entity_permissions_form__block_content__default__video':
+    menu_name: admin
+    parent: 'admin_toolbar_tools.extra_links:entity.block_content_type.edit_form.video'
+    weight: 5
+    expanded: false
+    enabled: true
+  'admin_toolbar_tools__extra_links:entity__block_content_type__devel_load__video':
+    menu_name: admin
+    parent: 'admin_toolbar_tools.extra_links:entity.block_content_type.edit_form.video'
+    weight: 6
+    expanded: false
+    enabled: true
+  'admin_toolbar_tools__extra_links:entity__block_content_type__delete_form__video':
+    menu_name: admin
+    parent: 'admin_toolbar_tools.extra_links:entity.block_content_type.edit_form.video'
+    weight: 7
+    expanded: false
+    enabled: true
+  'admin_toolbar_tools__extra_links:entity__entity_permissions_form__node__default__school':
+    menu_name: admin
+    parent: 'admin_toolbar_tools.extra_links:entity.node_type.edit_form.school'
+    weight: 5
+    expanded: false
+    enabled: true
+  'admin_toolbar_tools__extra_links:entity__node_type__devel_load__school':
+    menu_name: admin
+    parent: 'admin_toolbar_tools.extra_links:entity.node_type.edit_form.school'
+    weight: 6
+    expanded: false
+    enabled: true
+  'admin_toolbar_tools__extra_links:entity__node_type__delete_form__school':
+    menu_name: admin
+    parent: 'admin_toolbar_tools.extra_links:entity.node_type.edit_form.school'
+    weight: 7
+    expanded: false
+    enabled: true
+  'admin_toolbar_tools__extra_links:entity__entity_permissions_form__media__default__banner_image':
+    menu_name: admin
+    parent: 'admin_toolbar_tools.extra_links:entity.media_type.edit_form.banner_image'
+    weight: 4
+    expanded: false
+    enabled: true
+  'admin_toolbar_tools__extra_links:entity__media_type__devel_load__banner_image':
+    menu_name: admin
+    parent: 'admin_toolbar_tools.extra_links:entity.media_type.edit_form.banner_image'
+    weight: 5
+    expanded: false
+    enabled: true
+  'admin_toolbar_tools__extra_links:entity__media_type__delete_form__banner_image':
+    menu_name: admin
+    parent: 'admin_toolbar_tools.extra_links:entity.media_type.edit_form.banner_image'
+    weight: 7
+    expanded: false
+    enabled: true
+  'admin_toolbar_tools__extra_links:entity__media__field_ui_fieldsvideo':
+    menu_name: admin
+    parent: 'admin_toolbar_tools.extra_links:entity.media_type.edit_form.video'
+    weight: 2
+    expanded: false
+    enabled: true
+  'admin_toolbar_tools__extra_links:entity__entity_form_display__media__defaultvideo':
+    menu_name: admin
+    parent: 'admin_toolbar_tools.extra_links:entity.media_type.edit_form.video'
+    weight: 3
+    expanded: false
+    enabled: true
+  'admin_toolbar_tools__extra_links:entity__entity_view_display__media__default__video':
+    menu_name: admin
+    parent: 'admin_toolbar_tools.extra_links:entity.media_type.edit_form.video'
+    weight: 4
+    expanded: false
+    enabled: true
+  'admin_toolbar_tools__extra_links:entity__entity_permissions_form__media__default__video':
+    menu_name: admin
+    parent: 'admin_toolbar_tools.extra_links:entity.media_type.edit_form.video'
+    weight: 5
+    expanded: false
+    enabled: true
+  'admin_toolbar_tools__extra_links:entity__media_type__devel_load__video':
+    menu_name: admin
+    parent: 'admin_toolbar_tools.extra_links:entity.media_type.edit_form.video'
+    weight: 6
+    expanded: false
+    enabled: true
+  'admin_toolbar_tools__extra_links:entity__media_type__delete_form__video':
+    menu_name: admin
+    parent: 'admin_toolbar_tools.extra_links:entity.media_type.edit_form.video'
+    weight: 7
+    expanded: false
+    enabled: true
+  'admin_toolbar_tools__extra_links:entity__menu__delete_form__find-a-school':
+    menu_name: admin
+    parent: 'admin_toolbar_tools.extra_links:entity.menu.edit_form.find-a-school'
+    weight: 2
+    expanded: false
+    enabled: true
+  'admin_toolbar_tools__extra_links:entity__menu__devel_load__find-a-school':
+    menu_name: admin
+    parent: 'admin_toolbar_tools.extra_links:entity.menu.edit_form.find-a-school'
+    weight: 3
+    expanded: false
+    enabled: true
+  'admin_toolbar_tools__extra_links:entity__entity_permissions_form__taxonomy_term__default__school_type':
+    menu_name: admin
+    parent: 'admin_toolbar_tools.extra_links:entity.taxonomy_vocabulary.overview_form.school_type'
+    weight: 5
+    expanded: false
+    enabled: true
+  'admin_toolbar_tools__extra_links:entity__taxonomy_vocabulary__devel_load__school_type':
+    menu_name: admin
+    parent: 'admin_toolbar_tools.extra_links:entity.taxonomy_vocabulary.overview_form.school_type'
+    weight: 6
+    expanded: false
+    enabled: true
+  'admin_toolbar_tools__extra_links:entity__taxonomy_vocabulary__delete_form__school_type':
+    menu_name: admin
+    parent: 'admin_toolbar_tools.extra_links:entity.taxonomy_vocabulary.overview_form.school_type'
+    weight: 7
+    expanded: false
+    enabled: true
+  'admin_toolbar_tools__extra_links:views_ui__content':
+    menu_name: admin
+    parent: entity.view.collection
+    weight: -4
+    expanded: false
+    enabled: true
+  'admin_toolbar_tools__extra_links:views_ui__block_content':
+    menu_name: admin
+    parent: entity.view.collection
+    weight: -3
+    expanded: false
+    enabled: true
+  'admin_toolbar_tools__extra_links:views_ui__dashboard':
+    menu_name: admin
+    parent: entity.view.collection
+    weight: -2
+    expanded: false
+    enabled: true
+  'admin_toolbar_tools__extra_links:views_ui__events':
+    menu_name: admin
+    parent: entity.view.collection
+    weight: -1
+    expanded: false
+    enabled: true
+  'admin_toolbar_tools__extra_links:views_ui__frontpage':
+    menu_name: admin
+    parent: entity.view.collection
+    weight: 1
+    expanded: false
+    enabled: true
+  'admin_toolbar_tools__extra_links:views_ui__section_library':
+    menu_name: admin
+    parent: entity.view.collection
+    weight: 2
+    expanded: false
+    enabled: true
+  'admin_toolbar_tools__extra_links:views_ui__media':
+    menu_name: admin
+    parent: entity.view.collection
+    weight: 3
+    expanded: false
+    enabled: true
+  'admin_toolbar_tools__extra_links:views_ui__media_library':
+    menu_name: admin
+    parent: entity.view.collection
+    weight: 4
+    expanded: false
+    enabled: true
+  'admin_toolbar_tools__extra_links:views_ui__user_admin_people':
+    menu_name: admin
+    parent: entity.view.collection
+    weight: 5
+    expanded: false
+    enabled: true
+  'admin_toolbar_tools__extra_links:views_ui__content_recent':
+    menu_name: admin
+    parent: entity.view.collection
+    weight: 6
+    expanded: false
+    enabled: true
+  'admin_toolbar_tools__extra_links:views_ui__schools':
+    menu_name: admin
+    parent: entity.view.collection
+    weight: 7
+    expanded: false
+    enabled: true
+  'admin_toolbar_tools__extra_links:views_ui__posts':
+    menu_name: admin
+    parent: entity.view.collection
+    weight: 8
+    expanded: false
+    enabled: true
+  'admin_toolbar_tools__extra_links:views_ui__taxonomy_term':
+    menu_name: admin
+    parent: entity.view.collection
+    weight: 9
+    expanded: false
+    enabled: true
+  'admin_toolbar_tools__extra_links:views_ui__watchdog':
+    menu_name: admin
+    parent: entity.view.collection
+    weight: 10
+    expanded: false
+    enabled: true
+  'admin_toolbar_tools__extra_links:views_ui__webform_submissions':
+    menu_name: admin
+    parent: entity.view.collection
+    weight: 12
+    expanded: false
+    enabled: true
+  'admin_toolbar_tools__extra_links:views_ui__who_s_new':
+    menu_name: admin
+    parent: entity.view.collection
+    weight: 13
+    expanded: false
+    enabled: true
+  'admin_toolbar_tools__extra_links:views_ui__who_s_online':
+    menu_name: admin
+    parent: entity.view.collection
+    weight: 14
+    expanded: false
+    enabled: true

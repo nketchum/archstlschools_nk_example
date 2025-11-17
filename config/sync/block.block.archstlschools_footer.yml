@@ -1,0 +1,29 @@
+uuid: db5a91d8-d54f-476e-8e79-6856872fa3a7
+langcode: en
+status: true
+dependencies:
+  config:
+    - system.menu.footer
+  module:
+    - block_class
+    - system
+  theme:
+    - archstlschools
+third_party_settings:
+  block_class:
+    classes: mobile-hidden
+id: archstlschools_footer
+theme: archstlschools
+region: footer
+weight: -7
+provider: null
+plugin: 'system_menu_block:footer'
+settings:
+  id: 'system_menu_block:footer'
+  label: Footer
+  label_display: '0'
+  provider: system
+  level: 1
+  depth: 1
+  expand_all_items: false
+visibility: {  }

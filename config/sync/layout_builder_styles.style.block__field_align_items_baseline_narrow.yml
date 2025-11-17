@@ -1,0 +1,12 @@
+uuid: 6e216483-93df-4768-9510-440e3bcfe9da
+langcode: en
+status: true
+dependencies: {  }
+id: block__field_align_items_baseline_narrow
+label: Baseline
+classes: block__field--align-items-baseline-narrow
+type: component
+group: block_align_items_narrow
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 1

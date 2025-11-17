@@ -1,0 +1,12 @@
+uuid: 515554fc-49a9-4070-87cd-2310151fbcbc
+langcode: en
+status: true
+dependencies: {  }
+id: block__field_fade_in_narrow
+label: 'Fade in'
+classes: block__field--fade-in-narrow
+type: component
+group: block_effect_narrow
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 79

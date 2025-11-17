@@ -1,0 +1,10 @@
+uuid: 92a62e66-ed70-42c8-a465-2b069ce0cac2
+langcode: en
+status: true
+dependencies: {  }
+id: section_order
+label: 'Order (desktop)'
+multiselect: single
+form_type: checkboxes
+required: false
+weight: 23

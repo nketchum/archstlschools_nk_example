@@ -1,0 +1,12 @@
+uuid: 6bbe8528-1b08-4987-aa5b-73ede6452d71
+langcode: en
+status: true
+dependencies: {  }
+id: block__field_text_align_left
+label: Left
+classes: block__field--text-align-left
+type: component
+group: block_text_align
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 213

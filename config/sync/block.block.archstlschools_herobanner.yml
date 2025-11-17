@@ -1,0 +1,25 @@
+uuid: fd045495-05f4-414c-a4f1-af757a81fdd5
+langcode: en
+status: true
+dependencies:
+  module:
+    - archstlschools_blocks
+    - system
+  theme:
+    - archstlschools
+id: archstlschools_herobanner
+theme: archstlschools
+region: banner
+weight: -12
+provider: null
+plugin: hero_banner
+settings:
+  id: hero_banner
+  label: 'Hero banner (automatic)'
+  label_display: '0'
+  provider: archstlschools_blocks
+visibility:
+  request_path:
+    id: request_path
+    negate: true
+    pages: '/*/layout/discard-changes'

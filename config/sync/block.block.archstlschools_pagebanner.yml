@@ -1,0 +1,25 @@
+uuid: 4d0f1007-07ca-48fa-ae07-6da521c31b5d
+langcode: en
+status: true
+dependencies:
+  module:
+    - archstlschools_blocks
+    - system
+  theme:
+    - archstlschools
+id: archstlschools_pagebanner
+theme: archstlschools
+region: banner
+weight: -11
+provider: null
+plugin: page_banner
+settings:
+  id: page_banner
+  label: 'Page banner (automatic)'
+  label_display: '0'
+  provider: archstlschools_blocks
+visibility:
+  request_path:
+    id: request_path
+    negate: true
+    pages: '/*/layout/discard-changes'

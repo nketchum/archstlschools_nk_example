@@ -1,0 +1,12 @@
+uuid: 92ba0b3b-a9fa-46a2-9821-f7100fb8115a
+langcode: en
+status: true
+dependencies: {  }
+id: block__field_border_right_width_thick_narrow
+label: Thick
+classes: block__field--border-right-width-thick-narrow
+type: component
+group: block_border_right_width_narrow
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 55

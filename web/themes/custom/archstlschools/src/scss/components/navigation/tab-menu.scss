@@ -1,0 +1,51 @@
+@use '../../global/variables' as *;
+
+.menu--tabs {
+  display: flex;
+  gap: 0.5em;
+  justify-content: center;
+  padding: 60px 0 0;
+}
+
+.tab--item {
+  a {
+    background: $gray;
+    border-radius: 5px;
+    color: $very-dark !important;
+    display: inline-block;
+    font-weight: bold;
+    padding: 1em;
+    position: relative;
+
+    &::after {
+      content: "";
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-left: 10px solid transparent;
+      border-right: 10px solid transparent;
+      border-top: 10px solid $gray;
+    }
+  }
+
+  &.is-active a,
+  a.is-active {
+    background: $very-dark;
+    color: $very-light !important;
+
+    &::after {
+      border-top-color: $very-dark;
+    }
+  }
+
+  &:hover:not(.is-active) a,
+  &:hover a:not(.is-active) {
+    background: $very-dark;
+    color: $very-light !important;
+
+    &::after {
+      border-top-color: $very-dark;
+    }
+  }
+}

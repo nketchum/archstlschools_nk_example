@@ -1,0 +1,37 @@
+@use '../../global/variables' as *;
+
+.field--name-field-daterange {
+  line-height: 1.5em;
+  text-align: center;
+
+  .month {
+    text-transform: uppercase;
+  }
+
+  .day {
+    font-size: em($font-size-gigantic);
+    font-weight: 700;
+  }
+
+  .time {
+    border-top: 1px solid $gray;
+    color: $dark;
+    display: inline-block;
+    font-size: em($font-size-small);
+    margin-top: 0.125em;
+    padding-top: 0.125em;
+  }
+
+  .sep {
+    color: $dark;
+    font-size: em($font-size-very-small);
+    font-style: italic;
+    letter-spacing: 1px;
+    margin: 0.875em 0;
+  }
+
+  @media (max-width: $mobile-max) {
+    display: flex;
+    align-items: center;
+  }
+}

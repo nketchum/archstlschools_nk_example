@@ -1,0 +1,10 @@
+uuid: 45489351-df23-4662-bd79-d0ce9c112057
+langcode: en
+status: true
+dependencies: {  }
+id: section_margin_top
+label: 'Top margin (desktop)'
+multiselect: single
+form_type: checkboxes
+required: false
+weight: 39

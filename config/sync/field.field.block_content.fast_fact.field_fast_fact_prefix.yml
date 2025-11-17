@@ -1,0 +1,24 @@
+uuid: bdce6303-6350-448e-b369-2e73dcfe1d0c
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.fast_fact
+    - field.storage.block_content.field_fast_fact_prefix
+    - filter.format.simple_html
+  module:
+    - text
+id: block_content.fast_fact.field_fast_fact_prefix
+field_name: field_fast_fact_prefix
+entity_type: block_content
+bundle: fast_fact
+label: Prefix
+description: 'Symbol, word, or other item that appears to the left of the metric.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats:
+    - simple_html
+field_type: text_long

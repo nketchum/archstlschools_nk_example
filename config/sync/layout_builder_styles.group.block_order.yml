@@ -1,0 +1,10 @@
+uuid: 1f7ecd43-e959-46ba-b3b4-c7ecf9f8e229
+langcode: en
+status: true
+dependencies: {  }
+id: block_order
+label: 'Order (desktop)'
+multiselect: single
+form_type: checkboxes
+required: false
+weight: 21

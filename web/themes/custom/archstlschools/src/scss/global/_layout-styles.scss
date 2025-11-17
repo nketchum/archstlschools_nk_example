@@ -1,0 +1,1507 @@
+/**
+ * @file
+ * Global layout styles for theme blocks and components.
+ *
+ * Provides general-purpose SCSS utilities to control block presentation,
+ * including structural layout options, visual treatments, and UI effects.
+ *
+ * - Defines reusable class patterns for spacing, borders, colors, and alignment.
+ * - Supports consistent application of visual styles across Layout Builder blocks.
+ * - Includes animation and transition effects for enhancing user experience.
+ * - Serves as a central location for layout-related theme styling; additional
+ *   layout utilities may be added here as the design system evolves.
+ */
+
+ @use 'variables' as *;
+
+/*
+ * Block titles and field labels.
+ */
+ .layout__region {
+  .block > .field > .field__label {
+    font-weight: 700;
+  }
+}
+
+/**
+  * Override default 3-column widths
+*/
+@media screen and (min-width: 40em) {
+  .layout--threecol-section--33-34-33 > .layout__region--first,
+  .layout--threecol-section--33-34-33 > .layout__region--second,
+  .layout--threecol-section--33-34-33 > .layout__region--third {
+    flex: 0 1 33.3333%;
+  }
+}
+
+ /**
+ * Desktop styles
+ */
+ @media (min-width: $desktop-min) {
+
+  //  Font size baseline
+  .block__field--font-size-baseline-small,
+  .section__block--font-size-baseline-small {
+    font-size: em($font-size-small);
+  }
+
+  .block__field--font-size-baseline-large,
+  .section__block--font-size-baseline-large {
+    font-size: em($font-size-large);
+  }
+
+  //  Border declaration
+  .block__field--border-top,
+  .section__block--border-top {
+    border-top: solid !important;
+    border-bottom: none;
+    border-left: none;
+    border-right: none;
+  }
+  .block__field--border-bottom,
+  .section__block--border-bottom {
+    border-bottom: solid !important;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+  }
+  .block__field--border-left,
+  .section__block--border-left {
+    border-left: solid !important;
+    border-top: none;
+    border-bottom: none;
+    border-right: none;
+  }
+  .block__field--border-right,
+  .section__block--border-right {
+    border-right: solid !important;
+    border-top: none;
+    border-bottom: none;
+    border-left: none;
+  }
+
+  // Border color
+  .block__field--border-color-very-light-grey,
+  .section__block--border-color-very-light-grey {
+    border-color: #ccc !important;
+  }
+  .block__field--border-color-light-grey,
+  .section__block--border-color-light-grey {
+    border-color: #999 !important;
+  }
+  .block__field--border-color-grey,
+  .section__block--border-color-grey {
+    border-color: #666 !important;
+  }
+  .block__field--border-color-dark-grey,
+  .section__block--border-color-dark-grey {
+    border-color: #333 !important;
+  }
+
+  // Border thickness
+  // Bottom
+  .block__field--border-bottom-width-thin,
+  .section__block--border-bottom-width-thin {
+    border-bottom-width: 1px;
+  }
+  .block__field--border-bottom-width-medium,
+  .section__block--border-bottom-width-medium {
+    border-bottom-width: 2px;
+  }
+  .block__field--border-bottom-width-thick,
+  .section__block--border-bottom-width-thick {
+    border-bottom-width: 3px;
+  }
+  // Left
+  .block__field--border-left-width-thin,
+  .section__block--border-left-width-thin {
+    border-left-width: 1px;
+  }
+  .block__field--border-left-width-medium,
+  .section__block--border-left-width-medium {
+    border-left-width: 2px;
+  }
+  .block__field--border-left-width-thick,
+  .section__block--border-left-width-thick {
+    border-left-width: 3px;
+  }
+  // Right
+  .block__field--border-right-width-thin,
+  .section__block--border-right-width-thin {
+    border-right-width: 1px;
+  }
+  .block__field--border-right-width-medium,
+  .section__block--border-right-width-medium {
+    border-right-width: 2px;
+  }
+  .block__field--border-right-width-thick,
+  .section__block--border-right-width-thick {
+    border-right-width: 3px;
+  }
+  // Top
+  .block__field--border-top-width-thin,
+  .section__block--border-top-width-thin {
+    border-top-width: 1px;
+  }
+  .block__field--border-top-width-medium,
+  .section__block--border-top-width-medium {
+    border-top-width: 2px;
+  }
+  .block__field--border-top-width-thick,
+  .section__block--border-top-width-thick {
+    border-top-width: 3px;
+  }
+
+  // Border radius
+  .block__field--border-radius-small,
+  .section__block--border-radius-small {
+    border-radius: 5px;
+    overflow: hidden;
+  }
+  .block__field--border-radius-medium,
+  .section__block--border-radius-medium {
+    border-radius: 15px;
+    overflow: hidden;
+  }
+  .block__field--border-radius-large,
+  .section__block--border-radius-large {
+    border-radius: 30px;
+    overflow: hidden;
+  }
+
+  // Breakout
+  // Available for custom layouts with rows
+  // so that a wrapper's max-width can be
+  // defined for individual regions, which
+  // is not possible with simple layouts.
+  .section__block--breakout-container,
+  .section__block--breakout-all {
+    // Limit to special custom layout.
+    &.layout-rows {
+      width: 100vw;
+      margin-left: calc(50% - 50vw);
+    }
+  }
+  // Also available on one-column layouts,
+  // since the single column provides
+  // a region that is similar to a row.
+  .layout--onecol {
+    &.section__block--breakout-container,
+    &.section__block--breakout-all {
+      width: 100vw;
+      margin-left: calc(50% - 50vw);
+    }
+  }
+  // Only availabe for layouts with rows
+  // containing the individual regions.
+  // Note: layout__region--content is
+  // a core layout that happens to work
+  // well with this breakout scheme.
+  .section__block--breakout-container {
+    & > .layout__region--row,
+    & > .layout__region--content {
+      @media (min-width: $fixed-width-min) {
+        max-width: 1300px;
+        margin-left: auto;
+        margin-right: auto;
+        padding-left: 60px;
+        padding-right: 60px;
+      }
+    }
+  }
+
+  // Direction
+  .block__field--direction-row,
+  .section__region--direction-row,
+  .section__block--direction-row > .layout__region,
+  .section__block--direction-row > .layout__region--row {
+    display: flex;
+    flex-direction: row;
+  }
+  .block__field--direction-row-reverse,
+  .section__region--direction-row-reverse,
+  .section__block--direction-row-reverse > .layout__region,
+  .section__block--direction-row-reverse > .layout__region--row {
+    display: flex;
+    flex-direction: row-reverse;
+  }
+  .block__field--direction-column,
+  .section__region--direction-column,
+  .section__block--direction-column > .layout__region,
+  .section__block--direction-column > .layout__region--row {
+    display: flex;
+    flex-direction: column;
+  }
+  .block__field--direction-column-reverse,
+  .section__region--direction-column-reverse,
+  .section__block--direction-column-reverse > .layout__region,
+  .section__block--direction-column-reverse > .layout__region--row {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+
+  // Display
+  // .block__field--display-flex,
+  // .section__block--display-flex {
+  //   display: flex;
+  // }
+  .block__field--display-hide,
+  .section__block--display-hide {
+    display: none !important;
+  }
+
+  // Justification
+  .block__field--justify-content-left,
+  .section__region--justify-content-left,
+  .section__block--justify-content-left > .layout__region,
+  .section__block--justify-content-left > .layout__region--row {
+    display: flex;
+    justify-content: flex-start;
+  }
+  .block__field--justify-content-center,
+  .section__region--justify-content-center,
+  .section__block--justify-content-center > .layout__region,
+  .section__block--justify-content-center > .layout__region--row {
+    display: flex;
+    justify-content: center;
+  }
+  .block__field--justify-content-end,
+  .section__region--justify-content-end,
+  .section__block--justify-content-end > .layout__region,
+  .section__block--justify-content-end > .layout__region--row {
+    display: flex;
+    justify-content: flex-end;
+  }
+  .block__field--justify-content-space-around,
+  .section__region--justify-content-space-around,
+  .section__block--justify-content-space-around > .layout__region,
+  .section__block--justify-content-space-around > .layout__region--row {
+    display: flex;
+    justify-content: space-around;
+  }
+  .block__field--justify-content-space-evenly,
+  .section__region--justify-content-space-evenly,
+  .section__block--justify-content-space-evenly > .layout__region,
+  .section__block--justify-content-space-evenly > .layout__region--row {
+    display: flex;
+    justify-content: space-evenly;
+  }
+  .block__field--justify-content-space-between,
+  .section_region--justify-content-space-between,
+  .section_block--justify-content-space-between > .layout__region
+  .section_block--justify-content-space-between > .layout__region--row {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  // Vertical alignment
+  .block__field--align-items-start,
+  .section__region--align-items-start,
+  .section__block--align-items-start > .layout__region,
+  .section__block--align-items-start > .layout__region--row {
+    display: flex;
+    align-items: flex-start;
+  }
+  .block__field--align-items-center,
+  .section__region--align-items-center,
+  .section__block--align-items-center > .layout__region,
+  .section__block--align-items-center > .layout__region--row {
+    display: flex;
+    align-items: center;
+  }
+  .block__field--align-items-end,
+  .section__region--align-items-end,
+  .section__block--align-items-end > .layout__region,
+  .section__block--align-items-end > .layout__region--row {
+    display: flex;
+    align-items: flex-end;
+  }
+  .block__field--align-items-stretch,
+  .section__region--align-items-stretch,
+  .section__block--align-items-stretch > .layout__region,
+  .section__block--align-items-stretch > .layout__region--row {
+    display: flex;
+    align-items: stretch;
+  }
+  .block__field--align-items-baseline,
+  .section__region--align-items-baseline,
+  .section__block--align-items-baseline > .layout__region,
+  .section__block--align-items-baseline > .layout__region--row {
+    display: flex;
+    align-items: baseline;
+  }
+
+  // Text alignment
+  .block__field--text-align-left,
+  .section__block--text-align-left,
+  .section__block--text-align-left {
+    text-align: left;
+  }
+  .block__field--text-align-center,
+  .section__block--text-align-center,
+  .section__block--text-align-center {
+    text-align: center;
+  }
+  .block__field--text-align-right,
+  .section__block--text-align-right,
+  .section__block--text-align-right {
+    text-align: right;
+  }
+
+  // Gap
+  // Todo: remove these? Sections were already removed.
+  .block__field--gap-small,
+  .section__region--gap-small,
+  // .section__block--gap-small:not(.layout-rows),
+  .section__block--gap-small > .layout__region,
+  .section__block--gap-small > .layout__region--row {
+    display: flex;
+    gap: 15px;
+  }
+  .block__field--gap-medium,
+  .section__region--gap-medium,
+  // .section__block--gap-medium:not(.layout-rows),
+  .section__block--gap-medium > .layout__region,
+  .section__block--gap-medium > .layout__region--row {
+    display: flex;
+    gap: 30px;
+  }
+  .block__field--gap-large,
+  .section__region--gap-large,
+  // .section__block--gap-large:not(.layout-rows),
+  .section__block--gap-large > .layout__region,
+  .section__block--gap-large > .layout__region--row {
+    display: flex;
+    gap: 60px;
+  }
+  .block__field--gap-extra-large,
+  .section__region--gap-extra-large,
+  // .section__block--gap-extra-large:not(.layout-rows),
+  .section__block--gap-extra-large > .layout__region,
+  .section__block--gap-extra-large > .layout__region--row {
+    display: flex;
+    gap: 120px;
+  }
+
+  // Wrap
+  .block__field--nowrap,
+  .section__block--nowrap:not(.layout-rows),
+  .section__block--nowrap > .layout__region--row {
+    display: flex;
+    flex-wrap: nowrap;
+  }
+  .block__field--wrap,
+  .section__block--wrap:not(.layout-rows),
+  .section__block--wrap > .layout__region--row {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .block__field--wrap-reverse,
+  .section__block--wrap-reverse:not(.layout-rows),
+  .section__block--wrap-reverse > .layout__region--row {
+    display: flex;
+    flex-wrap: wrap-reverse;
+  }
+
+  // Order
+  .block__field--order-1,
+  .section__block--order-1 {
+    order: 1;
+  }
+  .block__field--order-2,
+  .section__block--order-2 {
+    order: 2;
+  }
+  .block__field--order-3,
+  .section__block--order-3 {
+    order: 3;
+  }
+  .block__field--order-4,
+  .section__block--order-4 {
+    order: 4;
+  }
+  .block__field--order-5,
+  .section__block--order-5 {
+    order: 5;
+  }
+
+  // Left margin
+  .block__field--margin-left-auto,
+  .section__block--margin-left-auto {
+    margin-left: auto;
+  }
+  .block__field--margin-left-small,
+  .section__block--margin-left-small {
+    margin-left: 15px;
+  }
+  .block__field--margin-left-medium,
+  .section__block--margin-left-medium {
+    margin-left: 30px;
+  }
+  .block__field--margin-left-large,
+  .section__block--margin-left-large {
+    margin-left: 60px;
+  }
+  .block__field--margin-left-very-large,
+  .section__block--margin-left-very-large {
+    margin-left: 90px;
+  }
+  .block__field--margin-left-extra-large,
+  .section__block--margin-left-extra-large {
+    margin-left: 120px;
+  }
+
+  // Right margin
+  .block__field--margin-right-auto,
+  .section__block--margin-right-auto {
+    margin-right: auto;
+  }
+  .block__field--margin-right-small,
+  .section__block--margin-right-small {
+    margin-right: 15px;
+  }
+  .block__field--margin-right-medium,
+  .section__block--margin-right-medium {
+    margin-right: 30px;
+  }
+  .block__field--margin-right-large,
+  .section__block--margin-right-large {
+    margin-right: 60px;
+  }
+  .block__field--margin-right-very-large,
+  .section__block--margin-right-very-large {
+    margin-right: 90px;
+  }
+  .block__field--margin-right-extra-large,
+  .section__block--margin-right-extra-large {
+    margin-right: 120px;
+  }
+
+  // Top margin
+  .block__field--margin-top-small,
+  .section__block--margin-top-small {
+    margin-top: 15px;
+  }
+  .block__field--margin-top-medium,
+  .section__block--margin-top-medium {
+    margin-top: 30px;
+  }
+  .block__field--margin-top-large,
+  .section__block--margin-top-large {
+    margin-top: 60px;
+  }
+  .block__field--margin-top-very-large,
+  .section__block--margin-top-very-large {
+    margin-top: 90px;
+  }
+  .block__field--margin-top-extra-large,
+  .section__block--margin-top-extra-large {
+    margin-top: 120px;
+  }
+
+  // Bottom margin
+  .block__field--margin-bottom-small,
+  .section__block--margin-bottom-small {
+    margin-bottom: 15px;
+  }
+  .block__field--margin-bottom-medium,
+  .section__block--margin-bottom-medium {
+    margin-bottom: 30px;
+  }
+  .block__field--margin-bottom-large,
+  .section__block--margin-bottom-large {
+    margin-bottom: 60px;
+  }
+  .block__field--margin-bottom-very-large,
+  .section__block--margin-bottom-very-large {
+    margin-bottom: 90px;
+  }
+  .block__field--margin-bottom-extra-large,
+  .section__block--margin-bottom-extra-large {
+    margin-bottom: 120px;
+  }
+
+  // Left padding
+  .block__field--padding-left-small,
+  .section__block--padding-left-small {
+    padding-left: 15px;
+  }
+  .block__field--padding-left-medium,
+  .section__block--padding-left-medium {
+    padding-left: 30px;
+  }
+  .block__field--padding-left-large,
+  .section__block--padding-left-large {
+    padding-left: 60px;
+  }
+  .block__field--padding-left-very-large,
+  .section__block--padding-left-very-large {
+    padding-left: 90px;
+  }
+  .block__field--padding-left-extra-large,
+  .section__block--padding-left-extra-large {
+    padding-left: 120px;
+  }
+
+  // Right padding
+  .block__field--padding-right-small,
+  .section__block--padding-right-small {
+    padding-right: 15px;
+  }
+  .block__field--padding-right-medium,
+  .section__block--padding-right-medium {
+    padding-right: 30px;
+  }
+  .block__field--padding-right-large,
+  .section__block--padding-right-large {
+    padding-right: 60px;
+  }
+  .block__field--padding-right-very-large,
+  .section__block--padding-right-very-large {
+    padding-right: 90px;
+  }
+  .block__field--padding-right-extra-large,
+  .section__block--padding-right-extra-large {
+    padding-right: 120px;
+  }
+
+  // Top padding
+  .block__field--padding-top-small,
+  .section__block--padding-top-small {
+    padding-top: 15px;
+  }
+  .block__field--padding-top-medium,
+  .section__block--padding-top-medium {
+    padding-top: 30px;
+  }
+  .block__field--padding-top-large,
+  .section__block--padding-top-large {
+    padding-top: 60px;
+  }
+  .block__field--padding-top-very-large,
+  .section__block--padding-top-very-large {
+    padding-top: 90px;
+  }
+  .block__field--padding-top-extra-large,
+  .section__block--padding-top-extra-large {
+    padding-top: 120px;
+  }
+
+  // Bottom padding
+  .block__field--padding-bottom-small,
+  .section__block--padding-bottom-small {
+    padding-bottom: 15px;
+  }
+  .block__field--padding-bottom-medium,
+  .section__block--padding-bottom-medium {
+    padding-bottom: 30px;
+  }
+  .block__field--padding-bottom-large,
+  .section__block--padding-bottom-large {
+    padding-bottom: 60px;
+  }
+  .block__field--padding-bottom-very-large,
+  .section__block--padding-bottom-very-large {
+    padding-bottom: 90px;
+  }
+  .block__field--padding-bottom-extra-large,
+  .section__block--padding-bottom-extra-large {
+    padding-bottom: 120px;
+  }
+
+  // Width
+  .block__field--width-25p,
+  .section__block--width-25p {
+    width: 25%;
+  }
+  .block__field--width-33p,
+  .section__block--width-33p {
+    width: percentage(1/3);
+  }
+  .block__field--width-50p,
+  .section__block--width-50p {
+    width: 50%;
+  }
+  .block__field--width-67p,
+  .section__block--width-67p {
+    width: percentage(2/3);
+  }
+  .block__field--width-75p,
+  .section__block--width-75p {
+    width: 75%;
+  }
+  .block__field--width-100p,
+  .section__block--width-100p {
+    width: 100%;
+  }
+
+  // Height
+  .block__field--height-25p,
+  .section__block--height-25p {
+    height: 25%;
+  }
+  .block__field--height-33p,
+  .section__block--height-33p {
+    height: percentage(1/3);
+  }
+  .block__field--height-50p,
+  .section__block--height-50p {
+    height: 50%;
+  }
+  .block__field--height-67p,
+  .section__block--height-67p {
+    height: percentage(2/3);
+  }
+  .block__field--height-75p,
+  .section__block--height-75p {
+    height: 75%;
+  }
+  .block__field--height-100p,
+  .section__block--height-100p {
+    height: 100%;
+  }
+
+  // UI effects
+  .fade-in,
+  .block__field--fade-in,
+  .section__block--fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 2s ease, transform 2s ease;
+  }
+
+  .fade-in.is-visible,
+  .block__field--fade-in.is-visible,
+  .section__block--fade-in.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/**
+ * Mobile styles
+ */
+@media (max-width: $mobile-max) {
+
+  //  Font size baseline
+  .block__field--font-size-baseline-small-narrow,
+  .section__block--font-size-baseline-small-narrow {
+    font-size: em($font-size-small);
+  }
+
+  .block__field--font-size-baseline-large-narrow,
+  .section__block--font-size-baseline-large-narrow {
+    font-size: em($font-size-large);
+  }
+
+  //  Border declaration
+  .block__field--border-top-narrow,
+  .section__block--border-top-narrow {
+    border-top: solid !important;
+    border-bottom: none;
+    border-left: none;
+    border-right: none;
+  }
+  .block__field--border-bottom-narrow,
+  .section__block--border-bottom-narrow {
+    border-bottom: solid !important;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+  }
+  .block__field--border-left-narrow,
+  .section__block--border-left-narrow {
+    border-left: solid !important;
+    border-top: none;
+    border-bottom: none;
+    border-right: none;
+  }
+  .block__field--border-right-narrow,
+  .section__block--border-right-narrow {
+    border-right: solid !important;
+    border-top: none;
+    border-bottom: none;
+    border-left: none;
+  }
+
+  // Border color
+  .block__field--border-color-very-light-grey-narrow,
+  .section__block--border-color-very-light-grey-narrow {
+    border-color: #ccc !important;
+  }
+  .block__field--border-color-light-grey-narrow,
+  .section__block--border-color-light-grey-narrow {
+    border-color: #999 !important;
+  }
+  .block__field--border-color-grey-narrow,
+  .section__block--border-color-grey-narrow {
+    border-color: #666 !important;
+  }
+  .block__field--border-color-dark-grey-narrow,
+  .section__block--border-color-dark-grey-narrow {
+    border-color: #333 !important;
+  }
+
+  // Border thickness
+    // Bottom
+  .block__field--border-bottom-width-thin-narrow,
+  .section__block--border-bottom-width-thin-narrow {
+    border-bottom-width: 1px;
+  }
+  .block__field--border-bottom-width-medium-narrow,
+  .section__block--border-bottom-width-medium-narrow {
+    border-bottom-width: 2px;
+  }
+  .block__field--border-bottom-width-thick-narrow,
+  .section__block--border-bottom-width-thick-narrow {
+    border-bottom-width: 3px;
+  }
+  // Left
+  .block__field--border-left-width-thin-narrow,
+  .section__block--border-left-width-thin-narrow {
+    border-left-width: 1px;
+  }
+  .block__field--border-left-width-medium-narrow,
+  .section__block--border-left-width-medium-narrow {
+    border-left-width: 2px;
+  }
+  .block__field--border-left-width-thick-narrow,
+  .section__block--border-left-width-thick-narrow {
+    border-left-width: 3px;
+  }
+  // Right
+  .block__field--border-right-width-thin-narrow,
+  .section__block--border-right-width-thin-narrow {
+    border-right-width: 1px;
+  }
+  .block__field--border-right-width-medium-narrow,
+  .section__block--border-right-width-medium-narrow {
+    border-right-width: 2px;
+  }
+  .block__field--border-right-width-thick-narrow,
+  .section__block--border-right-width-thick-narrow {
+    border-right-width: 3px;
+  }
+  // Top
+  .block__field--border-top-width-thin-narrow,
+  .section__block--border-top-width-thin-narrow {
+    border-top-width: 1px;
+  }
+  .block__field--border-top-width-medium-narrow,
+  .section__block--border-top-width-medium-narrow {
+    border-top-width: 2px;
+  }
+  .block__field--border-top-width-thick-narrow,
+  .section__block--border-top-width-thick-narrow {
+    border-top-width: 3px;
+  }
+
+  // Border radius
+  .block__field--border-radius-small-narrow,
+  .section__block--border-radius-small-narrow {
+    border-radius: 5px;
+    overflow: hidden;
+  }
+  .block__field--border-radius-medium-narrow,
+  .section__block--border-radius-medium-narrow {
+    border-radius: 15px;
+    overflow: hidden;
+  }
+  .block__field--border-radius-large-narrow,
+  .section__block--border-radius-large-narrow {
+    border-radius: 30px;
+    overflow: hidden;
+  }
+
+    // Breakout
+  // Only available for layouts with rows
+  // so that a wrapper's max-width can be
+  // defined for individual regions, which
+  // is not possible with simple layouts.
+  .section__block--breakout-container-narrow,
+  .section__block--breakout-all-narrow {
+    // Limit to special type of layout.
+    &.layout-rows {
+      width: 100vw;
+      margin-left: calc(50% - 50vw);
+    }
+  }
+  // Also available on one-column layouts,
+  // since the single column provides
+  // a region that is similar to a row.
+  .layout--onecol {
+    &.section__block--breakout-container-narrow,
+    &.section__block--breakout-all-narrow {
+      width: 100vw;
+      margin-left: calc(50% - 50vw);
+    }
+  }
+  // Only availabe for layouts with rows
+  // containing the individual regions.
+  .section__block--breakout-container-narrow {
+    & > .layout__region--row,
+    & > .layout__region--content {
+      @media (min-width: $fixed-width-min) {
+        max-width: 100%;
+        margin-left: auto;
+        margin-right: auto;
+      }
+    }
+  }
+
+  // Direction
+  .block__field--direction-row-narrow,
+  .section__region--direction-row-narrow,
+  .section__block--direction-row-narrow > .layout__region,
+  .section__block--direction-row-narrow > .layout__region--row {
+    display: flex;
+    flex-direction: row;
+  }
+  .block__field--direction-row-reverse-narrow,
+  .section__region--direction-row-reverse-narrow,
+  .section__block--direction-row-reverse-narrow > .layout__region,
+  .section__block--direction-row-reverse-narrow > .layout__region--row {
+    display: flex;
+    flex-direction: row-reverse;
+  }
+  .block__field--direction-column-narrow,
+  .section__region--direction-column-narrow,
+  .section__block--direction-column-narrow > .layout__region,
+  .section__block--direction-column-narrow > .layout__region--row {
+    display: flex;
+    flex-direction: column;
+  }
+  .block__field--direction-column-reverse-narrow,
+  .section__region--direction-column-reverse-narrow,
+  .section__block--direction-column-reverse-narrow > .layout__region,
+  .section__block--direction-column-reverse-narrow > .layout__region--row {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+
+  // Display
+  // .block__field--display-flex-narrow,
+  // .section__block--display-flex-narrow {
+  //   display: flex;
+  // }
+  .block__field--display-hide-narrow,
+  .section__block--display-hide-narrow {
+    display: none !important;
+  }
+
+  // Justification
+  .block__field--justify-content-left-narrow,
+  .section__region--justify-content-left-narrow,
+  .section__block--justify-content-left-narrow > .layout__region,
+  .section__block--justify-content-left-narrow > .layout__region--row {
+    display: flex;
+    justify-content: flex-start;
+  }
+  .block__field--justify-content-center-narrow,
+  .section__region--justify-content-center-narrow,
+  .section__block--justify-content-center-narrow > .layout__region,
+  .section__block--justify-content-center-narrow > .layout__region--row {
+    display: flex;
+    justify-content: center;
+  }
+  .block__field--justify-content-end-narrow,
+  .section__region--justify-content-end-narrow,
+  .section__block--justify-content-end-narrow > .layout__region,
+  .section__block--justify-content-end-narrow > .layout__region--row {
+    display: flex;
+    justify-content: flex-end;
+  }
+  .block__field--justify-content-space-around-narrow,
+  .section__region--justify-content-space-around-narrow,
+  .section__block--justify-content-space-around-narrow > .layout__region,
+  .section__block--justify-content-space-around-narrow > .layout__region--row {
+    display: flex;
+    justify-content: space-around;
+  }
+  .block__field--justify-content-space-evenly-narrow,
+  .section__region--justify-content-space-evenly-narrow,
+  .section__block--justify-content-space-evenly-narrow > .layout__region,
+  .section__block--justify-content-space-evenly-narrow > .layout__region--row {
+    display: flex;
+    justify-content: space-evenly;
+  }
+  .block__field--justify-content-space-between-narrow,
+  .section_region--justify-content-space-between-narrow,
+  .section_block--justify-content-space-between-narrow > .layout__region
+  .section_block--justify-content-space-between-narrow > .layout__region--row {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  // Item alignment
+  .block__field--align-items-start-narrow,
+  .section__region--align-items-start-narrow,
+  .section__block--align-items-start-narrow > .layout__region,
+  .section__block--align-items-start-narrow > .layout__region--row {
+    display: flex;
+    align-items: flex-start;
+  }
+  .block__field--align-items-center-narrow,
+  .section__region--align-items-center-narrow,
+  .section__block--align-items-center-narrow > .layout__region,
+  .section__block--align-items-center-narrow > .layout__region--row {
+    display: flex;
+    align-items: center;
+  }
+  .block__field--align-items-end-narrow,
+  .section__region--align-items-end-narrow,
+  .section__block--align-items-end-narrow > .layout__region,
+  .section__block--align-items-end-narrow > .layout__region--row {
+    display: flex;
+    align-items: flex-end;
+  }
+  .block__field--align-items-stretch-narrow,
+  .section__region--align-items-stretch-narrow,
+  .section__block--align-items-stretch-narrow > .layout__region,
+  .section__block--align-items-stretch-narrow > .layout__region--row {
+    display: flex;
+    align-items: stretch;
+  }
+  .block__field--align-items-baseline-narrow,
+  .section__region--align-items-baseline-narrow,
+  .section__block--align-items-baseline-narrow > .layout__region,
+  .section__block--align-items-baseline-narrow > .layout__region--row {
+    display: flex;
+    align-items: baseline;
+  }
+
+  // Text alignment
+  .block__field--text-align-left-narrow,
+  .section__block--text-align-left-narrow,
+  .section__block--text-align-left-narrow {
+    text-align: left;
+  }
+  .block__field--text-align-center-narrow,
+  .section__block--text-align-center-narrow,
+  .section__block--text-align-center-narrow {
+    text-align: center;
+  }
+  .block__field--text-align-right-narrow,
+  .section__block--text-align-right-narrow,
+  .section__block--text-align-right-narrow {
+    text-align: right;
+  }
+
+  // Gap
+  // Todo: remove these? Sections were already removed.
+  .block__field--gap-small-narrow,
+  .section__region--gap-small-narrow,
+  .section__block--gap-small-narrow > .layout__region {
+    display: flex;
+    gap: 15px;
+  }
+  .block__field--gap-medium-narrow,
+  .section__region--gap-medium-narrow,
+  .section__block--gap-medium-narrow > .layout__region {
+    display: flex;
+    gap: 30px;
+  }
+  .block__field--gap-large-narrow,
+  .section__region--gap-large-narrow,
+  .section__block--gap-large-narrow > .layout__region {
+    display: flex;
+    gap: 60px;
+  }
+  .block__field--gap-extra-large-narrow,
+  .section__region--gap-extra-large-narrow,
+  .section__block--gap-extra-large-narrow > .layout__region {
+    display: flex;
+    gap: 120px;
+  }
+
+  // Wrap
+  .block__field--nowrap-narrow,
+  .section__block--nowrap-narrow {
+    display: flex;
+    flex-wrap: nowrap;
+  }
+  .block__field--wrap-narrow,
+  .section__block--wrap-narrow {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .block__field--wrap-reverse-narrow,
+  .section__block--wrap-reverse-narrow {
+    display: flex;
+    flex-wrap: wrap-reverse;
+  }
+
+  // Order
+  .block__field--order-1-narrow,
+  .section__block--order-1-narrow {
+    order: 1;
+  }
+  .block__field--order-2-narrow,
+  .section__block--order-2-narrow {
+    order: 2;
+  }
+  .block__field--order-3-narrow,
+  .section__block--order-3-narrow {
+    order: 3;
+  }
+  .block__field--order-4-narrow,
+  .section__block--order-4-narrow {
+    order: 4;
+  }
+  .block__field--order-5-narrow,
+  .section__block--order-5-narrow {
+    order: 5;
+  }
+
+  // Left margin
+  .block__field--margin-left-auto-narrow,
+  .section__block--margin-left-auto-narrow {
+    margin-left: auto;
+  }
+  .block__field--margin-left-small-narrow,
+  .section__block--margin-left-small-narrow {
+    margin-left: 15px;
+  }
+  .block__field--margin-left-medium-narrow,
+  .section__block--margin-left-medium-narrow {
+    margin-left: 30px;
+  }
+  .block__field--margin-left-large-narrow,
+  .section__block--margin-left-large-narrow {
+    margin-left: 60px;
+  }
+  .block__field--margin-left-very-large-narrow,
+  .section__block--margin-left-very-large-narrow {
+    margin-left: 90px;
+  }
+  .block__field--margin-left-extra-large-narrow,
+  .section__block--margin-left-extra-large-narrow {
+    margin-left: 120px;
+  }
+
+  // Right margin
+  .block__field--margin-right-auto-narrow,
+  .section__block--margin-right-auto-narrow {
+    margin-right: auto;
+  }
+  .block__field--margin-right-small-narrow,
+  .section__block--margin-right-small-narrow {
+    margin-right: 15px;
+  }
+  .block__field--margin-right-medium-narrow,
+  .section__block--margin-right-medium-narrow {
+    margin-right: 30px;
+  }
+  .block__field--margin-right-large-narrow,
+  .section__block--margin-right-large-narrow {
+    margin-right: 60px;
+  }
+  .block__field--margin-right-very-large-narrow,
+  .section__block--margin-right-very-large-narrow {
+    margin-right: 90px;
+  }
+  .block__field--margin-right-extra-large-narrow,
+  .section__block--margin-right-extra-large-narrow {
+    margin-right: 120px;
+  }
+
+  // Top margin
+  .block__field--margin-top-small-narrow,
+  .section__block--margin-top-small-narrow {
+    margin-top: 15px;
+  }
+  .block__field--margin-top-medium-narrow,
+  .section__block--margin-top-medium-narrow {
+    margin-top: 30px;
+  }
+  .block__field--margin-top-large-narrow,
+  .section__block--margin-top-large-narrow {
+    margin-top: 60px;
+  }
+  .block__field--margin-top-very-large-narrow,
+  .section__block--margin-top-very-large-narrow {
+    margin-top: 90px;
+  }
+  .block__field--margin-top-extra-large-narrow,
+  .section__block--margin-top-extra-large-narrow {
+    margin-top: 120px;
+  }
+
+  // Bottom margin
+  .block__field--margin-bottom-small-narrow,
+  .section__block--margin-bottom-small-narrow {
+    margin-bottom: 15px;
+  }
+  .block__field--margin-bottom-medium-narrow,
+  .section__block--margin-bottom-medium-narrow {
+    margin-bottom: 30px;
+  }
+  .block__field--margin-bottom-large-narrow,
+  .section__block--margin-bottom-large-narrow {
+    margin-bottom: 60px;
+  }
+  .block__field--margin-bottom-very-large-narrow,
+  .section__block--margin-bottom-very-large-narrow {
+    margin-bottom: 90px;
+  }
+  .block__field--margin-bottom-extra-large-narrow,
+  .section__block--margin-bottom-extra-large-narrow {
+    margin-bottom: 120px;
+  }
+
+  // Left padding
+  .block__field--padding-left-small-narrow,
+  .section__block--padding-left-small-narrow {
+    padding-left: 15px;
+  }
+  .block__field--padding-left-medium-narrow,
+  .section__block--padding-left-medium-narrow {
+    padding-left: 30px;
+  }
+  .block__field--padding-left-large-narrow,
+  .section__block--padding-left-large-narrow {
+    padding-left: 60px;
+  }
+  .block__field--padding-left-very-large-narrow,
+  .section__block--padding-left-very-large-narrow {
+    padding-left: 90px;
+  }
+  .block__field--padding-left-extra-large-narrow,
+  .section__block--padding-left-extra-large-narrow {
+    padding-left: 120px;
+  }
+
+  // Right padding
+  .block__field--padding-right-small-narrow,
+  .section__block--padding-right-small-narrow {
+    padding-right: 15px;
+  }
+  .block__field--padding-right-medium-narrow,
+  .section__block--padding-right-medium-narrow {
+    padding-right: 30px;
+  }
+  .block__field--padding-right-large-narrow,
+  .section__block--padding-right-large-narrow {
+    padding-right: 60px;
+  }
+  .block__field--padding-right-very-large-narrow,
+  .section__block--padding-right-very-large-narrow {
+    padding-right: 90px;
+  }
+  .block__field--padding-right-extra-large-narrow,
+  .section__block--padding-right-extra-large-narrow {
+    padding-right: 120px;
+  }
+
+  // Top padding
+  .block__field--padding-top-small-narrow,
+  .section__block--padding-top-small-narrow {
+    padding-top: 15px;
+  }
+  .block__field--padding-top-medium-narrow,
+  .section__block--padding-top-medium-narrow {
+    padding-top: 30px;
+  }
+  .block__field--padding-top-large-narrow,
+  .section__block--padding-top-large-narrow {
+    padding-top: 60px;
+  }
+  .block__field--padding-top-very-large-narrow,
+  .section__block--padding-top-very-large-narrow {
+    padding-top: 90px;
+  }
+  .block__field--padding-top-extra-large-narrow,
+  .section__block--padding-top-extra-large-narrow {
+    padding-top: 120px;
+  }
+
+  // Bottom padding
+  .block__field--padding-bottom-small-narrow,
+  .section__block--padding-bottom-small-narrow {
+    padding-bottom: 15px;
+  }
+  .block__field--padding-bottom-medium-narrow,
+  .section__block--padding-bottom-medium-narrow {
+    padding-bottom: 30px;
+  }
+  .block__field--padding-bottom-large-narrow,
+  .section__block--padding-bottom-large-narrow {
+    padding-bottom: 60px;
+  }
+  .block__field--padding-bottom-very-large-narrow,
+  .section__block--padding-bottom-very-large-narrow {
+    padding-bottom: 90px;
+  }
+  .block__field--padding-bottom-extra-large-narrow,
+  .section__block--padding-bottom-extra-large-narrow {
+    padding-bottom: 120px;
+  }
+
+  // Width
+  .block__field--width-25p-narrow,
+  .section__block--width-25p-narrow {
+    width: 25%;
+  }
+  .block__field--width-33p-narrow,
+  .section__block--width-33p-narrow {
+    width: percentage(1/3);
+  }
+  .block__field--width-50p-narrow,
+  .section__block--width-50p-narrow {
+    width: 50%;
+  }
+  .block__field--width-67p-narrow,
+  .section__block--width-67p-narrow {
+    width: percentage(2/3);
+  }
+  .block__field--width-75p-narrow,
+  .section__block--width-75p-narrow {
+    width: 75%;
+  }
+  .block__field--width-100p-narrow,
+  .section__block--width-100p-narrow {
+    width: 100%;
+  }
+
+  // Height
+  .block__field--height-25p-narrow,
+  .section__block--height-25p-narrow {
+    height: 25%;
+  }
+  .block__field--height-33p-narrow,
+  .section__block--height-33p-narrow {
+    height: percentage(1/3);
+  }
+  .block__field--height-50p-narrow,
+  .section__block--height-50p-narrow {
+    height: 50%;
+  }
+  .block__field--height-67p-narrow,
+  .section__block--height-67p-narrow {
+    height: percentage(2/3);
+  }
+  .block__field--height-75p-narrow,
+  .section__block--height-75p-narrow {
+    height: 75%;
+  }
+  .block__field--height-100p-narrow,
+  .section__block--height-100p-narrow {
+    height: 100%;
+  }
+
+  .block__field--fade-in-narrow,
+  .section__block--fade-in-narrow {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 2s ease, transform 2s ease; /* fixed */
+  }
+
+  .block__field--fade-in-narrow.is-visible,
+  .section__block--fade-in-narrow.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+// Don't let section/block margins push
+// the background down and leave a white gap.
+main[class^="page__content--background"] {
+  overflow: hidden;
+}
+
+ /**
+ * Desktop styles
+ */
+ @media (min-width: $desktop-min) {
+  // Background
+  .page__content--background-white,
+  .content__region--background-white,
+  .block__field--background-white,
+  .section__block--background-white {
+    background: #fff;
+  }
+  .page__content--background-very-light,
+  .content__region--background-very-light,
+  .block__field--background-very-light,
+  .section__block--background-very-light {
+    background: $very-light;
+  }
+  .page__content--background-black,
+  .content__region--background-black,
+  .block__field--background-black,
+  .section__block--background-black {
+    background: #000;
+  }
+  .page__content--background-dark,
+  .content__region--background-dark,
+  .block__field--background-dark,
+  .section__block--background-dark {
+    background: $dark;
+  }
+  .page__content--background-very-dark,
+  .content__region--background-very-dark,
+  .block__field--background-very-dark,
+  .section__block--background-very-dark {
+    background: $very-dark;
+  }
+  .content__region--background-blue-gradient,
+  .block__field--background-blue-gradient,
+  .section__block--background-blue-gradient {
+    background: #002761;
+    background: linear-gradient(
+      300deg,rgba(0, 39, 97, 1) 0%,
+      rgba(0, 49, 122, 1) 25%,
+      rgba(0, 55, 138, 1) 25%,
+      rgba(0, 110, 189, 1) 50%,
+      rgba(0, 117, 201, 1) 50%,
+      rgba(0, 125, 214, 1) 75%,
+      rgba(9, 133, 222, 1) 75%,
+      rgba(40, 153, 235, 1) 100%
+    );
+  }
+  .content__region--background-gold-gradient,
+  .block__field--background-gold-gradient,
+  .section__block--background-gold-gradient {
+    background: #ffd34f;
+    background: linear-gradient(
+      300deg, rgba(255, 211, 79, 1) 0%,
+      rgba(250, 187, 0, 1) 25%,
+      rgba(255, 193, 8, 1) 25%,
+      rgba(250, 198, 42, 1) 50%,
+      rgba(255, 208, 64, 1) 50%,
+      rgba(255, 223, 128, 1) 75%,
+      rgba(255, 208, 64, 1) 75%,
+      rgba(255, 200, 36, 1) 100%,
+      rgba(46, 189, 255, 1) 100%
+    );
+  }
+  .content__region--background-gray-gradient,
+  .block__field--background-gray-gradient,
+  .section__block--background-gray-gradient {
+    background: $light;
+    background: linear-gradient(90deg, rgb(240, 240, 240) 0%, rgb(220, 220, 220) 100%)
+  }
+  .content__region--background-very-light-gradient-top-btm,
+  .block__field--background-very-light-gradient-top-btm,
+  .section__block--background-very-light-gradient-top-btm {
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.025) 100%);
+  }
+}
+
+ /**
+ * Narrow styles
+ */
+ @media (max-width: $mobile-max) {
+  // Background
+  .page__content--background-white-narrow,
+  .content__region--background-white-narrow,
+  .block__field--background-white-narrow,
+  .section__block--background-white-narrow {
+    background: #fff;
+  }
+  .page__content--background-very-light-narrow,
+  .content__region--background-very-light-narrow,
+  .block__field--background-very-light-narrow,
+  .section__block--background-very-light-narrow {
+    background: $very-light;
+  }
+  .page__content--background-black-narrow,
+  .content__region--background-black-narrow,
+  .block__field--background-black-narrow,
+  .section__block--background-black-narrow {
+    background: #000;
+  }
+  .page__content--background-dark-narrow,
+  .content__region--background-dark-narrow,
+  .block__field--background-dark-narrow,
+  .section__block--background-dark-narrow {
+    background: $dark;
+  }
+  .page__content--background-very-dark-narrow,
+  .content__region--background-very-dark-narrow,
+  .block__field--background-very-dark-narrow,
+  .section__block--background-very-dark-narrow {
+    background: $very-dark;
+  }
+  .content__region--background-blue-gradient-narrow,
+  .block__field--background-blue-gradient-narrow,
+  .section__block--background-blue-gradient-narrow {
+    background: #002761;
+    background: linear-gradient(
+      300deg,rgba(0, 39, 97, 1) 0%,
+      rgba(0, 49, 122, 1) 25%,
+      rgba(0, 55, 138, 1) 25%,
+      rgba(0, 110, 189, 1) 50%,
+      rgba(0, 117, 201, 1) 50%,
+      rgba(0, 125, 214, 1) 75%,
+      rgba(9, 133, 222, 1) 75%,
+      rgba(40, 153, 235, 1) 100%
+    );
+  }
+  .content__region--background-gold-gradient-narrow,
+  .block__field--background-gold-gradient-narrow,
+  .section__block--background-gold-gradient-narrow {
+    background: #ffd34f;
+    background: linear-gradient(
+      300deg, rgba(255, 211, 79, 1) 0%,
+      rgba(250, 187, 0, 1) 25%,
+      rgba(255, 193, 8, 1) 25%,
+      rgba(250, 198, 42, 1) 50%,
+      rgba(255, 208, 64, 1) 50%,
+      rgba(255, 223, 128, 1) 75%,
+      rgba(255, 208, 64, 1) 75%,
+      rgba(255, 200, 36, 1) 100%,
+      rgba(46, 189, 255, 1) 100%
+    );
+  }
+  .content__region--background-gray-gradient-narrow,
+  .block__field--background-gray-gradient-narrow,
+  .section__block--background-gray-gradient-narrow {
+    background: $light;
+    background: linear-gradient(90deg, rgb(240, 240, 240) 0%, rgb(220, 220, 220) 100%)
+  }
+  .content__region--background-very-light-gradient-top-btm-narrow,
+  .block__field--background-very-light-gradient-top-btm-narrow,
+  .section__block--background-very-light-gradient-top-btm-narrow {
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.025) 100%);
+  }
+}
+
+// Todo: why aren't these combined with the above?
+// Page backgrounds aren't width-sensitive
+.page__content--background-blue-gradient {
+  background: #002761;
+  background: linear-gradient(
+    300deg,rgba(0, 39, 97, 1) 0%,
+    rgba(0, 49, 122, 1) 25%,
+    rgba(0, 55, 138, 1) 25%,
+    rgba(0, 110, 189, 1) 50%,
+    rgba(0, 117, 201, 1) 50%,
+    rgba(0, 125, 214, 1) 75%,
+    rgba(9, 133, 222, 1) 75%,
+    rgba(40, 153, 235, 1) 100%
+  );
+}
+.page__content--background-gold-gradient {
+  background: #ffd34f;
+  background: linear-gradient(
+    300deg, rgba(255, 211, 79, 1) 0%,
+    rgba(250, 187, 0, 1) 25%,
+    rgba(255, 193, 8, 1) 25%,
+    rgba(250, 198, 42, 1) 50%,
+    rgba(255, 208, 64, 1) 50%,
+    rgba(255, 223, 128, 1) 75%,
+    rgba(255, 208, 64, 1) 75%,
+    rgba(255, 200, 36, 1) 100%,
+    rgba(46, 189, 255, 1) 100%
+  );
+}
+.page__content--background-gray-gradient {
+  background: $light;
+  background: linear-gradient(90deg, rgb(240, 240, 240) 0%, rgb(220, 220, 220) 100%)
+}
+
+.page__content--background-very-dark {
+  background: $very-dark;
+}

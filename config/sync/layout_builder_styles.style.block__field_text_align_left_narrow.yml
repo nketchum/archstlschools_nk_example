@@ -1,0 +1,12 @@
+uuid: ef8ceb93-e627-4056-afe2-de231384a3e7
+langcode: en
+status: true
+dependencies: {  }
+id: block__field_text_align_left_narrow
+label: Left
+classes: block__field--text-align-left-narrow
+type: component
+group: block_text_align_narrow
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 214

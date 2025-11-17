@@ -1,0 +1,12 @@
+uuid: 4627fabe-2be0-4584-be07-d65798bba476
+langcode: en
+status: true
+dependencies: {  }
+id: block__field_border_right_width_thin_narrow
+label: Thin
+classes: block__field--border-right-width-thin-narrow
+type: component
+group: block_border_right_width_narrow
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 57

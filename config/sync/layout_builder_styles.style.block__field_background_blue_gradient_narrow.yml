@@ -1,0 +1,12 @@
+uuid: 740cf98e-8d09-4b84-ab91-7fbfccaae88f
+langcode: en
+status: true
+dependencies: {  }
+id: block__field_background_blue_gradient_narrow
+label: 'Blue gradient'
+classes: block__field--background-blue-gradient-narrow
+type: component
+group: block_background_narrow
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 13

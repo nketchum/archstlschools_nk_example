@@ -1,0 +1,10 @@
+uuid: 0b86f4e7-dd58-41e7-8efb-1435c7209893
+langcode: en
+status: true
+dependencies: {  }
+id: section_align_items_narrow
+label: 'Align items (mobile)'
+multiselect: single
+form_type: checkboxes
+required: false
+weight: -52

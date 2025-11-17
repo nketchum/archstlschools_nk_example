@@ -1,0 +1,25 @@
+@use '../../global/variables' as *;
+
+.view-site-search {
+  .views-exposed-form {
+    margin-bottom: 45px;
+
+    label {
+      display: none;
+    }
+  }
+
+  .form--inline {
+    justify-content: flex-start;
+  }
+
+  .views-row {
+    border-bottom: 1px solid $gray;
+    margin-bottom: 30px;
+    padding-bottom: 30px;
+  }
+
+  .views-field-title {
+    font-size: em($font-size-very-large);
+  }
+}

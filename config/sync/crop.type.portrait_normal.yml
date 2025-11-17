@@ -1,0 +1,12 @@
+uuid: efa25c8d-f667-4f1a-963f-63e7d0ba0f5f
+langcode: en
+status: true
+dependencies: {  }
+label: 'Portrait (2:3)'
+id: portrait_normal
+description: ''
+aspect_ratio: '2:3'
+soft_limit_width: null
+soft_limit_height: 800
+hard_limit_width: null
+hard_limit_height: null

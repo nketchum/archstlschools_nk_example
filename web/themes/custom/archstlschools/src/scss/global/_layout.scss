@@ -1,0 +1,152 @@
+@use 'variables' as *;
+
+// Tweak frontend layout builder form so that
+// it is a closer approximation to the final display.
+.layout-builder-form {
+  // Clean up buttons along the top.
+  #edit-actions {
+    padding: 30px 0;
+  }
+
+  #edit-preview-toggle {
+    display: inline-block;
+    padding: 0 1em;
+  }
+
+  // Hide message prompting users to edit master node
+  // type settings because we want to discourage that.
+  .layout-builder__message {
+    display: none;
+  }
+}
+
+.layout-builder {
+  background-color: transparent;
+
+  // Remove distracting layout builder styles
+  // on frontend editing so that the layout being
+  // edited looks like the layout that will
+  // be displayed.
+  .layout-builder-block:not([class*="padding"]) {
+    padding: 0;
+  }
+
+  // Get rid of hard-coded background colors on
+  // layout builder, a very questionable design
+  // decision made by drupal devs, which will override
+  // any custom backgrounds, which means we can't
+  // just declare background-color: transparent; since
+  // that will also override custom settings.
+  .layout-builder-block:not([class*="background"]):not([class*="bgcolor"]) {
+    background-color: transparent;
+  }
+
+  // Flex styles mess up "Add block" buttons on
+  // layout building on the front end. So take
+  // the buttons out of the flow.
+  .layout-builder__region {
+    padding-bottom: 60px; // Make space for the button.
+    position: relative;
+
+    .layout-builder__add-block {
+      bottom: 0;
+      left: 50%;
+      line-height: 16px;
+      padding: 15px 30px;
+      position: absolute;
+      text-wrap: nowrap;
+      transform: translateX(-50%);
+    }
+  }
+
+  // Make sure contextual menus don't inherit
+  // parent block's display settings that override
+  // the vertical list format for contextual menus.
+  .contextual-links:not([hidden]) {
+    display: block;
+    height: fit-content;
+  }
+  // Make sure edit button stays put.
+  .contextual {
+    display: block;
+
+    button:hover {
+      transform: none;
+    }
+  }
+}
+
+.layout-builder-add-block,
+.layout-builder-update-block,
+.ui-dialog {
+  .form-item {
+    margin: 1em 0;
+
+    &:not(.form-type-checkbox) {
+      label {
+        display: block;
+        font-weight: 700;
+      }
+    }
+  }
+}
+
+// Modal block configuration panel.
+.ui-dialog {
+  .ui-dialog-title {
+    font-size: em($font-size-very-large);
+  }
+
+  .form-item-settings-views-label {
+    margin: 1em 0;
+  }
+
+  // Get rid of useless CKEditor label.
+  .ck-label {
+    display: none !important;
+  }
+
+  details {
+    border: 1px solid $gray;
+    border-radius: 5px;
+    margin-bottom: 1em;
+    padding: 1em;
+
+    summary {
+      font-weight: 700;
+    }
+
+    .form-item {
+      label {
+        display: block;
+        margin: 1em 0 0.5em;
+      }
+    }
+  }
+
+  .form-item-settings-admin-label {
+    margin-bottom: 1em;
+  }
+
+  .form-item-settings-block-form-field-primary-metric-alternative-0-value {
+    .form-text {
+      width: auto;
+    }
+  }
+
+  .description {
+    font-size: 13px;
+  }
+}
+
+#layout-builder-discard-changes {
+  margin: 60px 0;
+  padding: 30px;
+  border: 1px solid $gray;
+  border-radius: 10px;
+}
+
+/* layout_builder_reorder */
+.layout-builder__link--rearrange {
+	margin-left: 1rem;
+}

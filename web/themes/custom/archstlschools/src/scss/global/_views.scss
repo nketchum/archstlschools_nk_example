@@ -1,0 +1,123 @@
+@use 'variables' as *;
+
+.view.page {
+  margin-bottom: 60px;
+}
+
+.views-view-grid {
+  .views-col {
+    @media (max-width: $mobile-max) {
+      float: none;
+      width: 100% !important;
+    }
+  }
+}
+
+.view-teasers {
+  .views-row {
+    &:first-child {
+      margin-top: 0;
+    }
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+}
+
+.block-views {
+  .view-header > h2 {
+    font-size: em($font-size-huge);
+  }
+}
+
+.view {
+  & > .pager {
+    display: flex;
+    color: $dark;
+    font-size: em($font-size-very-large);
+    justify-content: center;
+    margin: 60px 0;
+
+    @media (max-width: $mobile_max) {
+      font-size: 1em;
+    }
+
+    .pager__items {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.25em;
+      align-items: center;
+
+      .pager__item {
+        a {
+          background: $blue;
+          border-radius: 5px;
+          color: white;
+          display: inline-block;
+          line-height: 1em;
+          padding: 0.75em 1em 0.65em;
+          text-wrap: nowrap;
+        }
+
+        &.is-active a {
+          background: $very-dark;
+        }
+      }
+    }
+  }
+
+  &.infinite-scroll > .pager {
+    margin: 15px 0 60px;
+
+    .pager__item > a {
+      @include button-style();
+
+      background-color: $blue;
+      color: $very-light;
+    }
+  }
+}
+
+.views-view-grid {
+  margin: -1em;
+
+  .views-col > .node {
+    padding: 1em;
+  }
+}
+
+.leaflet-container {
+  border-radius: 15px;
+}
+
+.leaflet-popup-content-wrapper {
+  background: $very-dark;
+  color: $very-light;
+
+  .leaflet-popup-content {
+    margin: 30px;
+  }
+}
+
+.leaflet-popup-tip {
+  background: $very-dark;
+}
+
+.marker-cluster-small,
+.marker-cluster-small div {
+  background-color: rgba(0, 117, 201, 1);
+  color: #fff;
+}
+
+.marker-cluster-medium,
+.marker-cluster-medium div {
+  background-color: rgba(255, 208, 64, 1);
+  color: #000;
+}
+
+.marker-cluster-large,
+.marker-cluster-large div {
+  background-color: rgba(0, 0, 0, 1);
+  color: #fff;
+}

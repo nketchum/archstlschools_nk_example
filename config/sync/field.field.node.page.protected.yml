@@ -1,0 +1,21 @@
+uuid: 22595bbf-66f7-4325-a912-09f52f6f2573
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.protected
+    - node.type.page
+id: node.page.protected
+field_name: protected
+entity_type: node
+bundle: page
+label: Protected
+description: 'Protects this node from being accidentally deleted.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

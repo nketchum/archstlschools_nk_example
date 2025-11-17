@@ -1,0 +1,689 @@
+blocks:
+  -
+    info: 'High school hero banner'
+    langcode: en
+    uuid: a7531fd6-25de-4d0f-bac6-8bd294db1961
+    bundle: hero_banner
+    revision_id: null
+    rev_id_current: null
+    fields:
+      field_banner_content:
+        -
+          value: '<p class="text-align-center" style="line-height:1.25;"><span style="color:#f9f9f9;font-size:36px;"><strong>High School Admissions Guide</strong></span></p><p class="text-align-center"><span style="color:#f9f9f9;font-size:24px;">Ready to take the next step in your Catholic education journey? We are here to support and equip you to match with the school of your dreams.&nbsp;</span></p>'
+          format: simple_html
+      field_image:
+        -
+          target_id: '33'
+      field_text_shadow:
+        -
+          value: heavy
+      field_video: {  }
+  -
+    info: 'Choose Catholic Education'
+    langcode: en
+    uuid: f21a19b8-706e-416d-9606-2e9cadfe82e1
+    bundle: page_banner
+    revision_id: null
+    rev_id_current: null
+    fields:
+      field_banner_content:
+        -
+          value: '<p class="text-align-center"><span style="color:#101010;font-size:32px;"><strong>Choose Catholic Education</strong></span><br><span style="color:#101010;font-size:24px;">Welcome to the 200-year legacy of Catholic Education</span><br><span style="color:#101010;font-size:24px;">in the Archdiocese of St. Louis.</span></p>'
+          format: simple_html
+      field_bgcolor:
+        -
+          value: very_light_gradient
+      field_image: {  }
+      field_text_shadow:
+        -
+          value: none
+      field_top_gradient: {  }
+  -
+    info: 'School subfooter card heading'
+    langcode: en
+    uuid: 5b564ae7-a290-423c-8ec3-198b4f2c3be5
+    bundle: formatted_text
+    revision_id: null
+    rev_id_current: null
+    fields:
+      body:
+        -
+          value: '<p class="text-align-center"><span style="font-size:28px;"><strong>Heading Text</strong></span></p><p class="text-align-center"><span style="font-size:20px;">Donec sed odio dui. Fusce dapibus, tellus ac cursus commodo, tortor mauris condimentum nibh, ut fermentum massa justo sit amet risus. Cum sociis natoque penatibus et magnis dis narturient montes nascetur ridicults mis.</span></p>'
+          summary: ''
+          format: basic_html
+  -
+    info: 'School subfooter card 3'
+    langcode: en
+    uuid: 26f4737f-3fb6-4da3-8580-0f138134b6e6
+    bundle: card
+    revision_id: null
+    rev_id_current: null
+    fields:
+      body:
+        -
+          value: 'Curabitur blandit tempus porttitor. Cras justo odio, dapibus ac facilisis in, egestas eget quam.'
+          summary: ''
+          format: plain_text
+      field_bgcolor:
+        -
+          value: black
+      field_image:
+        -
+          target_id: '3'
+      field_link:
+        -
+          uri: 'internal:#'
+          title: 'Learn More →'
+          options: {  }
+      field_title:
+        -
+          value: 'Placeholder 3'
+  -
+    info: 'School subfooter card 2'
+    langcode: en
+    uuid: 13608058-db1e-4bb0-a3d3-4215e92c4905
+    bundle: card
+    revision_id: null
+    rev_id_current: null
+    fields:
+      body:
+        -
+          value: 'Curabitur blandit tempus porttitor. Cras justo odio, dapibus ac facilisis in, egestas eget quam.'
+          summary: ''
+          format: plain_text
+      field_bgcolor:
+        -
+          value: black
+      field_image:
+        -
+          target_id: '3'
+      field_link:
+        -
+          uri: 'internal:#'
+          title: 'Learn More →'
+          options: {  }
+      field_title:
+        -
+          value: 'Placeholder 2'
+  -
+    info: 'Demo page banner'
+    langcode: en
+    uuid: 1c3bba79-65f2-42a5-8e29-f7075f2dd186
+    bundle: page_banner
+    revision_id: null
+    rev_id_current: null
+    fields:
+      field_banner_content:
+        -
+          value: '<p class="text-align-center"><span style="color:#101010;font-size:32px;"><strong>Demo Page Banner</strong></span><br><span style="color:#101010;font-size:24px;">Nullam quis risus eget urna mollis ornare vel eu leo. Vivamus sagittis lacus vel augue laoreet rutrum faucibus dolor auctor.</span></p>'
+          format: simple_html
+      field_bgcolor:
+        -
+          value: very_light_gradient
+      field_image: {  }
+      field_text_shadow:
+        -
+          value: none
+      field_top_gradient: {  }
+  -
+    info: Scholarships
+    langcode: en
+    uuid: 4cd0e640-8533-49b7-b881-8bd29527ec66
+    bundle: page_banner
+    revision_id: null
+    rev_id_current: null
+    fields:
+      field_banner_content:
+        -
+          value: '<p class="text-align-center"><span style="color:#101010;font-size:32px;"><strong>Scholarships</strong></span><br><span style="color:#101010;font-size:24px;">In every classroom. lesson. and prayer. we build foundations that empower students to grow academically and spiritually.</span></p>'
+          format: simple_html
+      field_bgcolor:
+        -
+          value: light
+      field_image: {  }
+      field_text_shadow:
+        -
+          value: none
+      field_top_gradient: {  }
+  -
+    info: 'High School Applications'
+    langcode: en
+    uuid: 14c620eb-40e7-4ec8-b6ee-9c5b30142653
+    bundle: page_banner
+    revision_id: null
+    rev_id_current: null
+    fields:
+      field_banner_content:
+        -
+          value: '<p class="text-align-center"><span style="color:#f9f9f9;font-size:32px;"><strong>High School Admissions Guide</strong></span><br><span style="color:#f9f9f9;font-size:24px;">Ready to take the next step in your Catholic education journey? We are here to support and equip you to match with the school of your dreams.</span></p>'
+          format: simple_html
+      field_bgcolor:
+        -
+          value: blue_gradient_striped
+      field_image: {  }
+      field_text_shadow:
+        -
+          value: none
+      field_top_gradient:
+        -
+          value: very_dark
+  -
+    info: 'More stories'
+    langcode: en
+    uuid: 17c62bf6-8297-4811-afb0-77acb37c9acc
+    bundle: full_html
+    revision_id: null
+    rev_id_current: null
+    fields:
+      body:
+        -
+          value: '<p><a class="content__text-button" href="/stories"><span style="background-color:#3173c3;color:#f9f9f9;">← More Stores</span></a></p>'
+          summary: ''
+          format: full_html
+  -
+    info: 'Our Stores (no back link)'
+    langcode: en
+    uuid: fe9f4e9b-eedc-41fe-9f8f-b6c46d016b78
+    bundle: page_banner
+    revision_id: null
+    rev_id_current: null
+    fields:
+      field_banner_content:
+        -
+          value: '<p class="text-align-center"><span style="color:#f9f9f9;font-size:32px;"><strong>Our Stories</strong></span><br><span style="color:#f9f9f9;font-size:24px;">Learn how students grow and thrive in an empowering</span><br><span style="color:#f9f9f9;font-size:24px;">and loving environment.</span></p>'
+          format: simple_html
+      field_bgcolor:
+        -
+          value: blue_gradient_striped
+      field_image: {  }
+      field_text_shadow:
+        -
+          value: none
+      field_top_gradient: {  }
+  -
+    info: 'Events (no back link)'
+    langcode: en
+    uuid: 85a05762-4ef1-4c40-ae6b-c663830a808a
+    bundle: page_banner
+    revision_id: null
+    rev_id_current: null
+    fields:
+      field_banner_content:
+        -
+          value: '<p class="text-align-center"><span style="color:#f9f9f9;font-size:32px;"><strong>Upcoming Events</strong></span></p><p class="text-align-center"><span style="color:#f9f9f9;font-size:24px;">Look for open houses and other events throughout the Archdiocese of St. Louis school system.</span></p>'
+          format: simple_html
+      field_bgcolor:
+        -
+          value: blue_gradient_striped
+      field_image: {  }
+      field_text_shadow:
+        -
+          value: none
+      field_top_gradient: {  }
+  -
+    info: 'Find a School (no back link)'
+    langcode: en
+    uuid: 66a778e5-0924-4f44-b4c8-5051d26410af
+    bundle: page_banner
+    revision_id: null
+    rev_id_current: null
+    fields:
+      field_banner_content:
+        -
+          value: '<p class="text-align-center"><span style="font-size:32px;"><strong>Find a School</strong></span><br><span style="font-size:24px;">Browse schools by city, zip, and grade level to find the right school for your family.</span></p>'
+          format: simple_html
+      field_bgcolor:
+        -
+          value: light
+      field_image: {  }
+      field_text_shadow:
+        -
+          value: none
+      field_top_gradient: {  }
+  -
+    info: 'Landing page hero banner (placeholder 2)'
+    langcode: en
+    uuid: 0ad718cd-f16a-417b-913d-bcb8d5709f92
+    bundle: hero_banner
+    revision_id: null
+    rev_id_current: null
+    fields:
+      field_banner_content:
+        -
+          value: '<p class="text-align-center"><span style="color:#f9f9f9;font-size:36px;"><strong>Hero Banner</strong></span></p><p class="text-align-center"><span style="color:#f9f9f9;font-size:24px;">Maecenas faucibus mollis interdum. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum id ligula porta felis euismod semper.</span></p>'
+          format: simple_html
+      field_image:
+        -
+          target_id: '16'
+      field_text_shadow:
+        -
+          value: heavy
+      field_video: {  }
+  -
+    info: 'Landing page hero banner (placeholder 1)'
+    langcode: en
+    uuid: e51cb9b8-3a70-4e00-9d21-e1aea5f394d0
+    bundle: hero_banner
+    revision_id: null
+    rev_id_current: null
+    fields:
+      field_banner_content:
+        -
+          value: '<p class="text-align-center"><span style="color:#f9f9f9;font-size:36px;"><strong>Hero Banner</strong></span></p><p class="text-align-center"><span style="color:#f9f9f9;font-size:24px;">Maecenas faucibus mollis interdum. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum id ligula porta felis euismod semper.</span></p>'
+          format: simple_html
+      field_image:
+        -
+          target_id: '9'
+      field_text_shadow:
+        -
+          value: heavy
+      field_video: {  }
+  -
+    info: Events
+    langcode: en
+    uuid: 52dc7af5-f54c-48c0-8dd7-2171c87d66c5
+    bundle: page_banner
+    revision_id: null
+    rev_id_current: null
+    fields:
+      field_banner_content:
+        -
+          value: '<p class="text-align-center"><span style="color:#f9f9f9;font-size:32px;"><strong>Upcoming Events</strong></span></p><p class="text-align-center"><span style="color:#f9f9f9;font-size:24px;">Vivamus sagittis lacus vel augue laoreet rutrum faucibus dolor auctor.</span></p><p class="text-align-center"><a class="content__text-button" href="/events"><span style="background-color:#f9f9f9;color:#3173c3;font-size:14px;">← Back to Events</span></a></p>'
+          format: simple_html
+      field_bgcolor:
+        -
+          value: blue_gradient_striped
+      field_image: {  }
+      field_text_shadow:
+        -
+          value: none
+      field_top_gradient: {  }
+  -
+    info: 'Our Stories'
+    langcode: en
+    uuid: 2a028ed8-d120-4c56-8b0c-b449e23c0d22
+    bundle: page_banner
+    revision_id: null
+    rev_id_current: null
+    fields:
+      field_banner_content:
+        -
+          value: '<p class="text-align-center"><span style="color:#f9f9f9;font-size:32px;"><strong>Our Stories</strong></span><br><span style="color:#f9f9f9;font-size:24px;">Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Integer posuere erat a ante venenatis dapibus.</span></p><p class="text-align-center"><a class="content__text-button" href="/stories"><span style="background-color:#f9f9f9;color:#101010;font-size:14px;">← Back to Stories</span></a></p>'
+          format: simple_html
+      field_bgcolor:
+        -
+          value: blue_gradient_striped
+      field_image: {  }
+      field_text_shadow:
+        -
+          value: none
+      field_top_gradient: {  }
+  -
+    info: 'Back to stories link'
+    langcode: en
+    uuid: db477527-8d85-4320-a6bb-669dc1e71c07
+    bundle: full_html
+    revision_id: null
+    rev_id_current: null
+    fields:
+      body:
+        -
+          value: '<p><a class="content__text-button" href="/stories"><span style="background-color:#101010;color:#f9f9f9;font-size:11px;">← Back to our stories</span></a></p>'
+          summary: ''
+          format: full_html
+  -
+    info: 'Footer social icons'
+    langcode: en
+    uuid: ea436b17-a6c9-4ccb-90ef-3a80a00b8db8
+    bundle: full_html
+    revision_id: null
+    rev_id_current: null
+    fields:
+      body:
+        -
+          value: '<p><a href="#"><img src="/themes/custom/archstlschools/images/icon-fb.svg" alt="Visit us on Facebook" width="13" height="25" aria-label="Visit us on Facebook"></a> &nbsp;&nbsp;<a href="#"><img src="/themes/custom/archstlschools/images/icon-x.svg" alt="Visit us on X (Twitter)" width="25" height="25" aria-label="Visit us on X (Twitter)"></a> &nbsp;<a href="#"><img src="/themes/custom/archstlschools/images/icon-ig.svg" alt="Visit us on Instagram" width="25" height="29" aria-label="Visit us on Instagram"></a> &nbsp;<a href="#"><img src="/themes/custom/archstlschools/images/icon-yt.svg" alt="Visit us on YouTube" width="33" height="29" aria-label="Visit us on YouTube"></a></p>'
+          summary: ''
+          format: full_html
+  -
+    info: 'School subfooter card 1'
+    langcode: en
+    uuid: 64aeaa85-a4f2-4eca-9a5f-ebd9cd440880
+    bundle: card
+    revision_id: null
+    rev_id_current: null
+    fields:
+      body:
+        -
+          value: 'Curabitur blandit tempus porttitor. Cras justo odio, dapibus ac facilisis in, egestas eget quam.'
+          summary: ''
+          format: plain_text
+      field_bgcolor:
+        -
+          value: black
+      field_image:
+        -
+          target_id: '3'
+      field_link:
+        -
+          uri: 'internal:#'
+          title: 'Learn More →'
+          options: {  }
+      field_title:
+        -
+          value: 'Placeholder 1'
+  -
+    info: 'Find a School'
+    langcode: en
+    uuid: 79386f1c-9c58-46c4-98fb-80f21b8c37c5
+    bundle: page_banner
+    revision_id: null
+    rev_id_current: null
+    fields:
+      field_banner_content:
+        -
+          value: '<p class="text-align-center"><span style="font-size:32px;"><strong>Find a School</strong></span><br><span style="font-size:24px;">Vestibulum id ligula porta felis euismod semper.</span></p><p class="text-align-center"><a class="content__text-button" href="/schools"><span style="background-color:#101010;color:#f9f9f9;font-size:14px;">← Back to Schools</span></a></p>'
+          format: simple_html
+      field_bgcolor:
+        -
+          value: very_light_gradient
+      field_image: {  }
+      field_text_shadow:
+        -
+          value: none
+      field_top_gradient: {  }
+  -
+    info: 'Demo hero banner'
+    langcode: en
+    uuid: 12cbeeda-ebc9-43b7-ba82-9cb2babd9553
+    bundle: hero_banner
+    revision_id: null
+    rev_id_current: null
+    fields:
+      field_banner_content:
+        -
+          value: '<p class="text-align-center"><span style="font-size:36px;"><strong>Hero Banner</strong></span></p><p class="text-align-center"><span style="font-size:24px;">Maecenas faucibus mollis interdum. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum id ligula porta felis euismod semper.</span></p><p class="text-align-center"><a class="content__text-button" href="#"><span style="background-color:#101010;color:#f9f9f9;font-size:20px;">Learn more →</span></a></p>'
+          format: simple_html
+      field_image:
+        -
+          target_id: '2'
+      field_text_shadow:
+        -
+          value: none
+      field_video: {  }
+  -
+    info: 'Frontpage hero banner'
+    langcode: en
+    uuid: 1a7d1eca-ac06-42e5-b91c-098d97f20761
+    bundle: hero_banner
+    revision_id: null
+    rev_id_current: null
+    fields:
+      field_banner_content:
+        -
+          value: '<p class="text-align-center" style="line-height:1.25;"><span style="color:#f9f9f9;font-size:36px;"><strong>Experience the Difference a</strong></span><br><span style="color:#f9f9f9;font-size:36px;"><strong>Catholic Education Makes</strong></span></p><p class="text-align-center"><span style="color:#f9f9f9;font-size:24px;">In every classroom we build a foundation that empowers students to thrive academically and grow spiritually.</span></p><p class="text-align-center"><a class="content__text-button" href="/node/128"><span style="background-color:#f9f9f9;color:#101010;font-size:18px;">Learn more →</span></a></p>'
+          format: simple_html
+      field_image:
+        -
+          target_id: '9'
+      field_text_shadow:
+        -
+          value: medium
+      field_video:
+        -
+          target_id: '27'
+  -
+    info: 'Footer copyright and text'
+    langcode: en
+    uuid: 6b4b37d6-644b-40a1-b8b8-f7fa0533179b
+    bundle: full_html
+    revision_id: null
+    rev_id_current: null
+    fields:
+      body:
+        -
+          value: '<p><!-- Leave the span and copyright placeholder it is JavaScript powered --><span style="font-size:14px;">© <span id="copyright-year">Automatic Year</span> Archdiocese of St. Louis Office of Catholic Education and Formation &nbsp;</span><span style="color:#666;font-size:14px;">|</span><span style="font-size:14px;"> &nbsp;314-792-7302 &nbsp;</span><span style="color:#666;font-size:14px;">|</span><span style="font-size:14px;"> &nbsp;</span><a href="/form/contact"><span style="font-size:14px;">Contact Us</span></a><span style="font-size:14px;"> &nbsp;</span><span style="color:#666;font-size:14px;">|</span><span style="font-size:14px;"> &nbsp;</span><a href="/search"><span style="font-size:14px;">Search</span></a></p>'
+          summary: ''
+          format: full_html
+menus:
+  -
+    menu_name: footer
+    title: Contact
+    parent: null
+    uri: 'internal:/form/contact'
+    link_title: ''
+    description: null
+    enabled: true
+    expanded: false
+    weight: -49
+    langcode: en
+    uuid: 289a2442-5a97-40b9-bddc-2697f6c22087
+    options: {  }
+  -
+    menu_name: footer
+    title: Home
+    parent: null
+    uri: 'internal:/'
+    link_title: ''
+    description: null
+    enabled: true
+    expanded: false
+    weight: -50
+    langcode: en
+    uuid: 22cbf711-1b41-413e-9d0e-1d98e434f40b
+    options: {  }
+  -
+    menu_name: main
+    title: Home
+    parent: null
+    uri: 'entity:node/1'
+    link_title: null
+    description: null
+    enabled: true
+    expanded: false
+    weight: -50
+    langcode: en
+    uuid: b51141f7-2018-4a7d-923b-dd1708ffa929
+    options: {  }
+taxonomies:
+  grades:
+    -
+      vid: grades
+      tid: '15'
+      langcode: en
+      name: '10th Grade'
+      description__value: null
+      description__format: null
+      weight: '14'
+      parent: '0'
+      uuid: ff361623-1aab-485a-8dbe-4bdbf60b07d7
+    -
+      vid: grades
+      tid: '16'
+      langcode: en
+      name: '11th Grade'
+      description__value: null
+      description__format: null
+      weight: '15'
+      parent: '0'
+      uuid: f90d26ce-84a6-4756-865c-d53798f83471
+    -
+      vid: grades
+      tid: '17'
+      langcode: en
+      name: '12th Grade'
+      description__value: null
+      description__format: null
+      weight: '16'
+      parent: '0'
+      uuid: c99150fb-c2ca-40e8-9400-bf81e55a0d28
+    -
+      vid: grades
+      tid: '6'
+      langcode: en
+      name: '1st Grade'
+      description__value: null
+      description__format: null
+      weight: '5'
+      parent: '0'
+      uuid: e57d65e2-30d1-4de9-90ef-994f10e85dc9
+    -
+      vid: grades
+      tid: '7'
+      langcode: en
+      name: '2nd Grade'
+      description__value: null
+      description__format: null
+      weight: '6'
+      parent: '0'
+      uuid: af371092-7823-4551-9d10-0c563ce675b7
+    -
+      vid: grades
+      tid: '8'
+      langcode: en
+      name: '3rd Grade'
+      description__value: null
+      description__format: null
+      weight: '7'
+      parent: '0'
+      uuid: 551af4d8-699d-4e9c-baf8-d59741329cea
+    -
+      vid: grades
+      tid: '9'
+      langcode: en
+      name: '4th Grade'
+      description__value: null
+      description__format: null
+      weight: '8'
+      parent: '0'
+      uuid: 76bc7628-da7e-446f-9154-9910c0bd4f42
+    -
+      vid: grades
+      tid: '10'
+      langcode: en
+      name: '5th Grade'
+      description__value: null
+      description__format: null
+      weight: '9'
+      parent: '0'
+      uuid: ea35de7d-1178-421b-ac18-ee9f6cd617ce
+    -
+      vid: grades
+      tid: '11'
+      langcode: en
+      name: '6th Grade'
+      description__value: null
+      description__format: null
+      weight: '10'
+      parent: '0'
+      uuid: fb903926-fb93-496b-91d7-1835761f80da
+    -
+      vid: grades
+      tid: '12'
+      langcode: en
+      name: '7th Grade'
+      description__value: null
+      description__format: null
+      weight: '11'
+      parent: '0'
+      uuid: 28a06ea8-575f-42f6-9928-997385fa8068
+    -
+      vid: grades
+      tid: '13'
+      langcode: en
+      name: '8th Grade'
+      description__value: null
+      description__format: null
+      weight: '12'
+      parent: '0'
+      uuid: 0edd75c5-1e9b-4cc6-9bb6-fecee966b76d
+    -
+      vid: grades
+      tid: '14'
+      langcode: en
+      name: '9th Grade'
+      description__value: null
+      description__format: null
+      weight: '13'
+      parent: '0'
+      uuid: 75f81273-d765-4878-acd3-28894be23581
+    -
+      vid: grades
+      tid: '5'
+      langcode: en
+      name: Kindergarten
+      description__value: null
+      description__format: null
+      weight: '4'
+      parent: '0'
+      uuid: 64e4930b-9f8c-4f84-9ecd-44abad20f4bc
+    -
+      vid: grades
+      tid: '3'
+      langcode: en
+      name: Pre-Kindergarten
+      description__value: null
+      description__format: null
+      weight: '2'
+      parent: '0'
+      uuid: 64fdfe50-4f1e-42d5-a634-4e72a3154c3b
+    -
+      vid: grades
+      tid: '1'
+      langcode: en
+      name: Preschool
+      description__value: null
+      description__format: null
+      weight: '0'
+      parent: '0'
+      uuid: bce2b9ac-2f24-4ed6-8777-4e692713ce2f
+    -
+      vid: grades
+      tid: '2'
+      langcode: en
+      name: 'Special Education'
+      description__value: null
+      description__format: null
+      weight: '1'
+      parent: '0'
+      uuid: 6c99ef44-ce59-4c83-81d8-a6f80c861a14
+    -
+      vid: grades
+      tid: '4'
+      langcode: en
+      name: 'Transitional Kindergarten'
+      description__value: null
+      description__format: null
+      weight: '3'
+      parent: '0'
+      uuid: b9a82746-df4f-4e90-b955-eaaf83c1273d
+  school_type:
+    -
+      vid: school_type
+      tid: '21'
+      langcode: en
+      name: 'High School'
+      description__value: null
+      description__format: null
+      weight: '1'
+      parent: '0'
+      uuid: ef465976-1ab0-4ddf-b6f4-4ea4e7f093ea
+    -
+      vid: school_type
+      tid: '20'
+      langcode: en
+      name: 'Pre K-8'
+      description__value: null
+      description__format: null
+      weight: '0'
+      parent: '0'
+      uuid: 31b781a8-7fa5-46a5-adf2-43b45562b340
+    -
+      vid: school_type
+      tid: '22'
+      langcode: en
+      name: 'Special Education'
+      description__value: null
+      description__format: null
+      weight: '2'
+      parent: '0'
+      uuid: b793d387-41ed-4960-a78a-ee8f9e4bbe3f

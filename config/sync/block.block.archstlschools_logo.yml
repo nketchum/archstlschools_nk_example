@@ -1,0 +1,23 @@
+uuid: 91d562b6-a325-41a8-88df-410acda5fbf4
+langcode: en
+status: true
+dependencies:
+  module:
+    - archstlschools_blocks
+  theme:
+    - archstlschools
+id: archstlschools_logo
+theme: archstlschools
+region: branding
+weight: -4
+provider: null
+plugin: logo
+settings:
+  id: logo
+  label: Logo
+  label_display: '0'
+  provider: archstlschools_blocks
+  link_url: /
+  logo_default_path: /themes/custom/archstlschools/logo-default.png
+  logo_alt_path: /themes/custom/archstlschools/logo-alt.png
+visibility: {  }

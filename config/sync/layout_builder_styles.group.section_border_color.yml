@@ -1,0 +1,10 @@
+uuid: f1d7e5b4-b3cc-4816-b117-c1f4581bd286
+langcode: en
+status: true
+dependencies: {  }
+id: section_border_color
+label: 'Border color (desktop)'
+multiselect: single
+form_type: checkboxes
+required: false
+weight: -41

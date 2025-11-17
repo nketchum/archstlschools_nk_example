@@ -1,0 +1,26 @@
+{{ attach_library('archstlschools/page-banner') }}
+
+{%
+  set classes = [
+    'block',
+    'block-' ~ configuration.provider|clean_class,
+    'block-' ~ plugin_id|clean_class,
+    'block__page-banner',
+    'block__field--fade-in',
+    'block__page-banner--text-shadow-' ~ content.field_text_shadow['#items'].0.value,
+    'block__content--bgcolor-' ~ content.field_bgcolor['#items'].0.value,
+    'block__content--top-gradient-' ~ content.field_top_gradient['#items'].0.value,
+  ]
+%}
+<div{{ attributes.addClass(classes) }} role="banner" aria-label="Page Banner">
+  {{ title_prefix }}
+  {% if label %}
+    <h2{{ title_attributes }}>{{ label }}</h2>
+  {% endif %}
+  {{ title_suffix }}
+  {% block content %}
+    <div class="page-banner_container">
+      {{ content|without('field_text_shadow', 'field_bgcolor', 'field_top_gradient') }}
+    </div>
+  {% endblock %}
+</div>

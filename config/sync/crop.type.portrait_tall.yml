@@ -1,0 +1,12 @@
+uuid: 129c0722-fec3-46f4-9fbc-5fd2bc247c44
+langcode: en
+status: true
+dependencies: {  }
+label: 'Portrait (1:2)'
+id: portrait_tall
+description: ''
+aspect_ratio: '1:2'
+soft_limit_width: null
+soft_limit_height: 800
+hard_limit_width: null
+hard_limit_height: null

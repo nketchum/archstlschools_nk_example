@@ -1,0 +1,8 @@
+_core:
+  default_config_hash: 4dWDsj17vW_v6HFYrgGNdadOp0coytgNqKEXusmqC0E
+usage: all
+usage_options:
+  hide_default_local_tasks: true
+  show_on_admin: false
+  static_position: bottom-right
+  remember_toggled_state: false

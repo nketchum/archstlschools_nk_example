@@ -1,0 +1,8 @@
+uuid: 8f37016d-921a-4247-9ff5-5928db33a4b1
+langcode: en
+status: true
+dependencies: {  }
+id: find-a-school
+label: 'Find a School'
+description: 'Provides browse and map nav tabs.'
+locked: false

@@ -1,0 +1,10 @@
+uuid: 6d4da4c3-3462-4d4e-9093-946965cbc83d
+langcode: en
+status: true
+dependencies: {  }
+id: block_display_narrow
+label: 'Display (mobile)'
+multiselect: single
+form_type: checkboxes
+required: false
+weight: -14

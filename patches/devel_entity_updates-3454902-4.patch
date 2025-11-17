@@ -1,0 +1,26 @@
+diff --git a/composer.json b/composer.json
+index 25bd3f8..3f40216 100644
+--- a/composer.json
++++ b/composer.json
+@@ -17,7 +17,7 @@
+     },
+     "license": "GPL-2.0+",
+     "require": {
+-        "drupal/core": "^9.2 || ^10",
++        "drupal/core": "^9.2 || ^10 || ^11",
+         "drush/drush": "^11 || ^12 || ^13"
+     },
+     "require-dev": {
+diff --git a/devel_entity_updates.info.yml b/devel_entity_updates.info.yml
+index abd0451..9097f44 100644
+--- a/devel_entity_updates.info.yml
++++ b/devel_entity_updates.info.yml
+@@ -1,7 +1,7 @@
+ type: module
+ name: Devel Entity Updates
+ description: 'Provides developers an API and drush command to perform automatic entity updates.'
+-core_version_requirement: ^9 || ^10
++core_version_requirement: ^9 || ^10 || ^11
+ package: Development
+ tags:
+  - developer

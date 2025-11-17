@@ -1,0 +1,12 @@
+uuid: 27ab86fb-a770-4a60-bc44-dcd76073a28c
+langcode: en
+status: true
+dependencies: {  }
+id: block__field_justify_content_space_between_narrow
+label: 'Space between'
+classes: block__field--justify-content-space-between-narrow
+type: component
+group: block_justify_content_narrow
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 110

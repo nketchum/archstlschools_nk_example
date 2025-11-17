@@ -1,0 +1,12 @@
+uuid: ecc15f91-bd03-4a9d-8749-461ba1dcc704
+langcode: en
+status: true
+dependencies: {  }
+id: block__field_border_left_width_thin_narrow
+label: Thin
+classes: block__field--border-left-width-thin-narrow
+type: component
+group: block_border_left_width_narrow
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 45

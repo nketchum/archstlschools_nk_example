@@ -1,0 +1,10 @@
+uuid: 40ccae41-acd0-4b94-9efe-29572359e6e6
+langcode: en
+status: true
+dependencies: {  }
+id: section_font_size_baseline_narrow
+label: 'Font size baseline (mobile)'
+multiselect: single
+form_type: checkboxes
+required: false
+weight: -4

@@ -1,0 +1,41 @@
+/*
+ * @file
+ * Provides additional layout styles for three-column layout section.
+ */
+
+@media screen and (min-width: 991px) {
+  .layout--threecol-section,
+  .layout--threecol-header-section--33-33-33 > .layout__region--row {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .layout--threecol-header-section--33-33-33 > .layout__region--row > .layout__region {
+    flex: 1;
+  }
+
+  .layout--threecol-section--25-60-15 > .layout__region--first,
+  .layout--threecol-section--15-60-25 > .layout__region--third {
+    flex: 0 1 25% !important;
+  }
+
+  .layout--threecol-section--25-60-15 > .layout__region--second,
+  .layout--threecol-section--15-60-25 > .layout__region--second {
+    flex: 0 1 60% !important;
+  }
+
+  .layout--threecol-section--25-60-15 > .layout__region--third,
+  .layout--threecol-section--15-60-25 > .layout__region--first {
+    flex: 0 1 15% !important;
+  }
+
+  .layout--threecol-header-section--33-33-33 > .layout__region--header {
+    width: 100%;
+  }
+
+  .layout--threecol-header-section--33-33-33 > .layout__region--first,
+  .layout--threecol-header-section--33-33-33 > .layout__region--second,
+  .layout--threecol-header-section--33-33-33 > .layout__region--third {
+    flex: 0 1 33.3333%;
+  }
+}

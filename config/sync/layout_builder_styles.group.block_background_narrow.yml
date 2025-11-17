@@ -1,0 +1,10 @@
+uuid: 3d9cf416-7356-4646-aa42-a1b60989027f
+langcode: en
+status: true
+dependencies: {  }
+id: block_background_narrow
+label: 'Background (mobile)'
+multiselect: single
+form_type: checkboxes
+required: false
+weight: -50

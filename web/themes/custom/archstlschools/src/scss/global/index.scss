@@ -1,0 +1,24 @@
+/**
+ * @file
+ * Global SCSS for site-wide theme styles.
+ *
+ * Establishes the baseline styling and utilities available across the theme.
+ *
+ * - Defines foundational HTML and body-level rules shared by all pages.
+ * - Serves as the primary entry point for global styles; component- or
+ *   block-specific styles should be defined in their own SCSS files.
+ * - Additional global rules may be added here as the design system grows.
+ */
+
+@use 'variables' as *;
+
+@use 'base';
+@use 'layout-styles';
+@use 'block';
+@use 'field';
+@use 'form';
+@use 'layout';
+@use 'navigation';
+@use 'node';
+@use 'page';
+@use 'views';

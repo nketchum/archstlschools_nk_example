@@ -1,0 +1,18 @@
+uuid: 53e5c644-29ca-43de-99e5-890c18604642
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: node.protected
+field_name: protected
+entity_type: node
+type: boolean
+settings: {  }
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

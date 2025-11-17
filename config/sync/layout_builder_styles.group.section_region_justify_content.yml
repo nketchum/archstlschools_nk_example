@@ -1,0 +1,10 @@
+uuid: 5600a884-efb2-42e3-b0db-c45ba7cf9a50
+langcode: en
+status: true
+dependencies: {  }
+id: section_region_justify_content
+label: 'Justify content (regions, default)'
+multiselect: single
+form_type: checkboxes
+required: false
+weight: 7

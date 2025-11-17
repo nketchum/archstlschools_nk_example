@@ -1,0 +1,8 @@
+uuid: debeaa1d-a156-4d13-bd5f-fc10603c5fac
+langcode: en
+status: true
+dependencies: {  }
+id: video
+label: Video
+revision: false
+description: 'Provides a video block type.'

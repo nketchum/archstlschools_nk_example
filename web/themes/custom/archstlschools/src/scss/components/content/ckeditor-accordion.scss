@@ -1,0 +1,26 @@
+@use '../../global/variables' as *;
+
+.ckeditor-accordion-container {
+  & > dl {
+    border: none;
+
+    dt > a,
+    .ckeditor-accordion-container > dl,
+    dt > a:not(.button) {
+      background: $blue;
+      border: none;
+      border-radius: 5px;
+      margin-bottom: 1em;
+
+      &:hover {
+        background-color: #138ce4;
+      }
+    }
+
+    dt.active {
+      & > a {
+        background-color: $blue;
+      }
+    }
+  }
+}

@@ -1,0 +1,12 @@
+uuid: f9b220f1-a28f-41aa-ab5e-bfc8c8bc8046
+langcode: en
+status: true
+dependencies: {  }
+id: block__field_padding_bottom_extra_large_narrow
+label: 'Extra large'
+classes: block__field--padding-bottom-extra-large-narrow
+type: component
+group: block_padding_bottom_narrow
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 172

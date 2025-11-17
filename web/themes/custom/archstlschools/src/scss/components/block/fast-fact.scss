@@ -1,0 +1,43 @@
+/**
+ * Fast fact styles
+ **/
+
+ @use '../../global/variables' as *;
+
+.fast-fact {
+  text-align: center;
+
+  p {
+    margin: 0;
+  }
+}
+
+.fast-fact__metric--region {
+  align-items: center;
+  display: flex;
+  gap: 0 0.15em;
+  justify-content: center;
+  margin: 0.5em 0;
+
+  & > div {
+    flex: 0 0 auto;
+  }
+}
+
+[class^="fast-fact__prefixsuffix"] {
+  line-height: 1em;
+}
+
+.fast-fact__bottom-text,
+.fast-fact__top-text {
+  font-size: em($font-size-large);
+  line-height: 1.35em;
+}
+
+.fast-fact__metric-number__primary,
+.fast-fact__metric-number__secondary,
+.fast-fact__metric__alternative {
+  font-size: 2.5em;
+  font-weight: 700;
+  line-height: 1em;
+}

@@ -1,0 +1,10 @@
+uuid: b2106144-5a1a-4a3a-acaa-08a82d65c8ed
+langcode: en
+status: true
+dependencies: {  }
+id: block_align_items
+label: 'Align items (desktop)'
+multiselect: single
+form_type: checkboxes
+required: false
+weight: -55

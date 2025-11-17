@@ -1,0 +1,10 @@
+uuid: 908ae3ee-a327-464b-824d-0022eda46865
+langcode: en
+status: true
+dependencies: {  }
+id: block_padding_bottom_narrow
+label: 'Bottom padding (mobile)'
+multiselect: single
+form_type: checkboxes
+required: false
+weight: -30

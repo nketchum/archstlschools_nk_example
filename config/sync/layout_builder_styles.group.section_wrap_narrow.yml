@@ -1,0 +1,10 @@
+uuid: 75b5003e-f10d-413c-a9fd-c9c0cd5f1ae3
+langcode: en
+status: true
+dependencies: {  }
+id: section_wrap_narrow
+label: 'Wrap (mobile)'
+multiselect: single
+form_type: checkboxes
+required: false
+weight: 52

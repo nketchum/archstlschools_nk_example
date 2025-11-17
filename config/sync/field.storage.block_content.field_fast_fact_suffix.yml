@@ -1,0 +1,19 @@
+uuid: a523ccb2-126c-4a72-b44c-d94dda5b62a9
+langcode: en
+status: true
+dependencies:
+  module:
+    - block_content
+    - text
+id: block_content.field_fast_fact_suffix
+field_name: field_fast_fact_suffix
+entity_type: block_content
+type: text_long
+settings: {  }
+module: text
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

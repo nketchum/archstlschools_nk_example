@@ -1,0 +1,11 @@
+uuid: 2ece3b37-3b7c-4a3e-b5e2-38e6d47cdafa
+langcode: en
+status: true
+dependencies:
+  module:
+    - media
+id: media.media_library_cards
+label: 'Media library (cards)'
+description: null
+targetEntityType: media
+cache: true

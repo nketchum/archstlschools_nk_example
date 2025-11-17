@@ -1,0 +1,24 @@
+uuid: a614c956-4420-424c-ac7f-318b330bb485
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_body
+    - filter.format.full_html
+    - node.type.event
+  module:
+    - text
+id: node.event.field_body
+field_name: field_body
+entity_type: node
+bundle: event
+label: Body
+description: 'A dedicated form for long-form body text content.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats:
+    - full_html
+field_type: text_long

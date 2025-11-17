@@ -1,0 +1,12 @@
+uuid: ecdfb4d6-12dc-4823-9935-ebc4fdbe2cfe
+langcode: en
+status: true
+dependencies: {  }
+id: section__block_display_hide_narrow
+label: Hide
+classes: section__block--display-hide-narrow
+type: section
+group: section_display_narrow
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 320

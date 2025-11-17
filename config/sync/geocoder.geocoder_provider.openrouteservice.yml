@@ -1,0 +1,14 @@
+uuid: a5fb0bc1-b697-4b82-8da0-9e932bd6d6d6
+langcode: en
+status: true
+dependencies: {  }
+id: openrouteservice
+label: OpenRouteService
+plugin: openrouteservice
+configuration:
+  throttle:
+    period: null
+    limit: null
+  geocoder:
+    locale: ''
+  apiKey: eyJvcmciOiI1YjNjZTM1OTc4NTExMTAwMDFjZjYyNDgiLCJpZCI6IjY0YjBkYzJkNWFlZjQ5MzdhZWUzZmU0MGI2YTQxZmJkIiwiaCI6Im11cm11cjY0In0=

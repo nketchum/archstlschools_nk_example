@@ -1,0 +1,8 @@
+uuid: e9c7a9a7-d902-48c2-9abb-2471915b4c02
+langcode: en
+status: true
+dependencies: {  }
+id: page_header
+label: 'Page header'
+revision: false
+description: 'Provides a clean full-width header for text content such as page title and subtitle. Similar to page banners.'

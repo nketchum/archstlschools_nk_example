@@ -1,0 +1,65 @@
+<?php
+
+use Drupal\Core\Access\AccessResult;
+use Drupal\Core\Session\AccountInterface;
+use Drupal\block_content\BlockContentInterface;
+
+/**
+ * @file
+ * Provides custom block plugins and block protection functionality.
+ *
+ * This module includes:
+ * - Three custom block plugins for content display
+ * - User profile page visibility condition plugin
+ * - Block deletion protection for critical site blocks
+ * - Hero banner video autoplay functionality
+ */
+
+/**
+ * Implements hook_ENTITY_TYPE_access() for block_content.
+ *
+ * Protects critical content blocks from accidental deletion by non-administrative
+ * users. Protected blocks are configured via the module's settings form at
+ * /admin/config/content/archstlschools_blocks.
+ *
+ * Access control logic:
+ * - User 1 and administrators: Always allowed (bypass protection)
+ * - Protected blocks: Deletion forbidden for other users
+ * - Non-protected blocks: Normal access checks apply
+ *
+ * This prevents content editors from inadvertently removing important
+ * site-wide blocks like headers, footers, or critical promotional content.
+ *
+ * @param \Drupal\block_content\BlockContentInterface $entity
+ *   The block content entity being accessed.
+ * @param string $operation
+ *   The operation being performed (e.g., 'view', 'update', 'delete').
+ * @param \Drupal\Core\Session\AccountInterface $account
+ *   The user account attempting to access the block.
+ *
+ * @return \Drupal\Core\Access\AccessResultInterface
+ *   An access result object:
+ *   - Forbidden: Block is protected and user lacks privileges
+ *   - Neutral: Defers to other access checks (default behavior)
+ *
+ * @see \Drupal\archstlschools_blocks\Form\BlockProtectSettingsForm
+ */
+function archstlschools_blocks_block_content_access(BlockContentInterface $entity, $operation, AccountInterface $account) {
+  if ($operation === 'delete') {
+    // Allow user 1 and administrators to bypass protection
+    if ($account->id() == 1 || in_array('administrator', $account->getRoles())) {
+      return AccessResult::neutral()->addCacheableDependency($entity);
+    }
+
+    $config = \Drupal::config('archstlschools_blocks.settings');
+    $protected = $config->get('protected_blocks') ?: [];
+
+    if (in_array($entity->uuid(), $protected)) {
+      return AccessResult::forbidden()
+        ->addCacheableDependency($entity)
+        ->addCacheTags(['config:archstlschools_blocks.settings']);
+    }
+  }
+
+  return AccessResult::neutral()->addCacheableDependency($entity);
+}

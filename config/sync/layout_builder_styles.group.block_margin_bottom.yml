@@ -1,0 +1,10 @@
+uuid: b1697527-613a-42a3-b1ee-9eae6a96823d
+langcode: en
+status: true
+dependencies: {  }
+id: block_margin_bottom
+label: 'Bottom margin (desktop)'
+multiselect: single
+form_type: checkboxes
+required: false
+weight: -35

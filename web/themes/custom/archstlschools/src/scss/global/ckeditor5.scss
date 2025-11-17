@@ -1,0 +1,138 @@
+@use 'variables' as *;
+
+.ck-content {
+  h1, h2, h3, h4, h5 {
+    font-weight: 700;
+    margin: 0.5em 0;
+  }
+
+  h1, h1.page-title {
+    font-size: px($font-size-gigantic);
+    margin: 0.6666em 0;
+  }
+
+  h2 {
+    font-size: em($font-size-very-huge);
+    margin: 0.6666em 0;
+  }
+
+  // Basic elements
+  p {
+    margin: 1em 0;
+  }
+
+  a:link, a:visited, a:active {
+    color: $blue;
+  }
+
+  // Admin toolbar links default color
+  #toolbar-administration {
+    .toolbar-menu a:link {
+      color: #565656;
+    }
+  }
+
+  blockquote {
+    border-left: 5px solid $dark;
+    color: $dark;
+    display: inline-block;
+    font-size: em($font-size-large);
+    line-height: 1.5;
+    margin: 1.5em 0;
+    padding: 1.5em 2em;
+    position: relative;
+  }
+
+  hr {
+    margin: 1.5em 0;
+  }
+
+  // Utilities
+  .desktop-hidden{
+    @media (min-width: $desktop-min) {
+      display: none !important;
+    }
+  }
+
+  .mobile-hidden{
+    @media (max-width: $mobile-max) {
+      display: none !important;
+    }
+  }
+
+  // Font sizes
+  // Line height is vertical padding + font size
+  // Todo: see if this is used anywhere
+  .content__text-size-gigantic {
+    font-size: px($font-size-gigantic); // 32px
+  }
+  .content__text-size-very-huge {
+    font-size: px($font-size-very-huge); // 32px
+  }
+  .content__text-size-huge {
+    font-size: px($font-size-huge); // 24px;
+  }
+  .content__text-size-very-large {
+    font-size: px($font-size-very-large); // 20px
+  }
+  .content__text-size-large {
+    font-size: px($font-size-large); // 18px
+  }
+  .content__text-size-normal {
+    font-size: px($font-size-base); // 16px
+  }
+  .content__text-size-small {
+    font-size: px($font-size-small); // 14px
+  }
+  .content__text-size-very-small {
+    font-size: px($font-size-very-small); // 11px
+  }
+
+  // Font colors
+  .content__text-color-light {
+    color: $very-light !important;
+  }
+  .content__text-color-dark {
+    color: $very-dark !important;
+  }
+  .content__text-color-blue {
+    color: $blue !important;
+  }
+  .content__text-color-gold {
+    color: $dark !important;
+  }
+  .content__text-bgcolor-light {
+    background-color: $very-light !important;
+  }
+  .content__text-bgcolor-dark {
+    background-color: $very-dark !important;
+  }
+  .content__text-bgcolor-blue {
+    background-color: $blue !important;
+  }
+  .content__text-bgcolor-gold {
+    background-color: $gold !important;
+  }
+
+  // HR needs to be black when placed over gold bg.
+  .page__content--background-gold-gradient hr {
+    border-color: #000;
+  }
+
+  // CKEditor adds <span> child if font is formatted,
+  // otherwise directly style the classed element.
+  .content__text-button > span,
+  .content__text-button:not(:has(> span)) {
+    @include button-style();
+  }
+
+  // Animate separately to avoid resizing.
+  button,
+  .form-submit {
+    transition: transform 0.3s ease-in-out;
+
+    &:hover {
+      transform: scale(1.1);
+    }
+  }
+}

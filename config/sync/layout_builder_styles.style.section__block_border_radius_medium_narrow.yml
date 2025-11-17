@@ -1,0 +1,12 @@
+uuid: b7fb77c4-40de-4c30-96ec-3a75e92da4a7
+langcode: en
+status: true
+dependencies: {  }
+id: section__block_border_radius_medium_narrow
+label: Medium
+classes: section__block--border-radius-medium-narrow
+type: section
+group: section_border_radius_narrow
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 292

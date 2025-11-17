@@ -1,0 +1,10 @@
+uuid: 658dc99c-c6f5-4031-a69f-92f0d5d538bd
+langcode: en
+status: true
+dependencies: {  }
+id: block_width_narrow
+label: 'Width (mobile)'
+multiselect: single
+form_type: checkboxes
+required: false
+weight: 46

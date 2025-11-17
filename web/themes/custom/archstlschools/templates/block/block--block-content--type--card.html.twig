@@ -1,0 +1,21 @@
+{{ attach_library('archstlschools/card') }}
+
+{%
+  set classes = [
+    'block',
+    'block-card',
+    'block-' ~ configuration.provider|clean_class,
+    'block-' ~ plugin_id|clean_class,
+    'block-view-mode-' ~ content['#view_mode'],
+  ]
+%}
+<div{{ attributes.addClass(classes) }}>
+  {{ title_prefix }}
+  {% if label %}
+    <h2{{ title_attributes }}>{{ label }}</h2>
+  {% endif %}
+  {{ title_suffix }}
+  {% block content %}
+    {{ content }}
+  {% endblock %}
+</div>

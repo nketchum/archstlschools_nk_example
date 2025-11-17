@@ -1,0 +1,46 @@
+{#
+/**
+ * @file
+ * Custom theme implementation for a three-column layout with a header row.
+ *
+ * Available variables:
+ * - in_preview: Whether the plugin is being rendered in preview mode.
+ * - content: The content for this layout.
+ * - attributes: HTML attributes for the layout <div>.
+ *
+ * @ingroup themeable
+ */
+#}
+{% if content %}
+  <div{{ attributes.addClass(classes, 'layout', 'layout-rows', 'layout--twocol-header-section', 'layout--twocol-header-section--50-50') }}>
+
+    {% if content.header %}
+      <div class="layout__region--container layout__region--row layout__region--row-header">
+        <div {{ region_attributes.header.addClass('layout__region', 'layout__region--header') }}>
+          {{ content.header }}
+        </div>
+      </div>
+    {% endif %}
+
+    {% if content.first or content.second %}
+      <div class="layout__region--container layout__region--row layout__region--row-columns">
+    {% endif %}
+
+    {% if content.first %}
+      <div {{ region_attributes.first.addClass('layout__region', 'layout__region--first') }}>
+        {{ content.first }}
+      </div>
+    {% endif %}
+
+    {% if content.second %}
+      <div {{ region_attributes.second.addClass('layout__region', 'layout__region--second') }}>
+        {{ content.second }}
+      </div>
+    {% endif %}
+
+    {% if content.first or content.second %}
+      </div>
+    {% endif %}
+
+  </div>
+{% endif %}

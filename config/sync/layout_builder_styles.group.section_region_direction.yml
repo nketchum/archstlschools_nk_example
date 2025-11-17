@@ -1,0 +1,10 @@
+uuid: 80aa7049-8b9d-42af-a4cc-4a51e3a551f6
+langcode: en
+status: true
+dependencies: {  }
+id: section_region_direction
+label: 'Direction (regions, default)'
+multiselect: single
+form_type: checkboxes
+required: false
+weight: -17

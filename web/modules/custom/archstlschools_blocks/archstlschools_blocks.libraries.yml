@@ -1,0 +1,7 @@
+hero_banner_autoplay:
+  js:
+    js/hero-banner-autoplay.js: {}
+  dependencies:
+    - core/jquery
+    - core/drupal
+    - core/once

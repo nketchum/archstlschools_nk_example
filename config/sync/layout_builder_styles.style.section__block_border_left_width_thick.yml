@@ -1,0 +1,12 @@
+uuid: 91ecb140-a064-4997-99c8-b15deb76dffa
+langcode: en
+status: true
+dependencies: {  }
+id: section__block_border_left_width_thick
+label: Thick
+classes: section__block--border-left-width-thick
+type: section
+group: section_border_left_width
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 285

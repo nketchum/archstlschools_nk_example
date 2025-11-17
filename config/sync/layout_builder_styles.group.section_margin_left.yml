@@ -1,0 +1,10 @@
+uuid: c3cebd0a-af04-4486-90ca-108c4a50ef28
+langcode: en
+status: true
+dependencies: {  }
+id: section_margin_left
+label: 'Left margin (desktop)'
+multiselect: single
+form_type: checkboxes
+required: false
+weight: 11

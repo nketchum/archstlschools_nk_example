@@ -1,0 +1,10 @@
+uuid: 680a14bf-ded8-454d-aade-57fd0fb02f57
+langcode: en
+status: true
+dependencies: {  }
+id: section_border_radius
+label: 'Border radius (desktop)'
+multiselect: single
+form_type: checkboxes
+required: false
+weight: -25

@@ -1,0 +1,124 @@
+uuid: 2abb30f0-2dbb-4260-bdae-50d0e3068881
+langcode: en
+status: true
+dependencies:
+  config:
+    - filter.format.simple_html
+  module:
+    - ckeditor5
+format: simple_html
+editor: ckeditor5
+settings:
+  toolbar:
+    items:
+      - undo
+      - redo
+      - '|'
+      - style
+      - fontSize
+      - lineHeight
+      - bold
+      - italic
+      - superscript
+      - subscript
+      - specialCharacters
+      - '|'
+      - link
+      - fontColor
+      - fontBackgroundColor
+      - '|'
+      - alignment
+      - '|'
+      - removeFormat
+      - sourceEditing
+      - fullscreen
+  plugins:
+    ckeditor5_alignment:
+      enabled_alignments:
+        - center
+        - left
+        - right
+    ckeditor5_line_height_line_height:
+      line_height_options:
+        - '0'
+        - '0.25'
+        - '0.5'
+        - '0.75'
+        - '1'
+        - '1.25'
+        - '1.5'
+        - '1.75'
+        - '2'
+    ckeditor5_plugin_pack_font__font_color:
+      colors:
+        -
+          label: White
+          color: '#f9f9f9'
+          type:
+            font: font
+            background: background
+        -
+          label: Light
+          color: '#ebebeb'
+          type:
+            font: font
+            background: background
+        -
+          label: Gray
+          color: '#dddddd'
+          type:
+            font: font
+            background: background
+        -
+          label: Dark
+          color: '#666666'
+          type:
+            font: font
+            background: background
+        -
+          label: Black
+          color: '#101010'
+          type:
+            font: font
+            background: background
+        -
+          label: Blue
+          color: '#3173c3'
+          type:
+            font: font
+            background: background
+        -
+          label: Gold
+          color: '#f8d25d'
+          type:
+            font: font
+            background: background
+      use_default_colors: false
+      use_colorpicker: true
+      font_color_columns: 5
+      font_color_document_colors: 10
+      bg_color_columns: 5
+      bg_color_document_colors: 10
+    ckeditor5_plugin_pack_font__font_size:
+      options: |-
+        11
+        14
+        default
+        18
+        20
+        24
+        28
+        32
+        36
+    ckeditor5_sourceEditing:
+      allowed_tags: {  }
+    ckeditor5_style:
+      styles:
+        -
+          label: Button
+          element: '<a class="content__text-button">'
+    linkit_extension:
+      linkit_enabled: true
+      linkit_profile: default
+image_upload:
+  status: false

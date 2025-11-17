@@ -1,0 +1,10 @@
+uuid: cda83e98-5553-4a1e-a702-b928302349f0
+langcode: en
+status: true
+dependencies: {  }
+id: section_font_size_baseline
+label: 'Font size baseline (desktop)'
+multiselect: single
+form_type: checkboxes
+required: false
+weight: -5

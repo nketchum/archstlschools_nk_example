@@ -1,0 +1,12 @@
+uuid: 89540a1e-10ce-42cb-8883-74707e53f6ed
+langcode: en
+status: true
+dependencies: {  }
+id: section__block_wrap_reverse_narrow
+label: 'Wrap reverse'
+classes: section__block--wrap-reverse-narrow
+type: section
+group: section_wrap_narrow
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 478

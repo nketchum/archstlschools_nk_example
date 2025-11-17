@@ -1,0 +1,10 @@
+uuid: a7246d2c-ccfa-4c2a-a687-6fe1f606af08
+langcode: en
+status: true
+dependencies: {  }
+id: block_effect
+label: 'Effect (desktop)'
+multiselect: single
+form_type: checkboxes
+required: false
+weight: -11

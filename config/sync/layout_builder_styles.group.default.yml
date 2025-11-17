@@ -1,0 +1,10 @@
+uuid: fde51880-b15f-4f3b-bcd7-7a3797a38f55
+langcode: en
+status: true
+dependencies: {  }
+id: default
+label: Style
+multiselect: multiple
+form_type: checkboxes
+required: false
+weight: 53

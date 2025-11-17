@@ -1,0 +1,10 @@
+uuid: 2952fcbd-8749-4abe-bd4d-cb3fc3cf8221
+langcode: en
+status: true
+dependencies: {  }
+id: section_effect
+label: 'Effect (desktop)'
+multiselect: single
+form_type: checkboxes
+required: false
+weight: -9

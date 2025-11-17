@@ -1,0 +1,23 @@
+uuid: ed0eca72-8528-42dd-a981-7c424d4d3f32
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.fast_fact
+    - field.storage.block_content.field_secondary_metric_number
+id: block_content.fast_fact.field_secondary_metric_number
+field_name: field_secondary_metric_number
+entity_type: block_content
+bundle: fast_fact
+label: 'Start number'
+description: 'The starting number for rolling number animations, provided that a primary metric is present. Otherwise this field has no effect.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

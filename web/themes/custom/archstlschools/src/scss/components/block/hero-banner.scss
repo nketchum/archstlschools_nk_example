@@ -1,0 +1,205 @@
+@use '../../global/variables' as *;
+
+.block__hero-banner {
+  background-color: #000;
+  width: 100vw;
+  margin-left: calc(-50vw + 50%);
+  position: relative;
+
+  &::before {
+    background: linear-gradient( to bottom, rgba(0, 0, 0, 0.65) 0%, rgba(0, 0, 0, 0.45) 25%, rgba(0, 0, 0, 0.2) 60%, rgba(0, 0, 0, 0) 100% );
+    content: ' ';
+    height: 50%;
+    left: 0;
+    pointer-events: none;
+    position: absolute;
+    top: 0;
+    width: 100%;
+    z-index: 0;
+  }
+
+  .contextual {
+    top: 50%;
+    transform: translateY(-50%);
+  }
+}
+
+.hero-banner_container {
+  display: flex;
+  position: relative;
+  overflow: hidden;
+  max-height: min(100vh, 800px);
+
+  // Don't let content overlap with menu
+  // and other header elements.
+  @media (min-width: $desktop-min) {
+    min-height: 600px;
+  }
+
+  // Divs inside the banner need to
+  // fill the containing area.
+  @media (max-width: $mobile-max) {
+    display: flex;
+  }
+
+  .field--name-field-banner-content {
+    left: 50%;
+    max-width: 740px;
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%, -50%);
+
+    @media (max-width: $mobile-max) {
+      width: calc(100% - 30px);
+    }
+  }
+
+  /* Left mask of triangle */
+  .mask-left {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: white;
+
+    -webkit-clip-path: polygon(0 calc(100% - 30px), calc(50% - 30px) calc(100% - 30px), calc(50%) 100%, 0 100%);
+    clip-path: polygon(0 calc(100% - 30px), calc(50% - 30px) calc(100% - 30px), calc(50%) 100%, 0 100%);
+  }
+
+  /* Right mask of triangle */
+  .mask-right {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 100%;
+    height: 100%;
+    background: white;
+
+    -webkit-clip-path: polygon(calc(50% + 30px) calc(100% - 30px), 100% calc(100% - 30px), 100% 100%, calc(50%) 100%);
+    clip-path: polygon(calc(50% + 30px) calc(100% - 30px), 100% calc(100% - 30px), 100% 100%, calc(50%) 100%);
+  }
+
+  .field--name-field-video {
+    position: relative;
+    z-index: -1;
+
+    video {
+      width: 100%;
+    }
+
+    .media--type-banner-video {
+      margin: 0 auto;
+      max-width: 2000px;
+      position: relative;
+    }
+
+    // Left-right black gradient fade out
+    // for extra wide screens.
+    @media (min-width: 2000px) {
+      .media--type-banner-video::before,
+      .media--type-banner-video::after {
+        content: ' ';
+        display: block;
+        height: 100%;
+        position: absolute;
+        top: 0;
+        width: 15%;
+        z-index: 100;
+      }
+
+      .media--type-banner-video::before {
+        background: linear-gradient(90deg,rgb(0, 0, 0) 0%, rgba(0, 0, 0, 0) 100%);
+      }
+
+      .media--type-banner-video::after {
+        background: linear-gradient(-90deg, rgb(0, 1, 0) 0%, rgba(0, 0, 0, 0) 100%);
+        right: 0;
+      }
+    }
+  }
+
+  .field--name-field-video,
+  .media--type-banner-video,
+  .field--name-field-media-video-file-1 {
+    &, .field__item, video {
+      display: flex;
+      height: 100%;
+      width: 100%;
+    }
+  }
+
+  .field--name-field-image {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    z-index: -1;
+    width: 100%;
+
+    img {
+      height: 100%;
+      width: 100%;
+      object-fit: cover;
+    }
+  }
+
+  // Hide image field when video field exists
+  &:has(.field--name-field-video) {
+    .field--name-field-image {
+      display: none;
+    }
+  }
+}
+
+// Front only, where the bg color
+// beneath the banner is not a color
+// or gradient.
+body.full-width-bgcolor {
+  .hero-banner_container {
+    .mask-left, .mask-right {
+      display: none;
+    }
+  }
+}
+
+[class*="block__hero-banner--text-shadow"]:not([class$="none"]) {
+  .field--name-field-banner-content::before {
+    border-radius: 100%;
+    content: "";
+    filter: blur(3em);
+    inset: -0.1em;
+    position: absolute;
+    z-index: -1;
+  }
+}
+
+.block__hero-banner--text-shadow-light {
+  .field--name-field-banner-content::before {
+    background: rgba(0, 0, 0, 0.2);
+  }
+}
+
+.block__hero-banner--text-shadow-medium {
+  .field--name-field-banner-content::before {
+    background: rgba(0, 0, 0, 0.4);
+  }
+}
+
+.block__hero-banner--text-shadow-heavy {
+  .field--name-field-banner-content::before {
+    background: rgba(0, 0, 0, 0.6);
+  }
+}
+
+/**
+  * Apply fades at all widths because otherwise
+  * the block covers up the video on mobile
+  * due to lack of css transitions.
+  */
+@media (max-width: $mobile-max) {
+  .block__field--fade-in {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

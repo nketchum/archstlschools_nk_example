@@ -1,0 +1,10 @@
+uuid: 11475f6e-396e-4276-878f-167361c7b42c
+langcode: en
+status: true
+dependencies: {  }
+id: block_width
+label: 'Width (desktop)'
+multiselect: single
+form_type: checkboxes
+required: false
+weight: 45

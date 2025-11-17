@@ -1,0 +1,22 @@
+uuid: c147e3d6-5473-4d11-a719-cd87a67f12b4
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - archstlschools
+_core:
+  default_config_hash: aeqlWs7HwctZeZC7ADcbxfqehJzBRfZKmuZz3DsH3_4
+id: archstlschools_messages
+theme: archstlschools
+region: highlighted
+weight: 0
+provider: null
+plugin: system_messages_block
+settings:
+  id: system_messages_block
+  label: 'Status messages'
+  label_display: '0'
+  provider: system
+visibility: {  }

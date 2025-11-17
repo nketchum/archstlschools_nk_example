@@ -1,0 +1,12 @@
+uuid: 2ad8a4ab-e5d0-4363-96c3-6aa9717acf09
+langcode: en
+status: true
+dependencies: {  }
+id: section__block_border_radius_small
+label: Small
+classes: section__block--border-radius-small
+type: section
+group: section_border_radius
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 293

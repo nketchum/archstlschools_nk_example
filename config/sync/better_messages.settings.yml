@@ -1,0 +1,65 @@
+_core:
+  default_config_hash: Pw2ELXqyW0bEUY_MdnD9pok5eWjoA2FutauHW4wzHbQ
+position: center
+vertical: 0
+horizontal: 10
+fixed: 1
+width: 400px
+autoclose: 3
+opendelay: 0.5
+disable_autoclose: 1
+show_countdown: 0
+hover_autoclose: 1
+popin:
+  effect: fadeIn
+  duration: fast
+popout:
+  effect: fadeIn
+  duration: fast
+jquery_ui:
+  draggable: 0
+  resizable: 0
+visibility:
+  message_type:
+    id: message_type
+    negate: false
+    context_mapping:
+      better_messages: '@better_messages.context:better_messages'
+    message_types: {  }
+  response_status:
+    id: response_status
+    negate: false
+    status_codes: {  }
+  request_path:
+    id: request_path
+    negate: false
+    pages: ''
+  user_role:
+    id: user_role
+    negate: false
+    context_mapping:
+      user: '@user.current_user_context:current_user'
+    roles: {  }
+  webform:
+    id: webform
+    negate: false
+    context_mapping: {  }
+    webforms: {  }
+  'entity_bundle:node':
+    id: 'entity_bundle:node'
+    negate: false
+    context_mapping:
+      node: '@node.node_route_context:node'
+    bundles: {  }
+  'entity_bundle:taxonomy_term':
+    id: 'entity_bundle:taxonomy_term'
+    negate: false
+    context_mapping:
+      taxonomy_term: '@taxonomy_term.taxonomy_term_route_context:taxonomy_term'
+    bundles: {  }
+  'entity_bundle:webform_submission':
+    id: 'entity_bundle:webform_submission'
+    negate: false
+    context_mapping:
+      webform_submission: '@webform.webform_submission_route_context:webform_submission'
+    bundles: {  }

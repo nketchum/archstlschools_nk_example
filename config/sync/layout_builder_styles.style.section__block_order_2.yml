@@ -1,0 +1,12 @@
+uuid: 0b1567b6-705e-4343-9865-38f7d9175a89
+langcode: en
+status: true
+dependencies: {  }
+id: section__block_order_2
+label: '2'
+classes: section__block--order-2
+type: section
+group: section_order
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 399

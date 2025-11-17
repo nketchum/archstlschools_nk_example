@@ -1,0 +1,12 @@
+uuid: 24bf75b0-1e67-4934-aa82-680a3aa47848
+langcode: en
+status: true
+dependencies: {  }
+id: block__field_align_items_center
+label: Center
+classes: block__field--align-items-center
+type: component
+group: block_align_items
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 2

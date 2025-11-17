@@ -1,0 +1,12 @@
+uuid: ef5d56ee-eb4d-477a-bc6b-f27b93c3035a
+langcode: en
+status: true
+dependencies: {  }
+id: section__block_align_items_end
+label: End
+classes: section__block--align-items-end
+type: section
+group: section_align_items
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 247

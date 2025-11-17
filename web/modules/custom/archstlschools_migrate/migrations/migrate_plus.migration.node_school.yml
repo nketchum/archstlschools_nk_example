@@ -1,0 +1,93 @@
+id: node_school
+label: Import School nodes (title, body, address only)
+migration_group: schools
+migration_dependencies:
+  required:
+    - files_building_photo
+    - files_school_logo
+    - taxonomy_grades
+    - taxonomy_school_type
+
+source:
+  plugin: csv
+  path: modules/custom/archstlschools_migrate/data/schools.csv
+  header_row_count: 1
+  ids: [UUID]
+
+process:
+  type:
+    plugin: default_value
+    default_value: school
+
+  # TITLE
+  title: Name
+
+  # SIMPLE FIELDS
+  field_body/value: Body
+  field_body/format:
+    plugin: default_value
+    default_value: simple_html
+  field_geofield: "Geofield"
+  field_grades_display: "Grades_display"
+  field_telephone: "Phone_number"
+  field_administrator_email: "Principal_email"
+  field_administrator_name: "Principal_name"
+  field_administrator_title: "Principal_title"
+  field_website/uri: "Website"
+
+  # ADDRESS
+  field_address/address_line1: School_address_address_line_1
+  field_address/address_line2: School_address_address_line_2
+  field_address/locality: School_address_locality
+  field_address/postal_code: School_address_postal_code
+  field_address/country_code:
+      plugin: default_value
+      default_value: US
+  field_address/langcode:
+    plugin: default_value
+    default_value: en
+
+  # TAXONOMIES
+  field_grades:
+    - plugin: explode
+      source: Grades_taxonomy
+      delimiter: '|'
+    - plugin: migration_lookup
+      migration: taxonomy_grades
+      source_ids:
+        - name
+  field_school_type:
+    - plugin: explode
+      source: School_type_taxonomy
+      delimiter: '|'
+    - plugin: migration_lookup
+      migration: taxonomy_school_type
+      source_ids:
+        - name
+
+  field_building_photo/target_id:
+    - plugin: skip_on_empty
+      method: process
+      source: "Building_photo_internal_url"
+    - plugin: migration_lookup
+      migration: files_building_photo
+      source_ids:
+        - Building_photo_internal_url
+  field_building_photo/alt:
+    plugin: default_value
+    default_value: 'Exterior of the school'
+  field_school_logo/target_id:
+    - plugin: skip_on_empty
+      method: process
+      source: "School_logo_internal_url"
+    - plugin: migration_lookup
+      migration: files_school_logo
+      source_ids:
+        - School_logo_internal_url
+  field_school_logo/alt:
+    plugin: default_value
+    default_value: 'School logo'
+
+destination:
+  plugin: 'entity:node'
+  default_bundle: school

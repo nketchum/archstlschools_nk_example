@@ -1,0 +1,12 @@
+uuid: 222c8724-f7cf-4283-9ed5-24f0988b99d0
+langcode: en
+status: true
+dependencies: {  }
+id: block__field_padding_bottom_small
+label: Small
+classes: block__field--padding-bottom-small
+type: component
+group: block_padding_bottom
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 179

@@ -1,0 +1,674 @@
+<?php
+
+use Drupal\Core\Template\Attribute;
+use Drupal\node\NodeInterface;
+
+/**
+ * @file
+ * Theme functions and preprocessors for Archdiocese of St. Louis Schools theme.
+ *
+ * This file contains:
+ * - Body class additions for banner detection and view pages
+ * - Full-width background color support for node pages
+ * - Video poster thumbnail handling via static cache
+ * - Title field enhancements with website links
+ * - Template suggestions for views and blocks
+ * - Filter caption link extraction for flexible theming
+ */
+
+/**
+ * Implements hook_preprocess_HOOK() for html.html.twig.
+ *
+ * Adds contextual body classes to enable CSS targeting based on page content:
+ *
+ * 1. Banner detection classes:
+ *    - 'has-hero-banner': Added when hero banner block renders content
+ *    - 'has-page-banner': Added when page banner region contains images
+ *    These classes allow CSS to adjust layouts based on banner presence,
+ *    such as adjusting header positioning or page spacing.
+ *
+ * 2. Views page classes:
+ *    - 'page-view': Added on any Views page
+ *    - 'page-view--[view_id]': Specific view identifier (e.g., 'page-view--schools')
+ *    - 'page-view--[view_id]--[display_id]': Specific display (e.g., 'page-view--schools--map')
+ *    These enable view-specific styling without custom CSS per view.
+ *
+ * Banner detection approach:
+ * Hero banner: Checks if block exists and has rendered content (not empty)
+ * Page banner: Checks if region contains images after rendering (strips text)
+ *
+ * @param array $variables
+ *   Template variables for html.html.twig, passed by reference.
+ */
+function archstlschools_preprocess_html(array &$variables) {
+  // Add body class if a full width background is present.
+  $node = \Drupal::routeMatch()->getParameter('node');
+  if ($node instanceof NodeInterface) {
+    if ($node->hasField('field_full_width_bgcolor') && !$node->get('field_full_width_bgcolor')->isEmpty()) {
+      $variables['attributes']['class'][] = 'full-width-bgcolor';
+    }
+  }
+
+  // Add body class if hero banner is present.
+  if (!empty($variables['page']['banner']['archstlschools_herobanner'])) {
+    $block = $variables['page']['banner']['archstlschools_herobanner'];
+    $rendered = \Drupal::service('renderer')->renderRoot($block);
+
+    if (trim((string) $rendered) !== '') {
+      $variables['attributes']['class'][] = 'has-hero-banner';
+    }
+  }
+
+  if (!empty($variables['page']['banner'])) {
+    $region = $variables['page']['banner'];
+    $rendered = \Drupal::service('renderer')->renderRoot($region);
+
+    // Strip everything except images and check length
+    if (strlen(trim(strip_tags((string) $rendered, '<img>'))) > 0) {
+      $variables['attributes']['class'][] = 'has-page-banner';
+    }
+  }
+
+  // Check if we're on a Views page
+  $view = \Drupal::routeMatch()->getParameter('view_id');
+  if ($view) {
+    $variables['attributes']['class'][] = 'page-view';
+    $variables['attributes']['class'][] = 'page-view--' . $view;
+
+    // Optionally, also add the display ID
+    $display = \Drupal::routeMatch()->getParameter('display_id');
+    if ($display) {
+      $variables['attributes']['class'][] = 'page-view--' . $view . '--' . $display;
+    }
+  }
+
+    // Add class to body tag on user login page
+    if (\Drupal::routeMatch()->getRouteName() === 'user.login') {
+      $variables['attributes']['class'][] = 'page-user-login';
+    }
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for page.html.twig.
+ *
+ * Adds full-width background color classes to page wrapper based on node field.
+ *
+ * When nodes have field_full_width_bgcolor populated, the selected background
+ * class is added to the page wrapper, allowing for full-viewport-width colored
+ * backgrounds that extend beyond the content container. This is commonly used
+ * for:
+ * - Section differentiation (alternating backgrounds)
+ * - Brand color integration (school colors, event themes)
+ * - Visual hierarchy (highlighting important pages)
+ *
+ * The field should contain CSS class names that correspond to theme styles,
+ * such as 'bg-blue', 'bg-gold', etc.
+ *
+ * Ensures $variables['attributes'] is properly initialized as an Attribute
+ * object before adding classes, preventing errors if it doesn't exist or
+ * is in array format.
+ *
+ * @param array $variables
+ *   Template variables for page.html.twig, passed by reference.
+ */
+function archstlschools_preprocess_page(array &$variables): void {
+  if (!empty($variables['node']) && $variables['node'] instanceof \Drupal\node\NodeInterface) {
+    $node = $variables['node'];
+
+    // Ensure $variables['attributes'] is an Attribute object.
+    if (empty($variables['attributes']) || is_array($variables['attributes'])) {
+      $variables['attributes'] = new Attribute($variables['attributes'] ?? []);
+    }
+
+    // Add a full-width background if defined.
+    if ($node->hasField('field_full_width_bgcolor') && !$node->get('field_full_width_bgcolor')->isEmpty()) {
+      $background = $node->get('field_full_width_bgcolor')->value;
+
+      // Add multiple classes in one go.
+      $variables['attributes']->addClass([
+        $background,
+      ]);
+    }
+  }
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for block.
+ *
+ * Handles video poster thumbnails for video blocks by storing poster URLs
+ * in static cache for later retrieval.
+ *
+ * Problem being solved:
+ * Video blocks in Layout Builder follow a complex rendering path that makes
+ * it difficult to pass poster thumbnail data directly to video templates.
+ * By the time hook_preprocess_file_video() runs, context about the parent
+ * block is lost.
+ *
+ * Solution approach:
+ * 1. Detects video blocks with uploaded poster thumbnails (field_video_thumbnail)
+ * 2. Generates absolute URL for the poster image
+ * 3. Stores URL in static cache keyed by the video file entity ID
+ * 4. Later retrieved in hook_preprocess_file_video() to add poster attribute
+ *
+ * This allows content editors to upload custom poster images for video blocks
+ * instead of relying on auto-generated thumbnails or black screens.
+ *
+ * Cache key structure: $poster_cache[$file_id] = $poster_url
+ *
+ * @param array $variables
+ *   Template variables for block templates, passed by reference.
+ *
+ * @see archstlschools_preprocess_file_video()
+ */
+function archstlschools_preprocess_block(&$variables) {
+  // Video block posters, when an inline layout block, takes a
+  // very convoluted path through these hooks – we can't simply
+  // provides variables to twig templates via hook_preprocess_file_video.
+  if (isset($variables['elements']['content']['#block_content'])) {
+    $block = $variables['elements']['content']['#block_content'];
+
+    // See if a poster has been uploaded in a video block
+    // and sends that data into the preprocess function just mentioned.
+    if ($block->hasField('field_video') && !$block->get('field_video')->isEmpty()) {
+      if ($block->hasField('field_video_thumbnail') && !$block->get('field_video_thumbnail')->isEmpty()) {
+        $thumbnail = $block->get('field_video_thumbnail')->entity;
+        if ($thumbnail) {
+
+          $poster_url = \Drupal::service('file_url_generator')->generateAbsoluteString($thumbnail->getFileUri());
+
+          // Store in static cache keyed by file ID
+          $media = $block->get('field_video')->entity;
+          if ($media && $media->hasField('field_media_video_file')) {
+            $file = $media->get('field_media_video_file')->entity;
+
+            if ($file) {
+              $poster_cache = &drupal_static('archstlschools_video_posters', []);
+              $poster_cache[$file->id()] = $poster_url;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+/**
+ * Implements hook_preprocess_field().
+ *
+ * Exposes the field formatter name to field templates as a variable.
+ *
+ * Adds $variables['formatter'] containing the formatter machine name
+ * (e.g., 'city_state_address', 'directions_address') which can be used
+ * in field templates for conditional styling or markup adjustments.
+ *
+ * This enables templates to adapt their output based on how a field is
+ * formatted, such as adding specific wrapper classes or attributes for
+ * custom formatters.
+ *
+ * Example usage in Twig:
+ * {% if formatter == 'directions_address' %}
+ *   <div class="field--custom-formatter-directions-address">
+ * {% endif %}
+ *
+ * @param array $variables
+ *   Template variables for field templates, passed by reference.
+ */
+function archstlschools_preprocess_field(&$variables) {
+  // Add formatter to variables
+  if (isset($variables['element']['#formatter'])) {
+    $variables['formatter'] = $variables['element']['#formatter'];
+  }
+
+  // Get entity for following logic.
+  $entity = $variables['element']['#object'];
+
+  // Replace school page links with website if present.
+  if ($entity->getEntityTypeId() === 'node' && $entity->bundle() === 'event') {
+    $field_definition = $variables['element']['#items'];
+
+    foreach ($variables['items'] as $delta => $item) {
+      $referenced_entity = $field_definition->get($delta)->entity;
+      if (!$referenced_entity) {
+        continue;
+      }
+
+      // Check if the entity has the field_website field and it's not empty
+      if ($referenced_entity->hasField('field_website') && !$referenced_entity->get('field_website')->isEmpty()) {
+        $website_url = $referenced_entity->get('field_website')->first()->getUrl();
+
+        // Set the link to open in a new window
+        $website_url->setOption('attributes', ['target' => '_blank', 'rel' => 'noopener noreferrer']);
+
+        // Override the URL in the render array
+        if (isset($variables['items'][$delta]['content']['#url'])) {
+          $variables['items'][$delta]['content']['#url'] = $website_url;
+        }
+      }
+    }
+  }
+
+
+}
+
+/**
+ * Implements hook_preprocess_file_video().
+ *
+ * Applies custom poster thumbnails to video elements from static cache.
+ *
+ * Retrieves poster URLs stored by hook_preprocess_block() and makes them
+ * available to video templates. Implements a two-tier lookup strategy:
+ *
+ * 1. Static cache (fast): Check if poster was already stored during block
+ *    preprocessing. This is the common path for Layout Builder video blocks.
+ *
+ * 2. Database query (fallback): If cache miss, query to find the block
+ *    containing this video file and retrieve its poster. This handles edge
+ *    cases where preprocessing order differs.
+ *
+ * The poster_url variable can then be used in file--video.html.twig to add
+ * the poster attribute to <video> tags:
+ * <video poster="{{ poster_url }}">
+ *
+ * Without this, videos would display black frames or auto-generated thumbnails
+ * that may not represent the video content well.
+ *
+ * @param array $variables
+ *   Template variables for file_video templates, passed by reference.
+ *   Adds 'poster_url' variable if custom poster is found.
+ *
+ * @see archstlschools_preprocess_block()
+ */
+function archstlschools_preprocess_file_video(&$variables) {
+  // Check static cache first,
+  $poster_cache = &drupal_static('archstlschools_video_posters', []);
+  $poster_url = NULL;
+
+  foreach ($variables['files'] as $file) {
+    $file_entity = $file['file'];
+
+    // Now try static cache.
+    if (isset($poster_cache[$file_entity->id()])) {
+      $poster_url = $poster_cache[$file_entity->id()];
+      break;
+    }
+
+    // Fallback to query
+    $media_storage = \Drupal::entityTypeManager()->getStorage('media');
+    $media_ids = $media_storage->getQuery()
+      ->condition('field_media_video_file.target_id', $file_entity->id())
+      ->accessCheck(FALSE)
+      ->range(0, 1)
+      ->execute();
+
+    if ($media_ids) {
+      $media_id = reset($media_ids);
+      $block_storage = \Drupal::entityTypeManager()->getStorage('block_content');
+      $block_ids = $block_storage->getQuery()
+        ->condition('field_video.target_id', $media_id)
+        ->accessCheck(FALSE)
+        ->range(0, 1)
+        ->execute();
+
+      if ($block_ids) {
+        $block = $block_storage->load(reset($block_ids));
+
+        if ($block && !$block->get('field_video_thumbnail')->isEmpty()) {
+          $thumbnail = $block->get('field_video_thumbnail')->entity;
+
+          if ($thumbnail) {
+            $poster_url = \Drupal::service('file_url_generator')->generateAbsoluteString($thumbnail->getFileUri());
+            break;
+          }
+        }
+      }
+    }
+  }
+
+  $variables['poster_url'] = $poster_url;
+}
+
+/**
+ * Implements hook_preprocess_field__node__title().
+ *
+ * Enhances title field templates with additional node context and website links.
+ *
+ * Provides template variables for creating enhanced title displays, such as:
+ * - Linking titles to external websites (field_website)
+ * - Creating breadcrumb-like title treatments
+ * - Adding "Visit Website" buttons alongside titles
+ * - Custom title formatting with access to raw title text
+ *
+ * Variables added:
+ * - title_text: Raw title string (not linked by default)
+ * - website_url: External website URL if field_website is populated
+ * - node_url: Internal node canonical URL
+ *
+ * Safety check:
+ * Only processes nodes with valid IDs to prevent errors when layout modules
+ * like layout_library attempt to render title fields for unsaved nodes.
+ *
+ * Example Twig usage:
+ * {% if website_url %}
+ *   <a href="{{ website_url }}">{{ title_text }}</a>
+ * {% else %}
+ *   <a href="{{ node_url }}">{{ title_text }}</a>
+ * {% endif %}
+ *
+ * @param array $variables
+ *   Template variables for node title field templates, passed by reference.
+ */
+function archstlschools_preprocess_field__node__title(&$variables) {
+  // Get the node from the field's parent entity
+  if (isset($variables['element']['#object'])) {
+    $node = $variables['element']['#object'];
+
+    // Check if node is new/has no ID before trying to get URL
+    // otherwise certain layout modules like layout_library
+    // will throw errors when trying to pull the url.
+    if ($node->id()) {
+      // Pass the raw title value
+      $variables['title_text'] = $node->getTitle();
+
+      // Check if field_website exists and has a value
+      if ($node->hasField('field_website') && !$node->get('field_website')->isEmpty()) {
+        $variables['website_url'] = $node->get('field_website')->first()->getUrl()->toString();
+      }
+
+      // Pass the node URL as well
+      $variables['node_url'] = $node->toUrl()->toString();
+    }
+  }
+}
+
+/**
+ * Implements hook_preprocess_image_widget().
+ *
+ * Removes image preview markup for users without preview access permissions.
+ *
+ * Prevents rendering of empty preview containers in image upload forms when
+ * users lack permission to view image previews. This improves form UX by
+ * hiding non-functional preview elements.
+ *
+ * Without this preprocessing, users without preview permissions would see
+ * empty preview containers in the form, creating visual clutter and confusion.
+ *
+ * @param array $variables
+ *   Template variables for image widget templates, passed by reference.
+ *
+ * @todo Revisit in https://drupal.org/node/953034
+ * @todo Revisit in https://drupal.org/node/3114318
+ */
+function archstlschools_preprocess_image_widget(array &$variables): void {
+  $data = &$variables['data'];
+
+  // This prevents image widget templates from rendering preview container HTML
+  // to users that do not have permission to access these previews.
+  // @todo revisit in https://drupal.org/node/953034
+  // @todo revisit in https://drupal.org/node/3114318
+  if (isset($data['preview']['#access']) && $data['preview']['#access'] === FALSE) {
+    unset($data['preview']);
+  }
+}
+
+/*
+ * Adds view-specific template suggestions for views.
+ *
+ * Enables creation of custom templates for specific views without needing
+ * to use theme hook suggestions in a preprocess function. Suggestions are
+ * added in order of specificity:
+ *
+ * 1. views-view--[view_id].html.twig
+ *    Example: views-view--schools.html.twig
+ *    Applies to all displays of the schools view
+ *
+ * 2. views-view--[view_id]--[display_id].html.twig
+ *    Example: views-view--schools--map.html.twig
+ *    Applies only to the map display of the schools view
+ *
+ * This allows progressive refinement: create a generic template for the
+ * entire view, then override specific displays as needed.
+ *
+ * @param array $suggestions
+ *   An array of template suggestions, passed by reference.
+ * @param array $vars
+ *   An array of variables from the Views preprocessor.
+ */
+function archstlschools_theme_suggestions_views_view_alter(array &$suggestions, array $vars) {
+  $view = $vars['view'];
+  $machine_name = $view->id();
+  $display_id = $view->current_display;
+
+  // Generic by view ID.
+  $suggestions[] = 'views_view__' . $machine_name;
+  // Specific by view ID + display ID.
+  $suggestions[] = 'views_view__' . $machine_name . '__' . $display_id;
+}
+
+/**
+ * Implements hook_theme_suggestions_views_view_unformatted_alter().
+ *
+ * Adds view-specific template suggestions for unformatted views output.
+ *
+ * Works similarly to hook_theme_suggestions_views_view_alter() but targets
+ * the unformatted row style plugin template. Enables customization of how
+ * individual view rows are wrapped and styled.
+ *
+ * Suggestion hierarchy:
+ * 1. views-view-unformatted--[view_id].html.twig
+ *    Example: views-view-unformatted--schools.html.twig
+ *
+ * 2. views-view-unformatted--[view_id]--[display_id].html.twig
+ *    Example: views-view-unformatted--schools--list.html.twig
+ *
+ * Common use cases:
+ * - Custom row wrappers (cards, grids, list items)
+ * - View-specific row classes or attributes
+ * - Different row layouts per display
+ *
+ * @param array $suggestions
+ *   An array of template suggestions, passed by reference.
+ * @param array $vars
+ *   An array of variables from the Views preprocessor.
+ */
+function archstlschools_theme_suggestions_views_view_unformatted_alter(array &$suggestions, array $vars) {
+  $view = $vars['view'];
+  $machine_name = $view->id();
+  $display_id = $view->current_display;
+
+  $suggestions[] = 'views_view_unformatted__' . $machine_name;
+  $suggestions[] = 'views_view_unformatted__' . $machine_name . '__' . $display_id;
+}
+
+/**
+ * Implements hook_theme_suggestions_block_alter().
+ *
+ * Adds template suggestions for blocks based on bundle and field block types.
+ *
+ * Provides two types of enhanced template suggestions:
+ *
+ * 1. Content block bundle suggestions:
+ *    Suggestion: block--bundle--[bundle].html.twig
+ *    Example: block--bundle--hero-banner.html.twig
+ *
+ *    Works for both inline Layout Builder blocks and reusable blocks,
+ *    ensuring consistent theming regardless of how blocks are placed.
+ *    Enables bundle-specific templates (card blocks, video blocks, etc.)
+ *
+ * 2. Field block suggestions:
+ *    Targets Layout Builder field blocks (exposing node fields as blocks).
+ *
+ *    For node title fields specifically:
+ *    - block--field-block--node--[bundle]--title.html.twig
+ *      Example: block--field-block--node--school--title.html.twig
+ *      Bundle-specific title block template
+ *
+ *    - block--field-block--node--title.html.twig
+ *      Generic title block template for all node types
+ *
+ * Field block plugin ID format: field_block:node:page:title
+ * Parses as: [plugin, entity_type, bundle, field_name]
+ *
+ * @param array $suggestions
+ *   An array of template suggestions, passed by reference.
+ * @param array $vars
+ *   An array of variables from the block preprocessor.
+ */
+function archstlschools_theme_suggestions_block_alter(array &$suggestions, array $vars) {
+  // Only for layout builder compatible field blocks.
+  if (isset($vars['elements']['content']['#block_content'])) {
+    $block_content = $vars['elements']['content']['#block_content'];
+    $bundle = $block_content->bundle();
+
+    // Add consistent suggestion for both inline and reusable blocks
+    $suggestions[] = 'block__bundle__' . $bundle;
+  }
+
+  if (!empty($vars['elements']['#base_plugin_id']) && $vars['elements']['#base_plugin_id'] === 'field_block') {
+    // Full plugin id looks like: 'field_block:node:page:title'.
+    $plugin_id = $vars['elements']['#plugin_id'] ?? '';
+    $parts = explode(':', $plugin_id);
+
+    // Expecting [field_block, entity_type, bundle, field_name].
+    if (count($parts) === 4) {
+      [, $entity_type, $bundle, $field_name] = $parts;
+
+      if ($entity_type === 'node' && $field_name === 'title') {
+        // Bundle-specific first.
+        $suggestions[] = 'block__field_block__node__' . $bundle . '__' . $field_name;
+        // Generic after.
+        // Results in twig file: block--field-block--node--title.html.twig
+        $suggestions[] = 'block__field_block__node__' . $field_name;
+      }
+    }
+  }
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for filter-caption.html.twig.
+ *
+ * Extracts links from caption markup for flexible template rendering.
+ *
+ * Problem being solved:
+ * When images in WYSIWYG are wrapped in links and given captions via the
+ * caption filter, the default rendering includes the link markup mixed with
+ * the caption text. This makes it difficult to style the linked image
+ * separately from the caption text.
+ *
+ * Solution:
+ * 1. Detects if caption contains a link
+ * 2. Extracts link URL and attributes
+ * 3. Provides them as separate variables to the template
+ * 4. Strips link tags from the node markup so image/media renders without link wrapper
+ *
+ * This allows templates to:
+ * - Render linked images with custom styling
+ * - Add "View full size" or "Download" links below captions
+ * - Create lightbox triggers from caption data
+ * - Apply different link styles than default inline links
+ *
+ * Template variables added:
+ * - link.url: The href value
+ * - link.attributes: Full attribute string (class, target, etc.)
+ * - node: Image/media markup with link tags removed
+ *
+ * @param array $variables
+ *   Template variables for filter-caption.html.twig, passed by reference.
+ */
+function archstlschools_preprocess_filter_caption(array &$variables) {
+  // $variables['node'] is a FilteredMarkup object, not an array.
+  $node_markup = (string) $variables['node'];
+
+  if (strpos($node_markup, '<a ') !== FALSE) {
+    // Grab href (and optionally other attributes).
+    if (preg_match('/<a\s+([^>]+)>/i', $node_markup, $matches)) {
+      $attr_string = $matches[1];
+      $href = '';
+
+      if (preg_match('/href="([^"]+)"/i', $attr_string, $href_match)) {
+        $href = $href_match[1];
+      }
+
+      $variables['link'] = [
+        'url' => $href,
+        'attributes' => new \Drupal\Core\Template\Attribute($attr_string),
+      ];
+    }
+
+    // Strip <a> tags out of node markup so {{ node }} is just the media.
+    $variables['node'] = new \Drupal\filter\Render\FilteredMarkup(
+      preg_replace('#</?a[^>]*>#i', '', $node_markup)
+    );
+  }
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for item_list__search_results.
+ */
+function archstlschools_preprocess_item_list__search_results(&$variables) {
+  // Attach library for search results styling/behavior.
+  $variables['#attached']['library'][] = 'archstlschools/search';
+
+  // Your existing classes
+  $variables['attributes']['class'][] = 'search-results';
+  if (!empty($variables['context']['plugin'])) {
+    $variables['attributes']['class'][] = $variables['context']['plugin'] . '-results';
+  }
+}
+
+/**
+ * Implements hook_preprocess_field() for field--block-content--field-images--image-gallery.
+ *
+ * Provides separate render arrays for gallery images and thumbnails.
+ *
+ * Problem being solved:
+ * The image gallery block needs to render the same images twice:
+ * - Once as large images in the main gallery slideshow
+ * - Once as thumbnails in the thumbnail navigation
+ *
+ * Solution:
+ * Creates two render arrays for each item with:
+ * - Different image styles ('large' vs 'thumbnail')
+ * - Different CSS classes on the <img> tags
+ *
+ * This allows the template to access both versions without preprocessing
+ * affecting all images globally.
+ *
+ * @param array $variables
+ *   Template variables for field templates, passed by reference.
+ */
+function archstlschools_preprocess_field__block_content__field_images__image_gallery(&$variables) {
+  // Attach the image gallery library
+  // $variables['#attached']['library'][] = 'archstlschools/image-gallery';
+
+  $index = 1;
+  foreach ($variables['items'] as &$item) {
+    if (isset($item['content']['#item_attributes'])) {
+      // Clone the original content for both versions
+      $gallery_content = $item['content'];
+      $thumbnail_content = $item['content'];
+
+      // Get alt text from image field item
+      if (isset($item['content']['#item'])) {
+        $image_item = $item['content']['#item'];
+        $alt_text = $image_item->alt;
+
+        if ($alt_text) {
+          $gallery_content['#item_attributes']['alt'] = $alt_text;
+          $thumbnail_content['#item_attributes']['alt'] = $alt_text;
+        }
+      }
+
+      // Apply square image style to thumbnails only
+      $thumbnail_content['#image_style'] = 'square_auto';
+
+      // Add classes to the <img> tag for thumbnails
+      $thumbnail_content['#item_attributes']['class'][] = 'demo';
+      $thumbnail_content['#item_attributes']['class'][] = 'cursor';
+
+      // Make both versions available to the template
+      $item['gallery_image'] = $gallery_content;
+      $item['thumbnail_image'] = $thumbnail_content;
+    }
+    $index++;
+  }
+}

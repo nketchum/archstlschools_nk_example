@@ -1,0 +1,12 @@
+uuid: 856a162b-6577-4ac6-87e3-7456eda733c6
+langcode: en
+status: true
+dependencies: {  }
+label: 'Landscape (2:1)'
+id: landscape_wide
+description: ''
+aspect_ratio: '2:1'
+soft_limit_width: 800
+soft_limit_height: null
+hard_limit_width: null
+hard_limit_height: null

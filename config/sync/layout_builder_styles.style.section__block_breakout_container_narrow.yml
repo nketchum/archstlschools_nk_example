@@ -1,0 +1,17 @@
+uuid: c7dec8ed-afae-4fcb-8c64-1e0303b85a05
+langcode: en
+status: true
+dependencies: {  }
+id: section__block_breakout_container_narrow
+label: 'Section only'
+classes: section__block--breakout-container-narrow
+type: section
+group: section_breakout_narrow
+block_restrictions: {  }
+layout_restrictions:
+  - layout_onecol
+  - twocol_header_section_50_50
+  - threecol_header_section_33_33_33
+  - three_col_center_split
+  - two_col_center_split
+weight: 310

@@ -1,0 +1,24 @@
+uuid: 040888b0-56e7-40be-82ad-7cf4fddcf934
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.fast_fact
+    - field.storage.block_content.field_fast_fact_suffix
+    - filter.format.simple_html
+  module:
+    - text
+id: block_content.fast_fact.field_fast_fact_suffix
+field_name: field_fast_fact_suffix
+entity_type: block_content
+bundle: fast_fact
+label: Suffix
+description: 'Symbol, word, or other item that appears to the right of the metric.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats:
+    - simple_html
+field_type: text_long

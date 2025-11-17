@@ -1,0 +1,193 @@
+{
+    "name": "drupal-composer/drupal-project",
+    "description": "Project template for Drupal 8 projects with composer",
+    "type": "project",
+    "license": "GPL-2.0-or-later",
+    "authors": [
+        {
+            "name": "",
+            "role": ""
+        }
+    ],
+    "repositories": [
+        {
+            "type": "composer",
+            "url": "https://packages.drupal.org/8"
+        }
+    ],
+    "require": {
+        "bgrins/spectrum": "^1.8",
+        "composer/installers": "^1.9",
+        "cweagans/composer-patches": "^1.7",
+        "davatron5000/fitvids": "^1.2",
+        "drupal/address": "^2.0",
+        "drupal/admin_theme": "^1.1",
+        "drupal/admin_toolbar": "^3.6",
+        "drupal/allowed_formats": "^3.0",
+        "drupal/asset_injector": "^2.21",
+        "drupal/better_exposed_filters": "^7.0",
+        "drupal/better_messages": "^2.0",
+        "drupal/block_class": "^4.0",
+        "drupal/captcha": "^2.0",
+        "drupal/ckeditor5_line_height": "^1.2",
+        "drupal/ckeditor5_plugin_pack": "^1.4",
+        "drupal/ckeditor_accordion": "^2.3",
+        "drupal/config_split": "^2.0",
+        "drupal/core-composer-scaffold": "11.2.8",
+        "drupal/core-project-message": "11.2.8",
+        "drupal/core-recommended": "11.2.8",
+        "drupal/devel": "^5.4",
+        "drupal/duplicate_node": "^2.0",
+        "drupal/entity_browser": "^2.15",
+        "drupal/feeds": "^3.0",
+        "drupal/field_label": "^1.5",
+        "drupal/flat_taxonomy": "^2.0",
+        "drupal/geocoder": "^4.30",
+        "drupal/geofield": "^1.65",
+        "drupal/gin": "^5.0",
+        "drupal/google_tag": "^2.0",
+        "drupal/gtranslate": "^3.0",
+        "drupal/hide_revision_field": "^2.5",
+        "drupal/honeypot": "^2.2",
+        "drupal/image_widget_crop": "3.0.x-dev",
+        "drupal/inline_entity_form": "^3.0@RC",
+        "drupal/layout_builder_iframe_modal": "^1.3",
+        "drupal/layout_builder_operation_link": "^2.2",
+        "drupal/layout_builder_reorder": "^2.0",
+        "drupal/layout_builder_restrictions": "^3.0",
+        "drupal/layout_builder_save_and_edit": "^1.1",
+        "drupal/layout_builder_styles": "^2.1",
+        "drupal/layout_custom_section_classes": "^2.0",
+        "drupal/layoutbuilder_search_api": "^1.0",
+        "drupal/leaflet": "^10.3",
+        "drupal/linkit": "^7.0",
+        "drupal/media_library_theme_reset": "^2.0@beta",
+        "drupal/menu_admin_per_menu": "^1.7",
+        "drupal/menu_item_extras": "^3.1",
+        "drupal/menu_link_attributes": "^1.5",
+        "drupal/metatag": "^2.1",
+        "drupal/metatag_facebook": "^2.2",
+        "drupal/migrate_plus": "^6.0",
+        "drupal/migrate_source_csv": "^3.7",
+        "drupal/migrate_tools": "^6.1",
+        "drupal/optional_end_date": "^2.0.x-dev",
+        "drupal/pathauto": "^1.13",
+        "drupal/protected_nodes": "^2.0",
+        "drupal/recaptcha": "^3.4",
+        "drupal/search_api": "^1.39",
+        "drupal/section_library": "^2.0",
+        "drupal/simple_sitemap": "^4.2",
+        "drupal/smart_date": "^4.2",
+        "drupal/stage_file_proxy": "^3.1",
+        "drupal/sticky_local_tasks": "^2.0",
+        "drupal/structure_sync": "^2.0",
+        "drupal/tour": "^2.0",
+        "drupal/twig_tweak": "^3.4",
+        "drupal/userprotect": "^1.3",
+        "drupal/views_infinite_scroll": "^2.0",
+        "drupal/webform": "^6.3@beta",
+        "drush/drush": "^13",
+        "faithcatholic/custom_admin_toolbar": "^2.0.2",
+        "geocoder-php/openrouteservice-provider": "^1.4",
+        "guzzlehttp/guzzle": "^7.9",
+        "mglaman/composer-drupal-lenient": "^1.0",
+        "platformsh/config-reader": "^3.0",
+        "recurser/jquery-simple-color": "^1.2",
+        "vlucas/phpdotenv": "^2.4",
+        "webflo/drupal-finder": "^1.0.0",
+        "webmozart/path-util": "^2.3",
+        "wikimedia/composer-merge-plugin": "^2.0"
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "composer/installers": true,
+            "cweagans/composer-patches": true,
+            "drupal/core-composer-scaffold": true,
+            "drupal/core-project-message": true,
+            "mglaman/composer-drupal-lenient": true,
+            "php-http/discovery": true,
+            "wikimedia/composer-merge-plugin": true
+        }
+    },
+    "autoload": {
+        "classmap": [
+            "scripts/composer/ScriptHandler.php",
+            "scripts/composer/genesis-subtheme.php"
+        ],
+        "files": ["load.environment.php"]
+    },
+    "scripts": {
+        "pre-install-cmd": [
+            "DrupalProject\\composer\\ScriptHandler::checkComposerVersion"
+        ],
+        "pre-update-cmd": [
+            "DrupalProject\\composer\\ScriptHandler::checkComposerVersion"
+        ],
+        "post-install-cmd": [
+            "DrupalProject\\composer\\ScriptHandler::createRequiredFiles"
+        ],
+        "post-update-cmd": [
+            "DrupalProject\\composer\\ScriptHandler::createRequiredFiles"
+        ]
+    },
+    "extra": {
+        "composer-exit-on-patch-failure": true,
+        "patchLevel": {
+            "drupal/core": "-p2"
+        },
+        "installer-paths": {
+            "web/core": ["type:drupal-core"],
+            "web/libraries/{$name}": ["type:drupal-library"],
+            "web/modules/contrib/{$name}": ["type:drupal-module"],
+            "web/profiles/contrib/{$name}": ["type:drupal-profile"],
+            "web/themes/contrib/{$name}": ["type:drupal-theme"],
+            "drush/Commands/{$name}": ["type:drupal-drush"]
+        },
+        "drupal-scaffold": {
+            "locations": {
+                "web-root": "web/"
+            }
+        },
+        "merge-plugin": {
+            "include": [
+                "web/modules/contrib/webform/composer.libraries.json"
+            ]
+        },
+        "patches": {
+            "drupal/core": {
+                "Fix Log error + visual warning for missing or broken block": "patches/drupal-core--2025-07-09--3049332--mr-12460.patch"
+            },
+            "drupal/duplicate_node": {
+                "Automated Drupal 11 compatibility fixes for duplicate_node": "patches/duplicate_node.2.0.x-dev.rector.patch",
+                "Config form compatibility with drupal 11": "patches/duplicate_node_config_form_11.patch"
+            },
+            "drupal/geofield": {
+                "ArchStlSchools custom patch to fix Drupal not defined js error on geolocation search": "patches/archstlschools-geofield-js.patch"
+            },
+            "drupal/gtranslate": {
+                "#3375925-11: Errors after upgrading to 3.0.1 from 1.14 or 1.15": "https://www.drupal.org/files/issues/2023-08-31/gtranslate-3375925-update-default-config-11.diff"
+            },
+            "drupal/devel_entity_updates": {
+                "Drupal 11 compatibility fixes for devel_entity_updates": "patches/devel_entity_updates-3454902-4.patch"
+            },
+            "drupal/entity_browser": {
+                "Entity Browser used in a entity referenced field of a layout builder custom block is not working": "patches/3104901-31_0.patch"
+            },
+            "drupal/image_widget_crop": {
+                "Use up-to-date Cropper library and without jQuery dependency": "patches/image_widget_crop_3093928-43.patch"
+            },
+            "drupal/paragraphs_viewmode":{
+                "entityViewModeAlter throws an exception in php 8.2": "https://www.drupal.org/files/issues/2024-01-03/paragraphs_viewmode-remove-context-parameter-3345123-8_0.patch"
+            },
+            "drupal/we_megamenu": {
+                "Automated Drupal 11 compatibility fixes for we_megamenu": "patches/d11-compatibility-fixes-3435602-6.patch"
+            }
+        },
+        "drupal-lenient": {
+            "allowed-list": ["drupal/we_megamenu", "drupal/devel_entity_updates", "drupal/duplicate_node"]
+        }
+    }
+}

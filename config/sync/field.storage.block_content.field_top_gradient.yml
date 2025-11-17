@@ -1,0 +1,33 @@
+uuid: 695ebe50-6652-4470-a6a7-77b9aff98f15
+langcode: en
+status: true
+dependencies:
+  module:
+    - block_content
+    - options
+id: block_content.field_top_gradient
+field_name: field_top_gradient
+entity_type: block_content
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: very_dark
+      label: Black
+    -
+      value: dark
+      label: 'Dark gray'
+    -
+      value: light
+      label: 'Light gray'
+    -
+      value: very_light
+      label: White
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

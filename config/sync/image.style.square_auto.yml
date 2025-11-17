@@ -1,0 +1,15 @@
+uuid: e48efa37-6b5d-4b81-80c3-0ce2ee93e9b6
+langcode: en
+status: true
+dependencies: {  }
+name: square_auto
+label: 'Square (auto)'
+effects:
+  8da77db8-320e-44a4-acce-7dc10cd04e0f:
+    uuid: 8da77db8-320e-44a4-acce-7dc10cd04e0f
+    id: image_scale_and_crop
+    weight: 1
+    data:
+      width: 1600
+      height: 1600
+      anchor: center-center

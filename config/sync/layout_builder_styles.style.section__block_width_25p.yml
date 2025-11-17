@@ -1,0 +1,12 @@
+uuid: eb1ae712-9de2-4ed0-b443-e78c0074993c
+langcode: en
+status: true
+dependencies: {  }
+id: section__block_width_25p
+label: 25%
+classes: section__block--width-25p
+type: section
+group: section_width
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 455

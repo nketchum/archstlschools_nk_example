@@ -1,0 +1,170 @@
+uuid: 9d30e3d7-07ab-48cf-8ffc-06118764daeb
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.card
+    - block_content.type.fast_fact
+    - block_content.type.formatted_text
+    - block_content.type.full_html
+    - block_content.type.hero_banner
+    - block_content.type.image
+    - block_content.type.page_banner
+    - block_content.type.page_header
+    - block_content.type.video
+    - core.entity_view_display.node.page.full
+    - entity_browser.browser.banner_images
+    - entity_browser.browser.images
+    - filter.format.basic_html
+    - filter.format.full_html
+    - filter.format.simple_html
+    - node.type.event
+    - node.type.page
+    - node.type.post
+    - node.type.school
+    - taxonomy.vocabulary.grades
+    - taxonomy.vocabulary.school_type
+  module:
+    - block_content
+    - captcha
+    - contextual
+    - duplicate_node
+    - entity_browser
+    - field_ui
+    - file
+    - filter
+    - honeypot
+    - layout_builder
+    - media
+    - menu_admin_per_menu
+    - menu_link_attributes
+    - node
+    - path
+    - section_library
+    - system
+    - taxonomy
+    - toolbar
+    - tour
+    - webform
+id: editor
+label: Editor
+weight: 2
+is_admin: false
+permissions:
+  - 'access administration pages'
+  - 'access any webform configuration'
+  - 'access banner_images entity browser pages'
+  - 'access block library'
+  - 'access content overview'
+  - 'access contextual links'
+  - 'access files overview'
+  - 'access images entity browser pages'
+  - 'access media overview'
+  - 'access site in maintenance mode'
+  - 'access taxonomy overview'
+  - 'access toolbar'
+  - 'access tour'
+  - 'access user profiles'
+  - 'access webform overview'
+  - 'administer footer menu items'
+  - 'administer main menu items'
+  - 'administer node display'
+  - 'administer nodes'
+  - 'administer top-menu menu items'
+  - 'administer users'
+  - 'administer webform submission'
+  - 'bypass honeypot protection'
+  - 'change own username'
+  - 'configure all page node layout overrides'
+  - 'create and edit custom blocks'
+  - 'create card block content'
+  - 'create event content'
+  - 'create fast_fact block content'
+  - 'create formatted_text block content'
+  - 'create full_html block content'
+  - 'create hero_banner block content'
+  - 'create image block content'
+  - 'create media'
+  - 'create page content'
+  - 'create page_banner block content'
+  - 'create post content'
+  - 'create school content'
+  - 'create terms in grades'
+  - 'create terms in school_type'
+  - 'create url aliases'
+  - 'create video block content'
+  - 'create webform'
+  - 'delete any card block content'
+  - 'delete any card block content revisions'
+  - 'delete any event content'
+  - 'delete any fast_fact block content'
+  - 'delete any fast_fact block content revisions'
+  - 'delete any formatted_text block content'
+  - 'delete any formatted_text block content revisions'
+  - 'delete any full_html block content'
+  - 'delete any full_html block content revisions'
+  - 'delete any hero_banner block content'
+  - 'delete any hero_banner block content revisions'
+  - 'delete any image block content'
+  - 'delete any image block content revisions'
+  - 'delete any media'
+  - 'delete any page content'
+  - 'delete any page_banner block content'
+  - 'delete any page_banner block content revisions'
+  - 'delete any post content'
+  - 'delete any school content'
+  - 'delete any video block content'
+  - 'delete any video block content revisions'
+  - 'delete any webform'
+  - 'delete any webform submission'
+  - 'delete own files'
+  - 'delete terms in grades'
+  - 'delete terms in school_type'
+  - 'duplicate page content'
+  - 'edit any card block content'
+  - 'edit any event content'
+  - 'edit any fast_fact block content'
+  - 'edit any formatted_text block content'
+  - 'edit any full_html block content'
+  - 'edit any hero_banner block content'
+  - 'edit any image block content'
+  - 'edit any page content'
+  - 'edit any page_banner block content'
+  - 'edit any page_header block content'
+  - 'edit any post content'
+  - 'edit any school content'
+  - 'edit any video block content'
+  - 'edit any webform'
+  - 'edit any webform submission'
+  - 'edit terms in grades'
+  - 'edit terms in school_type'
+  - 'edit webform assets'
+  - 'import template from section library'
+  - 'revert any card block content revisions'
+  - 'revert any fast_fact block content revisions'
+  - 'revert any formatted_text block content revisions'
+  - 'revert any full_html block content revisions'
+  - 'revert any hero_banner block content revisions'
+  - 'revert any image block content revisions'
+  - 'revert any page_banner block content revisions'
+  - 'revert any video block content revisions'
+  - 'skip CAPTCHA'
+  - 'update any media'
+  - 'use menu link attributes'
+  - 'use text format basic_html'
+  - 'use text format full_html'
+  - 'use text format simple_html'
+  - 'view any card block content history'
+  - 'view any fast_fact block content history'
+  - 'view any formatted_text block content history'
+  - 'view any full_html block content history'
+  - 'view any hero_banner block content history'
+  - 'view any image block content history'
+  - 'view any page_banner block content history'
+  - 'view any video block content history'
+  - 'view any webform submission'
+  - 'view own unpublished content'
+  - 'view own unpublished media'
+  - 'view section library templates'
+  - 'view the administration theme'
+  - 'view user email addresses'

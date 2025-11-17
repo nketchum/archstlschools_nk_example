@@ -1,0 +1,19 @@
+uuid: b0e8a16b-4f04-404c-ad15-4425d01e7a0c
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.card
+    - field.storage.block_content.field_title
+id: block_content.card.field_title
+field_name: field_title
+entity_type: block_content
+bundle: card
+label: Title
+description: 'Appears as a large heading text below the image, if present.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

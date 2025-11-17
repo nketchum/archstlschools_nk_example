@@ -1,0 +1,12 @@
+uuid: bc77f66b-313a-474b-b475-ec52da00acde
+langcode: en
+status: true
+dependencies: {  }
+id: section__region_justify_content_space_between
+label: 'Space between'
+classes: section__region--justify-content-space-between
+type: section
+group: section_region_justify_content
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 512

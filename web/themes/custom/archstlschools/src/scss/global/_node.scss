@@ -1,0 +1,26 @@
+@use 'variables' as *;
+
+.node--view-mode-teaser {
+  .layout-title {
+    font-size: em($font-size-huge);
+  }
+
+  .links.inline {
+    a {
+      @include button-style();
+      background: $very-dark;
+      color: $very-light !important;
+
+      &::after {
+        content: "\2192"; /* right arrow */
+        margin-left: 5px;
+      }
+    }
+  }
+}
+
+.node--view-mode-mini-teaser {
+  .layout-title {
+    font-size: em($font-size-very-large);
+  }
+}

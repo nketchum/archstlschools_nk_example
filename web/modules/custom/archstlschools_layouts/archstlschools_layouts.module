@@ -1,0 +1,64 @@
+<?php
+
+/**
+ * @file
+ * Provides Layout Builder enhancements for Archdiocese of St. Louis Schools.
+ *
+ * This module handles:
+ * - Automatic CSS class generation from block field values
+ * - Background color field integration for card blocks
+ * - Support for both standard and inline Layout Builder blocks
+ */
+
+/**
+ * Implements hook_preprocess_block().
+ *
+ * Adds dynamic CSS classes to blocks based on field values, enabling
+ * content editors to control block styling without custom code.
+ *
+ * Currently handles:
+ * - Card blocks: Converts 'field_bgcolor' value to CSS class for theming
+ *
+ * Supports both standard Drupal content blocks and inline blocks created
+ * within Layout Builder.
+ *
+ * Example: If field_bgcolor contains "blue-light", adds class
+ * "block__content--bgcolor-blue-light" to the block wrapper.
+ *
+ * @param array $variables
+ *   Template variables for the block, passed by reference.
+ *   Modified to include additional CSS classes based on field values.
+ *
+ * @see template_preprocess_block()
+ */
+function archstlschools_layouts_preprocess_block(&$variables) {
+  // Check if this is a Layout Builder field block for a custom block.
+  // We need to grab both "normal" drupal content blocks as well as
+  // inline blocks created in the layout builder.
+  if (isset($variables['elements']['#base_plugin_id']) &&
+      ($variables['elements']['#base_plugin_id'] === 'block_content' || $variables['elements']['#base_plugin_id'] === 'inline_block')) {
+
+    // Get the block content entity if it exists
+    $block_content = NULL;
+
+    // Try to get the block content from the render array
+    if (isset($variables['elements']['content']['#block_content'])) {
+      $block_content = $variables['elements']['content']['#block_content'];
+    }
+
+    // Check if this is a 'card' or 'page_banner' block type with the field we want
+    if ($block_content &&
+        $block_content->getEntityTypeId() === 'block_content' &&
+        $block_content->bundle() === 'card' &&
+        $block_content->hasField('field_bgcolor') &&
+        !$block_content->get('field_bgcolor')->isEmpty()) {
+
+      // Get the field value
+      $bgcolor_value = $block_content->get('field_bgcolor')->value;
+
+      // Add it as a CSS class (sanitize the value first)
+      $safe_class = preg_replace('/[^a-zA-Z0-9_-]/', '-', $bgcolor_value);
+      $variables['attributes']['class'][] = 'block__content--bgcolor-' . $safe_class;
+    }
+  }
+}

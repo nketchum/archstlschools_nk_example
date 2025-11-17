@@ -1,0 +1,141 @@
+<?php
+
+use Drupal\node\Entity\Node;
+use Drupal\Core\Form\FormStateInterface;
+
+/**
+ * @file
+ * Provides navigation enhancements for Archdiocese of St. Louis Schools.
+ *
+ * This module handles:
+ * - Active menu trail preservation for filtered views with query strings
+ * - Automatic menu item activation based on content type context
+ * - Menu link form customizations
+ */
+
+/**
+ * Implements hook_theme_suggestions_HOOK() for menu templates.
+ *
+ * Adds menu-specific theme suggestions based on menu machine name.
+ */
+function archstlschools_nav_theme_suggestions_menu(array $variables) {
+  $suggestions = [];
+
+  if (!empty($variables['menu_name'])) {
+    $suggestions[] = 'menu__' . $variables['menu_name'];
+  }
+
+  return $suggestions;
+}
+
+/**
+ * Implements hook_preprocess_menu().
+ *
+ * Handles two primary navigation enhancements:
+ * 1. Preserves active menu trail for filtered views with query strings
+ *    (specifically for find-a-school menu with schools list/map views)
+ * 2. Sets appropriate menu items as active based on viewed content type
+ *    (schools, stories, and events)
+ *
+ * @see active_menu_fix_set_menu_active()
+ */
+function archstlschools_nav_preprocess_menu(&$variables) {
+  $menus = [];
+  $menus[] = 'find-a-school';
+
+  foreach($menus as $menu) {
+    if ($variables['menu_name'] == $menu) {
+      $current_route = \Drupal::routeMatch();
+
+      $view_display_routes = [];
+      $view_display_routes[] = 'view.schools.list';
+      $view_display_routes[] = 'view.schools.map';
+
+      foreach($view_display_routes as $view_display_route) {
+        if ($current_route->getRouteName() == $view_display_route) {
+          foreach ($variables['items'] as &$item) {
+            if ($item['url']->isRouted() &&
+                $item['url']->getRouteName() == $view_display_route) {
+              $item['in_active_trail'] = TRUE;
+              $item['attributes']->addClass('is-active');
+            }
+          }
+        }
+      }
+    }
+  }
+
+  // Some pages should set the relevent menu link as active item.
+  if ($variables['menu_name'] == 'main') {
+    $current_route = \Drupal::routeMatch();
+    $route_name = $current_route->getRouteName();
+
+    // Node types
+    if ($route_name == 'entity.node.canonical') {
+      $node = $current_route->getParameter('node');
+
+      // Schools
+      if ($node instanceof Node && $node->getType() == 'school') {
+        active_menu_fix_set_menu_active($variables['items'], '/schools');
+      }
+
+      // Stories
+      if ($node instanceof Node && $node->getType() == 'post') {
+        active_menu_fix_set_menu_active($variables['items'], '/stories');
+      }
+
+      // Events
+      if ($node instanceof Node && $node->getType() == 'event') {
+        active_menu_fix_set_menu_active($variables['items'], '/events');
+      }
+    }
+  }
+
+}
+
+/**
+ * Recursively sets a menu item and its parents as active by matching path.
+ *
+ * When a match is found, marks both the matched item and all parent items
+ * in the menu tree as being in the active trail.
+ *
+ * @param array $menu_items
+ *   Array of menu items to search through (passed by reference).
+ * @param string $target_path
+ *   The path to match against menu item URLs (e.g., '/schools').
+ *
+ * @return bool
+ *   TRUE if a matching menu item was found and marked active, FALSE otherwise.
+ */
+function active_menu_fix_set_menu_active(&$menu_items, $target_path) {
+  foreach ($menu_items as &$item) {
+    // Check if this is the target menu item
+    if ($item['url']->toString() == $target_path) {
+      $item['in_active_trail'] = TRUE;
+      $item['attributes']->addClass('menu-item--active-trail');
+      return TRUE;
+    }
+
+    // Check child items recursively for nested menus
+    if (!empty($item['below'])) {
+      if (active_menu_fix_set_menu_active($item['below'], $target_path)) {
+        $item['in_active_trail'] = TRUE;
+        $item['attributes']->addClass('menu-item--active-trail');
+        return TRUE;
+      }
+    }
+  }
+  return FALSE;
+}
+
+/**
+ * Implements hook_form_FORM_ID_alter() for menu_link_content_menu_link_content_form.
+ *
+ * Hides the revision log message field from menu link edit forms to simplify
+ * the interface for content editors.
+ */
+function archstlschools_nav_form_menu_link_content_menu_link_content_form_alter(&$form, FormStateInterface $form_state, $form_id) {
+  if (array_key_exists('revision_log_message', $form)) {
+    $form['revision_log_message']['#access'] = FALSE;
+  }
+}

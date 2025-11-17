@@ -1,0 +1,12 @@
+uuid: 10e6038a-0879-4cba-9295-47236cf5a6c6
+langcode: en
+status: true
+dependencies: {  }
+id: block__field_padding_top_medium_narrow
+label: Medium
+classes: block__field--padding-top-medium-narrow
+type: component
+group: block_padding_top_narrow
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 208

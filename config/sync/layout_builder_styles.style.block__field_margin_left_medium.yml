@@ -1,0 +1,12 @@
+uuid: 7dcf082c-17e7-45b5-b49a-54467dacef6d
+langcode: en
+status: true
+dependencies: {  }
+id: block__field_margin_left_medium
+label: Medium
+classes: block__field--margin-left-medium
+type: component
+group: block_margin_left
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 133

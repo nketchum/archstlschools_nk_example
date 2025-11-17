@@ -1,0 +1,12 @@
+uuid: f4f319c7-fd48-43f8-bf48-7aaf76620845
+langcode: en
+status: true
+dependencies: {  }
+id: block__field_background_black_narrow
+label: Black
+classes: block__field--background-black-narrow
+type: component
+group: block_background_narrow
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 11

@@ -1,0 +1,46 @@
+uuid: 5534071e-0161-488e-b2e7-b9bec01bd447
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.video
+    - field.field.block_content.video.field_video
+    - field.field.block_content.video.field_video_thumbnail
+    - field.field.block_content.video.field_youtube
+  module:
+    - field_label
+id: block_content.video.default
+targetEntityType: block_content
+bundle: video
+mode: default
+content:
+  field_video:
+    type: entity_reference_entity_view
+    label: hidden
+    settings:
+      view_mode: full
+      link: false
+    third_party_settings:
+      field_label:
+        label_class: ''
+        label_value: ''
+        label_tag: ''
+    weight: 0
+    region: content
+  field_youtube:
+    type: entity_reference_entity_view
+    label: hidden
+    settings:
+      view_mode: full
+      link: false
+    third_party_settings:
+      field_label:
+        label_class: ''
+        label_value: ''
+        label_tag: ''
+    weight: 1
+    region: content
+hidden:
+  field_video_thumbnail: true
+  langcode: true
+  search_api_excerpt: true

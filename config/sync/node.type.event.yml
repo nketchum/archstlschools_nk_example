@@ -1,0 +1,17 @@
+uuid: d9c7bfee-1d87-43f5-a64e-9177092afb1d
+langcode: en
+status: true
+dependencies:
+  module:
+    - menu_ui
+third_party_settings:
+  menu_ui:
+    available_menus: {  }
+    parent: ''
+name: Event
+type: event
+description: 'Provides an event content type.'
+help: null
+new_revision: false
+preview_mode: 0
+display_submitted: false

@@ -1,0 +1,48 @@
+<div{{ attributes.addClass(classes, 'layout', 'layout--three-col-center-section') }}>
+
+  {% if content.left %}
+    <div {{ region_attributes.left.addClass('layout__region', 'layout__region--left') }}>
+      {{ content.left }}
+    </div>
+  {% endif %}
+
+  <div class="layout__region layout__region--center">
+
+    {% if content.center_top %}
+    <div {{ region_attributes.center_top.addClass('layout__subregion', 'center-top') }}>
+      {{ content.center_top }}
+    </div>
+    {% endif %}
+
+    {% if content.center_bl or content.center_bm or content.center_br %}
+      <div class="layout__subregion center-bottom-three-col">
+
+        {% if content.center_bl %}
+          <div class="center-bottom-col col-bl">{{ content.center_bl }}</div>
+        {% endif %}
+
+        {% if content.center_bm %}
+          <div class="center-bottom-col col-bm">{{ content.center_bm }}</div>
+        {% endif %}
+
+        {% if content.center_br %}
+          <div class="center-bottom-col col-br">{{ content.center_br }}</div>
+        {% endif %}
+
+      </div>
+    {% endif %}
+
+    {% if content.center_bottom %}
+      <div {{ region_attributes.center_bottom.addClass('layout__subregion', 'center-bottom') }}>
+        {{ content.center_bottom }}
+      </div>
+    {% endif %}
+
+  </div>
+
+  {% if content.right %}
+    <div {{ region_attributes.right.addClass('layout__region', 'layout__region--right') }}>
+      {{ content.right }}
+    </div>
+  {% endif %}
+</div>

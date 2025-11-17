@@ -1,0 +1,12 @@
+uuid: adb5bd6b-e296-495e-8e2e-0b4b320f71c0
+langcode: en
+status: true
+dependencies: {  }
+id: block__field_order_1
+label: '1'
+classes: block__field--order-1
+type: component
+group: block_order
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 161

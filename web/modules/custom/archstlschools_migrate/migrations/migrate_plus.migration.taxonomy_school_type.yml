@@ -1,0 +1,18 @@
+id: taxonomy_school_type
+label: Import School type terms
+migration_group: schools
+source:
+  plugin: csv
+  path: modules/custom/archstlschools_migrate/data/school-type.csv
+  header_row_count: 1
+  ids: [Name]
+  column_names:
+    - Name
+process:
+  vid:
+    plugin: default_value
+    default_value: school_type
+  name: Name
+destination:
+  plugin: 'entity:taxonomy_term'
+  default_bundle: school_type

@@ -1,0 +1,276 @@
+@use '../../global/variables' as *;
+
+// Make more space for menu.
+.region-navigation {
+  @media (min-width: $desktop-min) and (max-width: $fluid-width-max) {
+    margin-right: -30px;
+  }
+}
+
+// Main menu default styles, many of these styles
+// are overridden below when there's a hero banner
+// present on the page.
+nav.menu--main {
+  flex-basis: 100%;
+
+  @media (min-width: $desktop-min) and (max-width: $fluid-width-max) {
+    font-size: em($font-size-small);
+  }
+
+  & > ul {
+    display: flex;
+    float: right;
+    justify-content: space-between;
+    max-width: $desktop-min;
+    padding-top: 30px;
+    text-align: center;
+    width: 100%;
+
+    @media (max-width: $mobile-max) {
+      display: block;
+      float: none;
+      text-align: left;
+    }
+
+    & > li {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 0 10px;
+      position: relative;
+
+      @media (min-width: $desktop-min) and (max-width: $fluid-width-max) {
+        padding: 0 5px;
+      }
+
+      @media (max-width: $mobile-max) {
+        padding: 0;
+      }
+    }
+  }
+}
+
+// Banner drops beneath the branding area
+// on mobile, therefore main nav content
+// should be dark.
+.has-hero-banner {
+  nav.menu--main > ul {
+    & > li {
+      @media (max-width: $fluid-width-max) {
+        span {
+          color: $blue;
+        }
+      }
+
+      @media (min-width: $fixed-width-min) {
+        a, span {
+          color: $very-light;
+        }
+
+        & > .menu-item > a.is-active,
+        & > .menu-item > span.is-active {
+          border-bottom-color: $very-light;
+        }
+      }
+    }
+  }
+}
+
+.megamenu-dropdown {
+  background: $very-dark;
+  border-radius: 5px;
+  left: 50%;
+  min-width: 150px;
+  opacity: 0;
+  padding: 15px;
+  pointer-events: none;
+  position: absolute;
+  text-align: center;
+  transform: translate3d(-50%, 0, 0);
+  transition: opacity 0.3s ease;
+  width: calc(100% - 15px);
+  will-change: opacity;
+  z-index: 10;
+
+  @media (max-width: $mobile-max) {
+    background: none;
+    border-left: 3px solid $blue;
+    border-radius: 0;
+    padding: 0;
+    margin: 4px 0 8px;
+    position: static;
+    text-align: left;
+    transform: none;
+    width: auto;
+  }
+
+  &.is-visible {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  a {
+    color: $very-light !important;
+  }
+
+  @media (max-width: $mobile-max) {
+    a {
+      color: $blue !important;
+    }
+  }
+
+  // Get rid of blank space that opacity 0
+  // leaves on mobile.
+  @media (max-width: $mobile-max) {
+    &:not(.is-visible) {
+      display: none;
+    }
+  }
+
+  & > * {
+    border-bottom: 1px solid $dark;
+    font-size: em($font-size-base);
+    padding: 10px 0;
+
+    @media (min-width: $desktop-min) and (max-width: $fluid-width-max) {
+      font-size: em($font-size-small);
+    }
+
+    &:first-child {
+      padding-top: 0;
+    }
+
+    &:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+  }
+
+  a {
+    color: $gray;
+
+    @media (max-width: $mobile-max) {
+      color: $dark;
+      font-size: em($font-size-small);
+    }
+  }
+}
+
+.has-hero-banner {
+  .megamenu-level-1 {
+    &.menu-item--active-trail > .menu-item > a,
+    &.menu-item--active-trail > .menu-item > span,
+    & > .menu-item > a.is-active,
+    & > .menu-item > span.is-active {
+
+      @media (min-width: $fixed-width-min) {
+        border-bottom-color: $very-light;
+      }
+    }
+  }
+}
+
+.megamenu-level-1 {
+  @media (min-width: $desktop-min) {
+    & > .megamenu-dropdown .menu-item {
+      border-bottom: 1px solid $light;
+    }
+  }
+
+  & > .menu-item > span {
+    color: $blue;
+    cursor: pointer;
+  }
+
+  &.menu-item--active-trail > .menu-item > a,
+  &.menu-item--active-trail > .menu-item > span,
+  & > .menu-item > a.is-active,
+  & > .menu-item > span.is-active {
+
+    @media (min-width: $desktop-min) {
+      border-bottom: 3px solid $blue;
+
+      & ~ .megamenu-dropdown {
+        margin-top: -3px; // Cover sibling underline.
+      }
+    }
+
+    @media (max-width: $fluid-width-max) {
+      border-bottom-color: $blue;
+    }
+  }
+
+  & > .menu-item {
+    & > a, & > span {
+      font-weight: 700;
+      display: block;
+      padding: 5px 0;
+      line-height: 1.275em;
+
+      @media (max-width: $mobile-max) {
+        font-size: em($font-size-small);
+        margin: 10px 0 0;
+        border-top: 1px solid $gray;
+        padding: 10px 0 0;
+      }
+
+      @media (min-width: $fixed-width-min) {
+        font-size: em($font-size-large);
+      }
+    }
+  }
+
+  &:first-child {
+    & > .menu-item {
+      & > a, & > span {
+        @media (max-width: $mobile-max) {
+          border-top: 0;
+          margin-top: 0;
+          padding-top: 0;
+        }
+      }
+    }
+  }
+
+  @media (max-width: $mobile-max) {
+    &.menu-item--expanded {
+      padding-bottom: 0;
+    }
+
+    .megamenu-level-2 > .menu-item {
+      border: none;
+      padding: 5px 10px 5px;
+      line-height: 1em;
+
+      a {
+        font-size: em($font-size-small);
+      }
+    }
+  }
+}
+
+@media (max-width: $mobile-max) {
+  nav.menu--main {
+    .menu-toggle {
+      text-align: center;
+    }
+
+    ul {
+      background: $very-light;
+      border-radius: 5px;
+      box-shadow: 0 0 30px 0 rgba(0, 0, 0, .35);
+      left: 50%;
+      margin-top: 50px;
+      min-width: 300px;
+      padding: 10px;
+      position: absolute;
+      transform: translateX(-50%);
+      width: 50%;
+      z-index: 100;
+    }
+  }
+}
+
+.menu-toggle-button {
+  color: $very-light !important;
+}

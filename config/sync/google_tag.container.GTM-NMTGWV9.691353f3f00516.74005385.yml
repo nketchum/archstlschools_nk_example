@@ -1,0 +1,45 @@
+uuid: a21fdf43-8d77-47bb-9db2-22b849c780d3
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+id: GTM-NMTGWV9.691353f3f00516.74005385
+label: GTM-NMTGWV9
+weight: 0
+tag_container_ids:
+  - GTM-NMTGWV9
+advanced_settings:
+  consent_mode: false
+  gtm:
+    GTM-NMTGWV9:
+      data_layer: dataLayer
+      include_classes: false
+      allowlist_classes: ''
+      blocklist_classes: ''
+      include_environment: false
+      environment_id: ''
+      environment_token: ''
+dimensions_metrics: {  }
+conditions:
+  response_code:
+    id: response_code
+    negate: false
+    response_codes: |-
+      403
+      404
+  request_path:
+    id: request_path
+    negate: false
+    pages: "/admin*\r\n/batch*\r\n/node/add*\r\n/node/*/edit\r\n/node/*/delete\r\n/user/*/edit*\r\n/user/*/cancel*"
+events:
+  generate_lead:
+    value: ''
+    currency: ''
+  search: {  }
+  webform_purchase: {  }
+  custom: {  }
+  login:
+    method: CMS
+  sign_up:
+    method: CMS

@@ -1,0 +1,182 @@
+@use '../../global/variables' as *;
+
+// School search forms are defined
+// in the global _form.scss so that
+// the styling is applied to all pages
+// with a "Find a School" search.
+
+// Horizontal search area on school-related
+// areas such as search, map, and school page.
+.path-schools,
+.page-node-type-school {
+  #views-exposed-form-schools-list,
+  #views-exposed-form-schools-map {
+    padding: 45px 0;
+
+    .form-item-full {
+      flex: 1;
+      max-width: 400px;
+
+      @media (max-width: $mobile-max) {
+        max-width: none;
+      }
+    }
+
+    .form-item-grades{
+      display: block;
+    }
+  }
+}
+
+// #views-exposed-form-schools-list,
+#views-exposed-form-schools-map {
+  #edit-field-geofield-proximity-wrapper--2 {
+    flex: 1;
+    max-width: 130px;
+    display: block;
+
+    #edit-field-geofield-proximity--2 {
+      &, .form-item-field-geofield-proximity-value {
+        display: block;
+
+        label,
+        #edit-field-geofield-proximity-value--2--description {
+          display: none;
+        }
+      }
+    }
+  }
+}
+
+/**
+  * Zipcode search notice.
+  */
+.view-schools.view-display-id-list,
+.view-schools.view-display-id-map {
+ .zip-search-notice {
+    background: $light;
+    border-radius: 10px;
+    margin-bottom: 30px;
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 380px;
+    padding: 30px;
+    text-align: center;
+ }
+}
+
+.node--type-school {
+  a,
+  .layout-title a,
+  .field--name-field-telephone a  {
+    color: inherit;
+  }
+
+  .field--name-field-grades-display {
+    color: $dark;
+  }
+
+  .field--name-field-telephone::before,
+  .field--name-field-administrator-name::before,
+  .field--custom-formatter-directions-address::before {
+    content: ' ';
+    display: block;
+    position: absolute;
+    background-size: contain;
+    height: 20px;
+    width: 20px;
+    margin-left: -30px;
+  }
+
+  .field--name-field-telephone::before {
+    background-image: url('/themes/custom/archstlschools/images/icon-phone.png');
+  }
+
+  .field--name-field-administrator-name::before {
+    background-image: url('/themes/custom/archstlschools/images/icon-person.png');
+  }
+
+  .field--custom-formatter-directions-address::before {
+    background-image: url('/themes/custom/archstlschools/images/icon-globe.png');
+  }
+}
+
+.node--type-school.node--view-mode-full {
+  .center-bottom-three-col {
+    flex-wrap: nowrap;
+  }
+
+  .center-bottom-col {
+    // Remove button styles.
+    .content__text-button {
+      background-color: transparent !important;
+      border-radius: 0;
+      color: $blue !important;
+      display: inline;
+      line-height: inherit;
+      margin: 0;
+      padding: 0;
+      transition: none;
+
+      &:hover {
+        transform: none;
+      }
+    }
+  }
+
+  .field--name-field-building-photo img {
+    border-radius: 10px;
+  }
+}
+
+.node--type-school.node--view-mode-teaser {
+  .field--name-field-building-photo img {
+    border-radius: 5px;
+  }
+
+  .field--name-field-school-logo img {
+    max-height: 150px;
+    width: auto;
+  }
+}
+
+.node--type-school.node--view-mode-leaflet {
+  .layout-title,
+  .field--custom-formatter-city-state-address,
+  .block-field-blocknodeschoolfield-website {
+    text-align: center;
+  }
+
+  .field--custom-formatter-city-state-address {
+    font-size: em($font-size-huge) !important;
+    font-weight: 300;
+  }
+
+  .field--custom-formatter-directions-address {
+    &::before {
+      display: none;
+    }
+  }
+
+  .address-directions {
+    font-size: em($font-size-small);
+    margin-top: 0.5em;
+
+    a {
+      color: $gray;
+    }
+  }
+
+  .field--name-field-grades-display {
+    color: $very-light;
+  }
+
+  .field__label,
+  .field__item {
+    font-size: px($font-size-base);
+  }
+
+  .field__label {
+    margin-bottom: 5px;
+  }
+}

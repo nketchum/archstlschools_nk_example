@@ -1,0 +1,10 @@
+uuid: 1e5c27ef-17a2-4cd0-9547-fd40d011c761
+langcode: en
+status: true
+dependencies: {  }
+id: section_region_gap
+label: 'Gap (regions, default)'
+multiselect: single
+form_type: checkboxes
+required: false
+weight: -1

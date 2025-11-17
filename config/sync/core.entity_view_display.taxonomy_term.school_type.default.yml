@@ -1,0 +1,15 @@
+uuid: ef935f53-e777-4a34-950c-f48e0e51e6f5
+langcode: en
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.school_type
+id: taxonomy_term.school_type.default
+targetEntityType: taxonomy_term
+bundle: school_type
+mode: default
+content: {  }
+hidden:
+  description: true
+  langcode: true
+  search_api_excerpt: true

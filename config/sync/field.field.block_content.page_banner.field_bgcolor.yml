@@ -1,0 +1,21 @@
+uuid: 2b11a9d9-40eb-4ffa-ac32-eaa771f2a746
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.page_banner
+    - field.storage.block_content.field_bgcolor
+  module:
+    - options
+id: block_content.page_banner.field_bgcolor
+field_name: field_bgcolor
+entity_type: block_content
+bundle: page_banner
+label: 'Background color'
+description: 'Choose black if the background is a light color, and vice versa.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

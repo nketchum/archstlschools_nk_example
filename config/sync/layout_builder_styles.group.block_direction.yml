@@ -1,0 +1,10 @@
+uuid: a3ddb41c-6aa0-4f50-a6ef-1a65e2a2a86b
+langcode: en
+status: true
+dependencies: {  }
+id: block_direction
+label: 'Direction (desktop)'
+multiselect: single
+form_type: checkboxes
+required: false
+weight: -19

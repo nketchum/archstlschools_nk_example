@@ -1,0 +1,10 @@
+uuid: 09173a15-51f0-452f-945c-20524eeec126
+langcode: en
+status: true
+dependencies: {  }
+id: section_height_narrow
+label: 'Height (mobile)'
+multiselect: single
+form_type: checkboxes
+required: false
+weight: 4

@@ -1,0 +1,104 @@
+uuid: bb43dc2b-08ed-4839-ab30-b8fcb4454e48
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.fast_fact
+    - field.field.block_content.fast_fact.field_fast_fact_bottom_text
+    - field.field.block_content.fast_fact.field_fast_fact_prefix
+    - field.field.block_content.fast_fact.field_fast_fact_suffix
+    - field.field.block_content.fast_fact.field_fast_fact_top_text
+    - field.field.block_content.fast_fact.field_primary_metric_alternative
+    - field.field.block_content.fast_fact.field_primary_metric_number
+    - field.field.block_content.fast_fact.field_secondary_metric_number
+  module:
+    - allowed_formats
+    - text
+id: block_content.fast_fact.default
+targetEntityType: block_content
+bundle: fast_fact
+mode: default
+content:
+  field_fast_fact_bottom_text:
+    type: text_textarea
+    weight: 8
+    region: content
+    settings:
+      rows: 2
+      placeholder: 'Enter one or two lines of text...'
+    third_party_settings:
+      allowed_formats:
+        hide_help: '1'
+        hide_guidelines: '1'
+  field_fast_fact_prefix:
+    type: text_textarea
+    weight: 2
+    region: content
+    settings:
+      rows: 1
+      placeholder: 'Enter a short line of text, preferably a simple symbol or label...'
+    third_party_settings:
+      allowed_formats:
+        hide_help: '1'
+        hide_guidelines: '1'
+  field_fast_fact_suffix:
+    type: text_textarea
+    weight: 7
+    region: content
+    settings:
+      rows: 1
+      placeholder: 'Enter a short line of text, preferably a simple symbol or label...'
+    third_party_settings:
+      allowed_formats:
+        hide_help: '1'
+        hide_guidelines: '1'
+  field_fast_fact_top_text:
+    type: text_textarea
+    weight: 1
+    region: content
+    settings:
+      rows: 2
+      placeholder: 'Enter one or two lines of text...'
+    third_party_settings:
+      allowed_formats:
+        hide_help: '1'
+        hide_guidelines: '1'
+  field_primary_metric_alternative:
+    type: string_textfield
+    weight: 6
+    region: content
+    settings:
+      size: 60
+      placeholder: 'Enter custom text...'
+    third_party_settings: {  }
+  field_primary_metric_number:
+    type: number
+    weight: 5
+    region: content
+    settings:
+      placeholder: 'Enter an integer...'
+    third_party_settings: {  }
+  field_secondary_metric_number:
+    type: number
+    weight: 4
+    region: content
+    settings:
+      placeholder: 'Enter an integer...'
+    third_party_settings: {  }
+  info:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: 'The name for this particular fast fact for internal administrative use.'
+    third_party_settings: {  }
+  langcode:
+    type: language_select
+    weight: 2
+    region: content
+    settings:
+      include_locked: true
+    third_party_settings: {  }
+hidden:
+  revision_log: true

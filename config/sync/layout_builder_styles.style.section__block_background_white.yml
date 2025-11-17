@@ -1,0 +1,12 @@
+uuid: 93048348-6a95-4306-90ee-ecb28d3a2376
+langcode: en
+status: true
+dependencies: {  }
+id: section__block_background_white
+label: White
+classes: section__block--background-white
+type: section
+group: section_background
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 267

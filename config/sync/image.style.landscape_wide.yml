@@ -1,0 +1,26 @@
+uuid: 5b941744-1656-4b28-83e0-7cb31cdf8560
+langcode: en
+status: true
+dependencies:
+  config:
+    - crop.type.landscape_wide
+  module:
+    - crop
+name: landscape_wide
+label: 'Landscape (2:1)'
+effects:
+  4500e3f6-e73d-423f-917a-c49d3bc14610:
+    uuid: 4500e3f6-e73d-423f-917a-c49d3bc14610
+    id: crop_crop
+    weight: 1
+    data:
+      crop_type: landscape_wide
+      automatic_crop_provider: null
+  af7a9e0c-b215-4116-a71d-e306545834bf:
+    uuid: af7a9e0c-b215-4116-a71d-e306545834bf
+    id: image_scale
+    weight: 2
+    data:
+      width: 1600
+      height: null
+      upscale: true

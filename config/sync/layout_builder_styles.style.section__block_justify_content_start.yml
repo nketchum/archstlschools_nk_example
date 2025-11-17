@@ -1,0 +1,12 @@
+uuid: 83acd4e9-a19d-42aa-bf7e-dbcadcc18a96
+langcode: en
+status: true
+dependencies: {  }
+id: section__block_justify_content_start
+label: Left
+classes: section__block--justify-content-start
+type: section
+group: section_justify_content
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 350

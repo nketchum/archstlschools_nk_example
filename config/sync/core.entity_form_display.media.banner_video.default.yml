@@ -1,0 +1,42 @@
+uuid: 1fd3f1d6-de97-4650-8c6c-3770f5997e45
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.media.banner_video.field_media_video_file_1
+    - media.type.banner_video
+  module:
+    - file
+id: media.banner_video.default
+targetEntityType: media
+bundle: banner_video
+mode: default
+content:
+  field_media_video_file_1:
+    type: file_generic
+    weight: 1
+    region: content
+    settings:
+      progress_indicator: throbber
+    third_party_settings: {  }
+  langcode:
+    type: language_select
+    weight: 2
+    region: content
+    settings:
+      include_locked: true
+    third_party_settings: {  }
+  name:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  path: true
+  revision_log_message: true
+  status: true
+  uid: true

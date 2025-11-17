@@ -1,0 +1,12 @@
+uuid: 9353c535-7fc8-406a-9c0a-ba497af56558
+langcode: en
+status: true
+dependencies: {  }
+id: section__block_border_color_dark_gray
+label: 'Dark gray'
+classes: section__block--border-color-dark-grey
+type: section
+group: section_border_color
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 275

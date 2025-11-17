@@ -1,0 +1,10 @@
+uuid: 33bfe080-a6dd-4f6a-9214-54cf38b07269
+langcode: en
+status: true
+dependencies: {  }
+id: block_border_right_width
+label: 'Right border (desktop)'
+multiselect: single
+form_type: checkboxes
+required: false
+weight: -47

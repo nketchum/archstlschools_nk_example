@@ -1,0 +1,26 @@
+uuid: c749f069-b527-404c-b6c0-d070d0786039
+langcode: en
+status: true
+dependencies:
+  config:
+    - crop.type.square
+  module:
+    - crop
+name: square
+label: Square
+effects:
+  cd0c756e-41f7-41cc-bc4f-479413ff5dd1:
+    uuid: cd0c756e-41f7-41cc-bc4f-479413ff5dd1
+    id: crop_crop
+    weight: -10
+    data:
+      crop_type: square
+      automatic_crop_provider: null
+  abe8d55f-4f60-41a9-8167-c6decb2071ea:
+    uuid: abe8d55f-4f60-41a9-8167-c6decb2071ea
+    id: image_scale
+    weight: 2
+    data:
+      width: 1600
+      height: 1600
+      upscale: true

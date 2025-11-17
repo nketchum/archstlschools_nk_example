@@ -1,0 +1,23 @@
+uuid: 04546dc9-12d9-4549-9d00-045aaf59c1d5
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.image
+    - field.storage.block_content.field_image_style
+id: block_content.image.field_image_style
+field_name: field_image_style
+entity_type: block_content
+bundle: image
+label: 'Image style'
+description: 'Note: Be sure to also crop/focus the media image using the image style chosen here.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:image_style'
+  handler_settings:
+    target_bundles: null
+    auto_create: false
+field_type: entity_reference

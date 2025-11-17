@@ -1,0 +1,15 @@
+uuid: 4c846fc7-5161-4dce-9932-401cda9fe443
+langcode: en
+status: true
+dependencies: {  }
+name: scaled
+label: Scaled
+effects:
+  312bdb02-89cf-4a81-b678-531ee5002ebc:
+    uuid: 312bdb02-89cf-4a81-b678-531ee5002ebc
+    id: image_scale
+    weight: 1
+    data:
+      width: 1300
+      height: null
+      upscale: false

@@ -1,0 +1,10 @@
+uuid: c1c298b2-77ce-460a-b043-ddf44296db78
+langcode: en
+status: true
+dependencies: {  }
+id: section_margin_top_narrow
+label: 'Top margin (mobile)'
+multiselect: single
+form_type: checkboxes
+required: false
+weight: 40

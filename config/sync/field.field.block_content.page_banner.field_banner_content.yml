@@ -1,0 +1,24 @@
+uuid: 60acc387-8664-4667-b8c2-412416f5ad31
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.page_banner
+    - field.storage.block_content.field_banner_content
+    - filter.format.simple_html
+  module:
+    - text
+id: block_content.page_banner.field_banner_content
+field_name: field_banner_content
+entity_type: block_content
+bundle: page_banner
+label: Content
+description: 'Add optional text content such as a heading and subheading.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats:
+    - simple_html
+field_type: text_long

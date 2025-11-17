@@ -1,0 +1,23 @@
+twocol_section:
+  version: 1.x
+  css:
+    theme:
+      templates/twocol_section.css: {}
+
+threecol_section:
+  version: 1.x
+  css:
+    theme:
+      templates/threecol_section.css: {}
+
+three_col_center_split:
+  version: 1.x
+  css:
+    theme:
+      templates/three_col_center_split.css: {}
+
+two_col_center_split:
+  version: 1.x
+  css:
+    theme:
+      templates/two_col_center_split.css: {}

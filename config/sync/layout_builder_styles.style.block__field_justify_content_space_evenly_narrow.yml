@@ -1,0 +1,12 @@
+uuid: b6fa6467-03a6-4ba4-9998-8c8d66831003
+langcode: en
+status: true
+dependencies: {  }
+id: block__field_justify_content_space_evenly_narrow
+label: 'Space evenly'
+classes: block__field--justify-content-space-evenly-narrow
+type: component
+group: block_justify_content_narrow
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 112

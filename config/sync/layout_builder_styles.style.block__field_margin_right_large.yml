@@ -1,0 +1,12 @@
+uuid: 41bd08e2-47dc-4e18-b727-042794783d57
+langcode: en
+status: true
+dependencies: {  }
+id: block__field_margin_right_large
+label: Large
+classes: block__field--margin-right-large
+type: component
+group: block_margin_right
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 143

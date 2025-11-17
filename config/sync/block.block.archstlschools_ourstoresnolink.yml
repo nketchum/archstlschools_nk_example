@@ -1,0 +1,30 @@
+uuid: 814ef7ab-05c9-47c2-90c7-bb49531c5f59
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:page_banner:fe9f4e9b-eedc-41fe-9f8f-b6c46d016b78'
+  module:
+    - block_content
+    - system
+  theme:
+    - archstlschools
+id: archstlschools_ourstoresnolink
+theme: archstlschools
+region: banner
+weight: -6
+provider: null
+plugin: 'block_content:fe9f4e9b-eedc-41fe-9f8f-b6c46d016b78'
+settings:
+  id: 'block_content:fe9f4e9b-eedc-41fe-9f8f-b6c46d016b78'
+  label: 'Our stories page banner (no link)'
+  label_display: '0'
+  provider: block_content
+  status: true
+  info: ''
+  view_mode: full
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: /stories

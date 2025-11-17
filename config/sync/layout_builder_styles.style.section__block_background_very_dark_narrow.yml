@@ -1,0 +1,12 @@
+uuid: 68cc2e1e-c096-44ae-9267-4917bdebc15b
+langcode: en
+status: true
+dependencies: {  }
+id: section__block_background_very_dark_narrow
+label: 'Very dark'
+classes: section__block--background-very-dark-narrow
+type: section
+group: section_background_narrow
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 262

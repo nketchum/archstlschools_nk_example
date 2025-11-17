@@ -1,0 +1,10 @@
+uuid: 24cb2298-18b3-41f6-a37b-a3111988b37c
+langcode: en
+status: true
+dependencies: {  }
+id: block_padding_right_narrow
+label: 'Right padding (mobile)'
+multiselect: single
+form_type: checkboxes
+required: false
+weight: 30

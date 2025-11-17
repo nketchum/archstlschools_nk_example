@@ -1,0 +1,24 @@
+uuid: 872b6edd-3047-497a-ada9-c7968e5cc93f
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_notes
+    - filter.format.basic_html
+    - node.type.event
+  module:
+    - text
+id: node.event.field_notes
+field_name: field_notes
+entity_type: node
+bundle: event
+label: Notes
+description: 'Useful for miscellaneous information.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats:
+    - basic_html
+field_type: text_long

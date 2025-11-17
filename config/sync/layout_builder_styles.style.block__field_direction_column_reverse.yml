@@ -1,0 +1,12 @@
+uuid: ea3bc589-db5d-4986-84c5-5623e785c4ed
+langcode: en
+status: true
+dependencies: {  }
+id: block__field_direction_column_reverse
+label: 'Column (reverse)'
+classes: block__field--direction-column-reverse
+type: component
+group: block_direction
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 70

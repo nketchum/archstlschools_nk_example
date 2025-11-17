@@ -1,0 +1,31 @@
+uuid: 14e88f1d-85f4-44a6-8b11-7c5846fe9c42
+langcode: en
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.school_type
+id: taxonomy_term.school_type.default
+targetEntityType: taxonomy_term
+bundle: school_type
+mode: default
+content:
+  langcode:
+    type: language_select
+    weight: 2
+    region: content
+    settings:
+      include_locked: true
+    third_party_settings: {  }
+  name:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  description: true
+  path: true
+  revision_log_message: true
+  status: true

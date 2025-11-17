@@ -1,0 +1,10 @@
+uuid: f798c927-c11e-4070-9566-40a156c802be
+langcode: en
+status: true
+dependencies: {  }
+id: block_background
+label: 'Background (desktop)'
+multiselect: single
+form_type: checkboxes
+required: false
+weight: -51

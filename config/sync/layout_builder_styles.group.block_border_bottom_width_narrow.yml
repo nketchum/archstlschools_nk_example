@@ -1,0 +1,10 @@
+uuid: ff3aeec1-56b7-40fb-9b19-8a529ea5fb8a
+langcode: en
+status: true
+dependencies: {  }
+id: block_border_bottom_width_narrow
+label: 'Bottom border (mobile)'
+multiselect: single
+form_type: checkboxes
+required: false
+weight: -47

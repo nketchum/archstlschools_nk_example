@@ -1,0 +1,10 @@
+uuid: 2c38b5d5-8407-4b28-9339-0c641071d675
+langcode: en
+status: true
+dependencies: {  }
+id: section_padding_top
+label: 'Top padding (desktop)'
+multiselect: single
+form_type: checkboxes
+required: false
+weight: 43

@@ -1,0 +1,10 @@
+uuid: da197d92-0ecf-47ea-8d42-5b464c2011a2
+langcode: en
+status: true
+dependencies: {  }
+id: block_text_align
+label: 'Text align (desktop)'
+multiselect: single
+form_type: checkboxes
+required: false
+weight: 33

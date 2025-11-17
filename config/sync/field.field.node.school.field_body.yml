@@ -1,0 +1,24 @@
+uuid: 23d8be79-3b0f-4e0d-9013-710113e20992
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_body
+    - filter.format.basic_html
+    - node.type.school
+  module:
+    - text
+id: node.school.field_body
+field_name: field_body
+entity_type: node
+bundle: school
+label: Body
+description: 'Appears when a school page is displayed on this website.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats:
+    - basic_html
+field_type: text_long

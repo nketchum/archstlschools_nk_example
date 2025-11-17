@@ -1,0 +1,10 @@
+# Administrative settings form for block deletion protection.
+# Allows administrators to select which blocks should be protected
+# from deletion by content editors.
+archstlschools_blocks.settings:
+  path: '/admin/config/content/archstlschools-blocks'
+  defaults:
+    _form: '\Drupal\archstlschools_blocks\Form\BlockProtectSettingsForm'
+    _title: 'Protected Blocks'
+  requirements:
+    _permission: 'administer protected blocks'

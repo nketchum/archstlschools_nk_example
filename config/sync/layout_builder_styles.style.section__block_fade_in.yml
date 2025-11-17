@@ -1,0 +1,12 @@
+uuid: 24ec7b17-125a-45b8-9fe5-72bab15a7a0c
+langcode: en
+status: true
+dependencies: {  }
+id: section__block_fade_in
+label: 'Fade in'
+classes: section__block--fade-in
+type: section
+group: section_effect
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 321

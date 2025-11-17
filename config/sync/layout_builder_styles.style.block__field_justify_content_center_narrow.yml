@@ -1,0 +1,12 @@
+uuid: 3a4f8340-d186-4d27-a01f-6e4dfcd3cf8a
+langcode: en
+status: true
+dependencies: {  }
+id: block__field_justify_content_center_narrow
+label: Center
+classes: block__field--justify-content-center-narrow
+type: component
+group: block_justify_content_narrow
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 104

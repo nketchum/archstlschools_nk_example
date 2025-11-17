@@ -1,0 +1,52 @@
+uuid: d06839f2-8cf7-4872-be50-8becdca9850b
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.media.banner_image.field_media_image_1
+    - image.style.thumbnail
+    - media.type.banner_image
+  module:
+    - image_widget_crop
+id: media.banner_image.default
+targetEntityType: media
+bundle: banner_image
+mode: default
+content:
+  field_media_image_1:
+    type: image_widget_crop
+    weight: 1
+    region: content
+    settings:
+      progress_indicator: throbber
+      preview_image_style: thumbnail
+      crop_preview_image_style: crop_thumbnail
+      crop_list:
+        - landscape_normal
+        - thin
+      crop_types_required: {  }
+      warn_multiple_usages: true
+      show_crop_area: false
+      show_default_crop: true
+    third_party_settings: {  }
+  langcode:
+    type: language_select
+    weight: 2
+    region: content
+    settings:
+      include_locked: true
+    third_party_settings: {  }
+  name:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  path: true
+  revision_log_message: true
+  status: true
+  uid: true

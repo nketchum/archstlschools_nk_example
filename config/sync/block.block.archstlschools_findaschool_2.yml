@@ -1,0 +1,30 @@
+uuid: 0b6b352b-1b8a-4ba3-8477-0a26d5659d82
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:page_header:be268b02-f700-48b9-82e7-62616198f7ef'
+  module:
+    - block_content
+    - system
+  theme:
+    - archstlschools
+id: archstlschools_findaschool_2
+theme: archstlschools
+region: banner
+weight: -10
+provider: null
+plugin: 'block_content:be268b02-f700-48b9-82e7-62616198f7ef'
+settings:
+  id: 'block_content:be268b02-f700-48b9-82e7-62616198f7ef'
+  label: 'Find a school header'
+  label_display: '0'
+  provider: block_content
+  status: true
+  info: ''
+  view_mode: full
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: '/school/*'

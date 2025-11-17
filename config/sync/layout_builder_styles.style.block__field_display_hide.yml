@@ -1,0 +1,12 @@
+uuid: fd046e95-c4d5-4115-9319-d2dbc70f5849
+langcode: en
+status: true
+dependencies: {  }
+id: block__field_display_hide
+label: Hide
+classes: block__field--display_hide
+type: component
+group: block_display_default
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 76

@@ -1,0 +1,28 @@
+uuid: 196350cf-32fc-4323-9389-dc6e2e05f174
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - archstlschools
+_core:
+  default_config_hash: T0wbI6qVdThbbIqXDZFg_1VZ3_ittXBdEoUH7d7ux_E
+id: archstlschools_local_tasks
+theme: archstlschools
+region: content
+weight: -6
+provider: null
+plugin: local_tasks_block
+settings:
+  id: local_tasks_block
+  label: Tabs
+  label_display: '0'
+  provider: core
+  primary: true
+  secondary: true
+visibility:
+  request_path:
+    id: request_path
+    negate: true
+    pages: '/node/*'

@@ -1,0 +1,10 @@
+
+@use '../../global/variables' as *;
+
+.block--block-content--type--video {
+  &, *:not(.contextual-links) {
+    display: flex;
+    flex: 1;
+    height: 100%;
+  }
+}

@@ -1,0 +1,12 @@
+uuid: 0755ab05-9301-4500-8230-967a435b822b
+langcode: en
+status: true
+dependencies: {  }
+id: section__block_border_top_width_medium
+label: Medium
+classes: section__block--border-top-width-medium
+type: section
+group: section_border_top_width
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 301

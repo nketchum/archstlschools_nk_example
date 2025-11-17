@@ -1,0 +1,116 @@
+base:
+  css:
+    theme:
+      compiled/global/index.css: {}
+  js:
+    compiled/global/index.js: {}
+  dependencies:
+    - core/jquery
+    - core/drupal
+    - core/once
+card:
+  css:
+    component:
+      compiled/components/block/card.css: {}
+ckeditor-accordion:
+  css:
+    component:
+      compiled/components/content/ckeditor-accordion.css: {}
+daterange:
+  css:
+    component:
+      compiled/components/field/daterange.css: {}
+  js:
+      compiled/components/field/daterange.js: {}
+event:
+  css:
+    component:
+      compiled/components/content/event.css: {}
+  js:
+      compiled/components/content/event.js: {}
+fast-fact:
+  css:
+    component:
+      compiled/components/block/fast-fact.css: {}
+  js:
+    compiled/components/block/fast-fact.js: {}
+footer-menu:
+  css:
+    component:
+      compiled/components/navigation/footer-menu.css: {}
+gtranslate:
+  css:
+    component:
+      compiled/components/block/gtranslate.css: {}
+  js:
+      compiled/components/block/gtranslate.js: {}
+hero-banner:
+  css:
+    component:
+      compiled/components/block/hero-banner.css: {}
+  js:
+    compiled/components/block/banner.js: {}
+image-gallery:
+  css:
+    component:
+      compiled/components/block/image-gallery.css: {}
+  js:
+    compiled/components/block/image-gallery.js: {}
+logo:
+  css:
+    component:
+      compiled/components/block/logo.css: {}
+main-menu:
+  css:
+    component:
+      compiled/components/navigation/main-menu.css: {}
+  js:
+    compiled/components/navigation/main-menu.js: {}
+media:
+  css:
+    component:
+      compiled/components/content/media.css: {}
+messages:
+  css:
+    component:
+      compiled/components/block/messages.css: {}
+page-banner:
+  css:
+    component:
+      compiled/components/block/page-banner.css: {}
+  js:
+    compiled/components/block/banner.js: {}
+page-header:
+  css:
+    component:
+      compiled/components/block/page-header.css: {}
+post:
+  css:
+    component:
+      compiled/components/content/post.css: {}
+school:
+  css:
+    component:
+      compiled/components/content/school.css: {}
+  js:
+    compiled/components/content/school.js: {}
+search:
+  css:
+    component:
+      compiled/components/view/search.css: {}
+tab-menu:
+  css:
+    component:
+      compiled/components/navigation/tab-menu.css: {}
+top-menu:
+  css:
+    component:
+      compiled/components/navigation/top-menu.css: {}
+video-block:
+  css:
+    component:
+      compiled/components/block/video.css: {}
+video-field:
+  css:
+    component:
+      compiled/components/field/video.css: {}

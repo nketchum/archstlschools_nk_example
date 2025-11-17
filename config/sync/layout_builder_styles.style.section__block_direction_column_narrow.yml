@@ -1,0 +1,12 @@
+uuid: a64b21b0-a54a-4f87-b10d-d7c3b0161122
+langcode: en
+status: true
+dependencies: {  }
+id: section__block_direction_column_narrow
+label: Column
+classes: section__block--direction-column-narrow
+type: section
+group: section_direction_narrow
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 312

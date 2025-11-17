@@ -1,0 +1,12 @@
+uuid: 61a7c479-c2ec-4734-9e62-c437fd4db54f
+langcode: en
+status: true
+dependencies: {  }
+id: section__region_direction_column_reverse
+label: 'Column (reverse)'
+classes: section__region--direction-column-reverse
+type: section
+group: section_region_direction
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 491

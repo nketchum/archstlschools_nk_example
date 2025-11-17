@@ -1,0 +1,12 @@
+uuid: 5e8c7c35-22ef-4994-80f9-61600a2dcd65
+langcode: en
+status: true
+dependencies: {  }
+id: section__block_background_gray_gradient
+label: 'Gray gradient'
+classes: section__block--background-gray-gradient
+type: section
+group: section_background
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 259

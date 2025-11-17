@@ -1,0 +1,17 @@
+uuid: f18412ad-b782-4a6e-9dcf-485eb3a93154
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.image_gallery
+    - core.entity_view_mode.block_content.full_hz
+    - field.field.block_content.image_gallery.field_images
+id: block_content.image_gallery.full_hz
+targetEntityType: block_content
+bundle: image_gallery
+mode: full_hz
+content: {  }
+hidden:
+  field_images: true
+  langcode: true
+  search_api_excerpt: true

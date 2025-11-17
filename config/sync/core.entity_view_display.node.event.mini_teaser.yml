@@ -1,0 +1,567 @@
+uuid: 43c6ace7-89db-4836-a1a8-011f819c5b82
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.base_field_override.node.event.title
+    - core.entity_view_mode.node.mini_teaser
+    - field.field.node.event.field_address
+    - field.field.node.event.field_body
+    - field.field.node.event.field_contact_information
+    - field.field.node.event.field_daterange
+    - field.field.node.event.field_notes
+    - field.field.node.event.field_school
+    - field.field.node.event.field_website
+    - node.type.event
+  module:
+    - address
+    - archstlschools_layouts
+    - datetime_range
+    - layout_builder
+    - link
+    - text
+    - user
+third_party_settings:
+  layout_builder:
+    enabled: true
+    allow_custom: false
+    sections:
+      -
+        layout_id: twocol_section_15_85
+        layout_settings:
+          label: ''
+          context_mapping: {  }
+          layout_builder_styles_style:
+            - ''
+            - ''
+            - ''
+            - ''
+            - section__block_background_very_light_gradient_top_btm
+            - section__block_background_very_light_gradient_top_btm_narrow
+            - section__block_border_left_width_thin
+            - section__block_border_right_width_thin
+            - section__block_border_bottom_width_thin
+            - section__block_border_bottom_width_thin_narrow
+            - section__block_border_left_width_thin_narrow
+            - section__block_border_right_width_thin_narrow
+            - section__block_border_top_width_thin
+            - section__block_border_top_width_thin_narrow
+            - section__block_border_color_very_light_grey
+            - section__block_border_color_very_light_grey_narrow
+            - section__block_margin_bottom_large
+            - section__block_margin_bottom_medium_narrow
+            - section__block_padding_bottom_medium
+            - section__block_padding_bottom_small_narrow
+            - section__block_border_radius_medium
+            - section__block_border_radius_small_narrow
+            - ''
+            - ''
+            - section__region_direction_column_narrow
+            - ''
+            - ''
+            - ''
+            - ''
+            - ''
+            - ''
+            - ''
+            - section__region_gap_small
+            - ''
+            - ''
+            - section__region_gap_small_narrow
+            - ''
+            - ''
+            - ''
+            - ''
+            - ''
+            - ''
+            - ''
+            - ''
+            - section__block_padding_left_medium
+            - section__block_padding_left_small_narrow
+            - ''
+            - ''
+            - ''
+            - ''
+            - ''
+            - ''
+            - section__block_padding_right_medium
+            - section__block_padding_right_small_narrow
+            - ''
+            - ''
+            - ''
+            - ''
+            - section__block_padding_top_medium
+            - section__block_padding_top_small_narrow
+            - ''
+            - ''
+            - section__block_nowrap
+            - section__block_nowrap_narrow
+        components:
+          c3fdaf1a-0bcd-4818-ac07-022a5f94e7a8:
+            uuid: c3fdaf1a-0bcd-4818-ac07-022a5f94e7a8
+            region: second
+            configuration:
+              id: 'field_block:node:event:title'
+              label: Name
+              label_display: '0'
+              provider: layout_builder
+              context_mapping:
+                entity: layout_builder.entity
+                view_mode: view_mode
+              formatter:
+                type: string
+                label: hidden
+                settings:
+                  link_to_entity: true
+                third_party_settings:
+                  field_label:
+                    label_class: ''
+                    label_value: ''
+                    label_tag: ''
+            weight: 0
+            additional:
+              layout_builder_styles_style:
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+          df041ace-763e-4b29-b042-1356be0f4474:
+            uuid: df041ace-763e-4b29-b042-1356be0f4474
+            region: second
+            configuration:
+              id: 'field_block:node:event:field_school'
+              label: School
+              label_display: '0'
+              provider: layout_builder
+              context_mapping:
+                entity: layout_builder.entity
+                view_mode: view_mode
+              formatter:
+                type: entity_reference_label
+                label: hidden
+                settings:
+                  link: false
+                third_party_settings:
+                  field_label:
+                    label_class: ''
+                    label_value: ''
+                    label_tag: ''
+            weight: 1
+            additional:
+              layout_builder_styles_style:
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - block__field_font_size_baseline_large
+                - block__field_font_size_baseline_large_narrow
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+          56b9e10a-dae4-46dc-987e-68c6af59e9b9:
+            uuid: 56b9e10a-dae4-46dc-987e-68c6af59e9b9
+            region: second
+            configuration:
+              id: 'field_block:node:event:field_address'
+              label: Address
+              label_display: '0'
+              provider: layout_builder
+              context_mapping:
+                entity: layout_builder.entity
+                view_mode: view_mode
+              formatter:
+                type: city_state_address
+                label: hidden
+                settings: {  }
+                third_party_settings:
+                  field_label:
+                    label_class: ''
+                    label_value: ''
+                    label_tag: ''
+            weight: 2
+            additional:
+              layout_builder_styles_style:
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - block__field_font_size_baseline_large
+                - block__field_font_size_baseline_large_narrow
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+          2901a3bf-6183-4086-add6-ec5d87836b5b:
+            uuid: 2901a3bf-6183-4086-add6-ec5d87836b5b
+            region: second
+            configuration:
+              id: 'field_block:node:event:field_body'
+              label: Body
+              label_display: '0'
+              provider: layout_builder
+              context_mapping:
+                entity: layout_builder.entity
+                view_mode: view_mode
+              formatter:
+                type: text_trimmed
+                label: hidden
+                settings:
+                  trim_length: 300
+                third_party_settings:
+                  field_label:
+                    label_class: ''
+                    label_value: ''
+                    label_tag: ''
+            weight: 3
+            additional:
+              layout_builder_styles_style:
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+          431bb23a-4f24-4b2f-b099-e836ef3011f9:
+            uuid: 431bb23a-4f24-4b2f-b099-e836ef3011f9
+            region: second
+            configuration:
+              id: 'extra_field_block:node:event:links'
+              label_display: '0'
+              context_mapping:
+                entity: layout_builder.entity
+            weight: 4
+            additional: {  }
+          62078402-f91b-4ced-98fb-8aac0a611815:
+            uuid: 62078402-f91b-4ced-98fb-8aac0a611815
+            region: first
+            configuration:
+              id: 'field_block:node:event:field_daterange'
+              label: Date(s)
+              label_display: '0'
+              provider: layout_builder
+              context_mapping:
+                entity: layout_builder.entity
+                view_mode: view_mode
+              formatter:
+                type: smartdate_default
+                label: hidden
+                settings:
+                  timezone_override: ''
+                  format: compact_alt
+                  force_chronological: false
+                  add_classes: false
+                  time_wrapper: false
+                  localize: false
+                  parts:
+                    start: start
+                    end: end
+                    duration: '0'
+                  duration:
+                    separator: ' | '
+                    unit: ''
+                    decimals: 2
+                    suffix: h
+                third_party_settings:
+                  field_label:
+                    label_class: ''
+                    label_value: ''
+                    label_tag: ''
+            weight: 0
+            additional:
+              layout_builder_styles_style:
+                - block__field_align_items_start
+                - block__field_align_items_start_narrow
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - block__field_border_bottom_width_thin_narrow
+                - ''
+                - ''
+                - ''
+                - ''
+                - block__field_border_color_very_light_grey_narrow
+                - ''
+                - ''
+                - ''
+                - block__field_margin_bottom_medium_narrow
+                - ''
+                - block__field_padding_bottom_medium_narrow
+                - ''
+                - ''
+                - ''
+                - ''
+                - block__field_direction_column
+                - block__field_direction_column_narrow
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+                - ''
+        third_party_settings: {  }
+id: node.event.mini_teaser
+targetEntityType: node
+bundle: event
+mode: mini_teaser
+content:
+  field_address:
+    type: address_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 109
+    region: content
+  field_body:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_contact_information:
+    type: text_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 110
+    region: content
+  field_daterange:
+    type: daterange_default
+    label: above
+    settings:
+      timezone_override: ''
+      format_type: medium
+      from_to: both
+      separator: '-'
+    third_party_settings: {  }
+    weight: 101
+    region: content
+  field_notes:
+    type: text_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 111
+    region: content
+  field_school:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 112
+    region: content
+  field_website:
+    type: link
+    label: above
+    settings:
+      trim_length: 80
+      url_only: false
+      url_plain: false
+      rel: ''
+      target: ''
+    third_party_settings: {  }
+    weight: 108
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  langcode: true
+  search_api_excerpt: true

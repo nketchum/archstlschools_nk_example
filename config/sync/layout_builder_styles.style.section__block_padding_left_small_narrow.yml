@@ -1,0 +1,12 @@
+uuid: a7ae929d-567c-4cd7-9927-96d75e4a6472
+langcode: en
+status: true
+dependencies: {  }
+id: section__block_padding_left_small_narrow
+label: Small
+classes: section__block--padding-left-small-narrow
+type: section
+group: section_padding_left_narrow
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 426

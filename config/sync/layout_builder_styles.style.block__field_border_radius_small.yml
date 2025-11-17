@@ -1,0 +1,12 @@
+uuid: bd0ec351-014f-4127-8b8c-5a914341a147
+langcode: en
+status: true
+dependencies: {  }
+id: block__field_border_radius_small
+label: Small
+classes: block__field--border-radius-small
+type: component
+group: block_border_radius
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 50

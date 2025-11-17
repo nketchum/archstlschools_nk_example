@@ -1,0 +1,19 @@
+uuid: aa4b76c2-8315-48d1-a3c2-feb6f5751303
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_grades_display
+    - node.type.school
+id: node.school.field_grades_display
+field_name: field_grades_display
+entity_type: node
+bundle: school
+label: Grades
+description: 'Appears on listings and full school pages; customizes how grade information is displayed.'
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

@@ -1,0 +1,10 @@
+uuid: 2c189515-7f64-4a25-9067-f9d67348c010
+langcode: en
+status: true
+dependencies: {  }
+id: section_border_left_width_narrow
+label: 'Left border (mobile)'
+multiselect: single
+form_type: checkboxes
+required: false
+weight: -45

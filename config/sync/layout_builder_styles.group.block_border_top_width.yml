@@ -1,0 +1,10 @@
+uuid: 22187942-a11b-46d1-87de-ebead6dbff3c
+langcode: en
+status: true
+dependencies: {  }
+id: block_border_top_width
+label: 'Top border (desktop)'
+multiselect: single
+form_type: checkboxes
+required: false
+weight: -47

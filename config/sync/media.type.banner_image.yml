@@ -1,0 +1,14 @@
+uuid: 52010f36-cb7e-455b-b85f-226cfe542ffb
+langcode: en
+status: true
+dependencies: {  }
+id: banner_image
+label: 'Banner image'
+description: 'Provides an banner image media type.'
+source: image
+queue_thumbnail_downloads: false
+new_revision: false
+source_configuration:
+  source_field: field_media_image_1
+field_map:
+  name: name

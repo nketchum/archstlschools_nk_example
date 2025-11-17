@@ -1,0 +1,12 @@
+uuid: b3fcce5d-aa27-4e26-b1b9-10d1d20a0337
+langcode: en
+status: true
+dependencies: {  }
+id: block__field_background_very_light_gradient_top_btm_narrow
+label: 'Very light gradient (top to bottom)'
+classes: block__field--background-very-light-gradient-top-btm-narrow
+type: component
+group: block_background_narrow
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 22

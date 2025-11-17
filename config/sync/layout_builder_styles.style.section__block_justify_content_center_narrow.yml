@@ -1,0 +1,12 @@
+uuid: b9da4b7f-f906-4bae-97a8-9d88578b8f8c
+langcode: en
+status: true
+dependencies: {  }
+id: section__block_justify_content_center_narrow
+label: Center
+classes: section__block--justify-content-center-narrow
+type: section
+group: section_justify_content_narrow
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 340

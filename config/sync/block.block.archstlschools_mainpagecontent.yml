@@ -1,0 +1,20 @@
+uuid: 8ba9722c-90af-47de-9321-5d536b2cbb1a
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - archstlschools
+id: archstlschools_mainpagecontent
+theme: archstlschools
+region: content
+weight: -3
+provider: null
+plugin: system_main_block
+settings:
+  id: system_main_block
+  label: 'Main page content'
+  label_display: '0'
+  provider: system
+visibility: {  }

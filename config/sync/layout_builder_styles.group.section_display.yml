@@ -1,0 +1,10 @@
+uuid: fdf76509-e1fe-40ba-b5e0-fe1b49fa0a44
+langcode: en
+status: true
+dependencies: {  }
+id: section_display
+label: 'Display (desktop)'
+multiselect: single
+form_type: checkboxes
+required: false
+weight: -13

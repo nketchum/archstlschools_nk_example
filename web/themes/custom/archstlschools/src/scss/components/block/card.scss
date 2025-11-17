@@ -1,0 +1,88 @@
+/**
+ * card styles
+ **/
+
+@use '../../global/variables' as *;
+
+.block-card {
+  border-radius: 10px;
+  font-size: px($font-size-large);
+  overflow: hidden;
+
+  // Manually assign text/ctn colors.
+  &.block__content--bgcolor-black,
+  &.block__content--bgcolor-blue,
+  &.block__content--bgcolor-blue_gradient_striped {
+    color: $very-light;
+
+    .field--name-field-link {
+      a {
+        background: $very-light;
+        color: $very-dark;
+      }
+    }
+  }
+  // Blue btn text for blue bg
+  &.block__content--bgcolor-blue,
+  &.block__content--bgcolor-blue_gradient_striped {
+    .field--name-field-link {
+      a {
+        color: $blue;
+      }
+    }
+  }
+
+  // Manually assign text/ctn colors.
+  &.block__content--bgcolor-white,
+  &.block__content--bgcolor-gray,
+  &.block__content--bgcolor-grey_gradient_striped,
+  &.block__content--bgcolor-gold,
+  &.block__content--bgcolor-gold_gradient_striped {
+    color: $very-dark;
+
+    .field--name-field-link {
+      a {
+        background: $very-dark;
+        color: $very-light;
+      }
+    }
+  }
+  // Gold btn text for gold bg
+  &.block__content--bgcolor-gold,
+  &.block__content--bgcolor-gold_gradient_striped {
+    .field--name-field-link {
+      a {
+        color: $gold;
+      }
+    }
+  }
+
+  .field--name-field-title {
+    font-size: px($font-size-very-large);
+    font-weight: 700;
+  }
+
+  .field--name-field-link {
+    a {
+      @include button-style();
+    }
+  }
+
+  // Horizontal view mode.
+  &.block-view-mode-full_hz {
+    border-radius: 15px;
+
+    .field--name-field-title {
+      font-size: px($font-size-huge);
+    }
+
+    .field--name-field-image {
+      display: flex;
+      height: 100%;
+
+      img {
+        object-fit: cover;
+      }
+    }
+  }
+}

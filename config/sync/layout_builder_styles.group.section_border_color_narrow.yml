@@ -1,0 +1,10 @@
+uuid: 28dc19ad-9761-42e0-9be9-5d42e874d9dd
+langcode: en
+status: true
+dependencies: {  }
+id: section_border_color_narrow
+label: 'Border color (mobile)'
+multiselect: single
+form_type: checkboxes
+required: false
+weight: -40

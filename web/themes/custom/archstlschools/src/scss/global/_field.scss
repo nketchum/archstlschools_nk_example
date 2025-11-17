@@ -1,0 +1,25 @@
+@use 'variables' as *;
+
+.layout-title {
+  margin-top: 0;
+  margin-bottom: 0.25em;
+}
+
+.field--label-inline {
+  .field__label {
+    font-weight: 700;
+  }
+
+  .field__label,
+  .field__item {
+    display: inline;
+  }
+}
+
+.field--type-text-long,
+.field--type-text-with-summary {
+  ul {
+    padding-left: 1em;
+    list-style-type: disc;
+  }
+}

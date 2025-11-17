@@ -1,0 +1,15 @@
+_core:
+  default_config_hash: HlN7eAN2N4JIHsYv56V4E7sqC9bS609KwvGFjyD_mgk
+langcode: en
+uuid: ae50bdd0-1583-4c61-8489-cf0cf924ac20
+name: 'Archdiocese of St. Louis Catholic Schools'
+mail: catholiceducation@archstl.org
+slogan: ''
+page:
+  403: ''
+  404: ''
+  front: /node/1
+admin_compact_mode: false
+weight_select_max: 100
+default_langcode: en
+mail_notification: null

@@ -1,0 +1,12 @@
+uuid: 640a0ac8-b78f-4c23-b5f2-cbe5158b6a6a
+langcode: en
+status: true
+dependencies: {  }
+id: block__field_padding_left_small
+label: Small
+classes: block__field--padding-left-small
+type: component
+group: block_padding_left
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 189

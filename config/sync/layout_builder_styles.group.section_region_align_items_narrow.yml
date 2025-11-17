@@ -1,0 +1,10 @@
+uuid: be49d701-68a4-40c0-b36e-17fbf7ceff73
+langcode: en
+status: true
+dependencies: {  }
+id: section_region_align_items_narrow
+label: 'Align items (regions, narrow)'
+multiselect: single
+form_type: checkboxes
+required: false
+weight: -52

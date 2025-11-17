@@ -1,0 +1,32 @@
+uuid: 7f2d96a6-f8b6-477d-a44d-3c291f3d2346
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.schools
+  module:
+    - block_class
+    - system
+    - views
+  theme:
+    - archstlschools
+third_party_settings:
+  block_class:
+    classes: 'block__field--fade-in hide-form-labels'
+id: view_schools_map_form
+theme: archstlschools
+region: precontent
+weight: -6
+provider: null
+plugin: 'views_exposed_filter_block:schools-map'
+settings:
+  id: 'views_exposed_filter_block:schools-map'
+  label: ''
+  label_display: '0'
+  provider: views
+  views_label: ''
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: /schools/map

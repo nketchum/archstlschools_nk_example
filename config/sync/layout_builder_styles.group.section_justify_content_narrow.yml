@@ -1,0 +1,10 @@
+uuid: c9dca649-89e1-4b06-948f-1af15ccfe8b3
+langcode: en
+status: true
+dependencies: {  }
+id: section_justify_content_narrow
+label: 'Justify content (mobile)'
+multiselect: single
+form_type: checkboxes
+required: false
+weight: 8

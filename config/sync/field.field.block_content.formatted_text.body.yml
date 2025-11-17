@@ -1,0 +1,30 @@
+uuid: 5b75228c-e25b-4957-a20d-db58f20b1aa9
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.formatted_text
+    - field.storage.block_content.body
+    - filter.format.basic_html
+    - filter.format.full_html
+    - filter.format.simple_html
+  module:
+    - text
+id: block_content.formatted_text.body
+field_name: body
+entity_type: block_content
+bundle: formatted_text
+label: Body
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  display_summary: false
+  required_summary: false
+  allowed_formats:
+    - basic_html
+    - full_html
+    - simple_html
+field_type: text_with_summary

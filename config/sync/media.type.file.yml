@@ -1,0 +1,14 @@
+uuid: 6f8c008e-8af3-4f4c-8bcf-2231b14b5212
+langcode: en
+status: true
+dependencies: {  }
+id: file
+label: File
+description: 'Provides a downloadable file media type.'
+source: file
+queue_thumbnail_downloads: false
+new_revision: false
+source_configuration:
+  source_field: field_media_file
+field_map:
+  name: name

@@ -1,0 +1,29 @@
+@use '../../global/variables' as *;
+
+.node--type-post.node--view-mode-teaser {
+  font-size: em($font-size-small);
+
+  .layout--onecol {
+    overflow: hidden;
+  }
+
+  .block-field-blocknodepostfield-image {
+    margin: -30px -30px 30px;
+
+    img {
+      height: auto;
+      max-width: 100%;
+    }
+  }
+
+  a {
+    color: $very-light !important;
+  }
+
+  .links.inline {
+    a {
+      background: $very-light;
+      color: $very-dark !important;
+    }
+  }
+}

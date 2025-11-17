@@ -1,0 +1,8 @@
+uuid: d6562adf-48e2-4c3d-8aa3-e8d735f35c50
+langcode: en
+status: true
+dependencies: {  }
+id: image_gallery
+label: 'Image gallery'
+revision: false
+description: 'Provides an image slideshow powered by a custom javascript library in the theme.'

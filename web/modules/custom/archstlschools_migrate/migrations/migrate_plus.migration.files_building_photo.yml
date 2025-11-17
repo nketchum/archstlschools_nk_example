@@ -1,0 +1,45 @@
+id: files_building_photo
+label: Import Building photos (File entities)
+migration_group: schools
+
+source:
+  plugin: csv
+  path: modules/custom/archstlschools_migrate/data/schools.csv
+  header_row_count: 1
+  ids: ["Building_photo_internal_url"]
+
+process:
+  uri:
+    - plugin: callback
+      callable: rawurldecode
+      source: "Building_photo_internal_url"
+    - plugin: str_replace
+      search:
+        - "%20"
+        - "%20"
+        - "%28"
+        - "%29"
+        - "%27"
+        - "%2C"
+        - "%26"
+        - "%23"
+      replace:
+        - " "
+        - "+"
+        - "("
+        - ")"
+        - "'"
+        - ","
+        - "&"
+        - "#"
+  filename: "Building_photo_filename"
+  filesize: "Building_photo_filesize"
+  status:
+    plugin: default_value
+    default_value: 1
+  uid:
+    plugin: default_value
+    default_value: 1
+
+destination:
+  plugin: 'entity:file'

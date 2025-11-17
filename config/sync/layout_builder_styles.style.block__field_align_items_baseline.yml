@@ -1,0 +1,12 @@
+uuid: d0a5af58-fe49-4767-83fe-830fe3818581
+langcode: en
+status: true
+dependencies: {  }
+id: block__field_align_items_baseline
+label: Baseline
+classes: block__field--align-items-baseline
+type: component
+group: block_align_items
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 0

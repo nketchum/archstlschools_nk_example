@@ -1,0 +1,65 @@
+<?php
+
+use Drupal\Core\Access\AccessResult;
+use Drupal\Core\Session\AccountInterface;
+use Drupal\image\ImageStyleInterface;
+
+/**
+ * @file
+ * Provides custom field formatters and Layout Builder enhancements.
+ *
+ * This module includes:
+ * - City, State field formatter for address fields
+ * - Address with directions field formatter
+ * - Layout Builder image style rendering fix
+ */
+
+/**
+ * Implements hook_page_attachments().
+ *
+ * Attaches JavaScript library to enable interactive address functionality.
+ * The library converts formatted address text into clickable direction links,
+ * allowing users to open addresses in their preferred mapping application.
+ */
+function archstlschools_tweaks_page_attachments(array &$attachments) {
+  $attachments['#attached']['library'][] = 'archstlschools_tweaks/address-directions';
+}
+
+/**
+ * Implements hook_image_style_access().
+ *
+ * Grants view access to image styles for all users to fix Layout Builder issue.
+ *
+ * Layout Builder has a known issue where users without "Administer image styles"
+ * permission cannot view ANY processed images with image styles applied, even
+ * when editing their own content. This breaks the Layout Builder preview
+ * functionality, showing broken images instead of properly styled thumbnails.
+ *
+ * This hook grants universal view access to image styles while preserving
+ * normal access controls for administrative operations (create, update, delete).
+ *
+ * @param \Drupal\image\ImageStyleInterface $style
+ *   The image style entity being accessed.
+ * @param string $operation
+ *   The operation being performed (e.g., 'view', 'update', 'delete').
+ * @param \Drupal\Core\Session\AccountInterface $account
+ *   The user account attempting to access the image style.
+ *
+ * @return \Drupal\Core\Access\AccessResultInterface
+ *   An access result object. Returns allowed for 'view' operations,
+ *   neutral for all other operations (defers to other access checks).
+ *
+ * @see https://www.drupal.org/project/drupal/issues/2958457
+ */
+function archstlschools_tweaks_image_style_access(ImageStyleInterface $style, $operation, AccountInterface $account) {
+  if ($operation == 'view' && $account->isAuthenticated()) {
+    return AccessResult::allowed();
+  }
+
+  // Allow anonymous to view as well
+  if ($operation == 'view') {
+    return AccessResult::allowed();
+  }
+
+  return AccessResult::neutral();
+}

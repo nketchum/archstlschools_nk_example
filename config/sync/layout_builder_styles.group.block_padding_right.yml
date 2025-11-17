@@ -1,0 +1,10 @@
+uuid: 36d28074-6a0e-497a-a3ad-679d3e88bae7
+langcode: en
+status: true
+dependencies: {  }
+id: block_padding_right
+label: 'Right padding (desktop)'
+multiselect: single
+form_type: checkboxes
+required: false
+weight: 29

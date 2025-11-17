@@ -1,0 +1,12 @@
+uuid: f53c1d90-e21f-4781-9d68-3f5cbb54b43e
+langcode: en
+status: true
+dependencies: {  }
+id: section__block_border_color_very_light_grey_narrow
+label: 'Very light gray'
+classes: section__block--border-color-very-light-grey-narrow
+type: section
+group: section_border_color_narrow
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 282

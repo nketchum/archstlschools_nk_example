@@ -1,0 +1,12 @@
+uuid: af215aca-7986-4647-8198-7082e8b46e00
+langcode: en
+status: true
+dependencies: {  }
+id: block__field_border_radius_medium
+label: Medium
+classes: block__field--border-radius-medium
+type: component
+group: block_border_radius
+block_restrictions: {  }
+layout_restrictions: {  }
+weight: 48

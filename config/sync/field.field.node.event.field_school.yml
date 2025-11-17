@@ -1,0 +1,29 @@
+uuid: f815fa39-92bb-4622-b3ae-e4b27e989f65
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_school
+    - node.type.event
+    - node.type.school
+id: node.event.field_school
+field_name: field_school
+entity_type: node
+bundle: event
+label: School
+description: 'Choose a school if this event relates to a particular school.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:node'
+  handler_settings:
+    target_bundles:
+      school: school
+    sort:
+      field: _none
+      direction: ASC
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference
